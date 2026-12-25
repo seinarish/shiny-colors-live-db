@@ -804,8 +804,26 @@ main .matrixNav{scrollbar-width:thin}
 main .rankPick .pickMany summary{padding:9px;font-size:13px}
 }
 </style>
-<main id="main"></main>
-<script src="data.js?v=0b8d3ed8e4"></script><script src="app.js?v=8234da3993"></script></html>
+<style>.wardrobe summary{font-size:1.05rem;font-weight:700;padding:14px 6px;cursor:pointer;color:#293654}.wardrobe details{margin-bottom:16px}.wardrobe .grid{padding:5px}
+.eventTile .pill{background:color-mix(in srgb,var(--unit) 15%,white);color:#182342;border-left:4px solid var(--unit)}
+[data-facet=kind]:not([value=""]){border-left:5px solid var(--unit)}
+[data-facet=kind][aria-pressed=true]:not([value=""]){background:color-mix(in srgb,var(--unit) 75%,black);color:white}
+main[data-page=creator] .libraryEntry{position:relative;overflow:hidden;padding-top:19px}
+main[data-page=creator] .libraryEntry::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--stripe)}
+.prismCross td.mvState.ready{background:#daf7eb;color:#095139}.prismCross td.mvState.waiting{background:#fff2dc;color:#723e0c}.mvState :is(b,small,strong){display:block;color:inherit;white-space:normal}.mvState b{font-size:.8rem}
+.quick [data-topic][aria-pressed=true]{background:#006c75;color:white}.quick:has([data-topic]){display:flex;flex-wrap:nowrap;overflow:auto;padding:4px 0}.quick [data-topic]{white-space:nowrap;flex:none}
+main[data-page=album] #results.grid.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:14px}
+main .sleeve{display:flex;flex-direction:column;gap:7px;border-radius:13px;overflow:hidden;background:white;border:1px solid #dbe1ec;text-decoration:none;color:#172640;padding:0 14px 12px;min-width:0;overflow-wrap:anywhere;box-shadow:0 2px 6px #1c2d5507}
+.sleeve:before{content:"";height:7px;background:var(--stripe);margin:0 -14px 4px}
+.sleeve small{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:.76rem;font-weight:700;color:#45516a;line-height:1.4}
+.sleeve small b{background:color-mix(in srgb,var(--unit) 19%,white);padding:3px 6px;border-radius:5px;font-size:1rem}
+.sleeve strong{line-height:1.45;font-size:1rem;margin-bottom:auto}
+.sleeve span,.sleeve time{font-size:.8rem;line-height:1.45;color:#4c5c73}
+.sleeve:hover,.sleeve:focus-visible{outline:2px solid var(--unit)}
+#results:not(.blocks)>.sleeve{margin-bottom:10px}
+@media(max-width:600px){main[data-page=album] #results.grid.blocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sleeve strong{font-size:.92rem}main .sleeve{padding:0 10px 10px}}
+</style><main id="main"></main>
+<script src="data.js?v=10e843e784"></script><script src="app.js?v=754ad9064a"></script></html>
 
 
 
