@@ -808,8 +808,8 @@ main .rankPick .pickMany summary{padding:9px;font-size:13px}
 .eventTile .pill{background:color-mix(in srgb,var(--unit) 15%,white);color:#182342;border-left:4px solid var(--unit)}
 [data-facet=kind]:not([value=""]){border-left:5px solid var(--unit)}
 [data-facet=kind][aria-pressed=true]:not([value=""]){background:color-mix(in srgb,var(--unit) 75%,black);color:white}
-main[data-page=creator] .libraryEntry{position:relative;overflow:hidden;padding-top:19px}
-main[data-page=creator] .libraryEntry::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--stripe)}
+main:is([data-page=creator],[data-page=costume]) .libraryEntry{position:relative;overflow:hidden;padding-top:19px}
+main:is([data-page=creator],[data-page=costume]) .libraryEntry::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--stripe)}
 .prismCross td.mvState.ready{background:#daf7eb;color:#095139}.prismCross td.mvState.waiting{background:#fff2dc;color:#723e0c}.mvState :is(b,small,strong){display:block;color:inherit;white-space:normal}.mvState b{font-size:.8rem}
 .quick [data-topic][aria-pressed=true]{background:#006c75;color:white}.quick:has([data-topic]){display:flex;flex-wrap:nowrap;overflow:auto;padding:4px 0}.quick [data-topic]{white-space:nowrap;flex:none}
 main[data-page=album] #results.grid.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:14px}
@@ -866,8 +866,8 @@ main .panel.media .clip button[data-play] small{font-size:14px;color:#425774}
 main .panel.media .clip{padding:10px 0}
 main #results .videoLink:has(iframe){grid-column:1/-1}
 main .clip iframe{width:100%;max-width:850px;height:auto;aspect-ratio:16/9;justify-self:center}
-@media(max-width:560px){main .videoNav{display:grid;grid-template-columns:1fr 1fr}main .videoNav button{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;font-size:14px}main .panel.media .clip>a{padding:5px 8px}main #results .videoLink.libraryEntry{padding:14px}}</style><main id="main"></main>
-<script src="data.js?v=e678b234cb"></script><script src="app.js?v=cff03df560"></script></html>
+@media(max-width:560px){main .videoNav{display:grid;grid-template-columns:1fr 1fr}main .videoNav button{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;font-size:14px}main .panel.media .clip>a{padding:5px 8px}main #results .videoLink.libraryEntry{padding:14px}}</style><style>.pickList b:has([data-members]){display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.pickList b[hidden]{display:none!important}main .pickList b button[data-members]{margin:0;padding:5px 10px;min-height:36px;background:white;color:#862345;border:1px solid #d7b0bf;font-size:14px}</style><main id="main"></main>
+<script src="data.js?v=f3d2c563df"></script><script src="app.js?v=86b9873dde"></script></html>
 
 
 
