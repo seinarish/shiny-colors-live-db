@@ -32,7 +32,7 @@ const groups=[
  ['楽曲を調べる','#245d9c','#e4f2ff',{creator:['作家一覧','作詞・作曲・編曲から探す'],prism:['シャニソン実装一覧','実装日・MV・歌い分け']}],
  ['配信と番組','#006c75','#dcf7f3',{program:['生配信','放送日・出演者・告知'],radio:['シャニラジ','出演回・共演・公式配信'],links:['動画視聴','試聴・PV・ダイジェスト']}],
  ['出演と衣装','#aa365d','#ffebf0',{member:['メンバー','歌唱履歴・出演回'],attendance:['参加履歴','参加状況・日程・会場'],costume:['衣装','ライブ着用記録・シリーズ'],rank:['楽曲ランキング','披露回数・公演数']}],
- ['商品と収録情報','#905008','#fff0d8',{video:['Blu-ray・特典映像','公演から収録商品を探す'],price:['価格記録','商品・種別・登録価格']}]
+ ['商品と収録情報','#905008','#fff0d8',{video:['Blu-ray・特典映像','公演から収録商品を探す'],articles:['インタビュー資料','キャスト・制作スタッフのWeb記事']}]
 ]
 const colors={},hint={}
 for(const [,a,b,items] of groups)for(const [k,[label,h]] of Object.entries(items)){
@@ -83,7 +83,10 @@ for(const [i,[tag,n,v,kind='',day='']] of db.links.entries()){
  x.videoColors=album?parts(album.artist):tag==='ユニットPV'?[n]:[]
 }
 
-for(const [i,[n,t,v,p,d,basis]] of db.prices.entries())Object.assign(entry('price',i,n,d,t,v+' ・ '+(/^\d+$/.test(p)?Number(p).toLocaleString('ja-JP')+'円':p),[],details(['価格種別',v],['登録価格',p],['日付種別',basis])),{amount:Number(p),edition:v,basis})
+for(const [id,name,media,address,kind,year,verified] of db.articles){
+ const x=entry('articles',id,name,year,kind,media,[],outside(address,'掲載元で読む'),'',media+' '+kind)
+ Object.assign(x,{address,verified})
+}
 const events=new Map(list.event.map(e=>[e.name,e]))
 for(const x of list.event)x.people=unique(x.rows.flatMap(r=>parts(r[3])))
 for(const [i,r] of db.live.entries()){
@@ -216,7 +219,9 @@ function matrix(items,prismSeries=true){
  if(date<group.date)group.date=date
  group.bands.push([{...item,albumMV:true,discTitle:title}])
  }
- const rows=[...albums.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.series.localeCompare(b.series,'ja'))
+ const enzaOrder=[...couplingOrder,'COLORFUL FE@THERS','Synthe-Side','Project“ReLight”AXE8']
+ const order=g=>{const n=enzaOrder.indexOf(g.series);return n<0?999:n}
+ const rows=[...albums.values()].sort((a,b)=>order(a)-order(b)||a.date.localeCompare(b.date)||a.series.localeCompare(b.series,'ja'))
  for(const g of rows)g.bands.sort(([a],[b])=>g.series==='COLORFUL FE@THERS'?0:a.discTitle.localeCompare(b.discTitle,'ja',{numeric:true}))
  for(const g of rows)if(/AXE8/i.test(g.series)){
  const ordered=axeOrder(g.bands.map(([item])=>({series:g.series,primary:item.recording?.singers||item.row.singers,item})))
@@ -244,8 +249,8 @@ function matrix(items,prismSeries=true){
  if(item.albumMV){
  const done=!!r.prism.details['2d']
  const singers=r.singers?.length?r.singers:item.recording?.singers||[]
- const title=(item.showNames?'<small class="discArtist">'+esc(singers.join('、'))+'</small>':'')+esc(r.title)+'<b>'+(done?'✓ 実装済み':'未実装')+'</b>'
- return '<td class="mvState '+(done?'ready':'waiting')+'" title="'+esc(item.discTitle)+'">'+(r.song?'<a href="'+url('song',r.song.title)+'">'+title+'</a>':'<div>'+title+'</div>')+'</td>'
+ const title=(item.showNames?'<small class="discArtist">'+(singers.length>3?'歌唱 '+singers.length+'名義':esc(singers.join('、')))+'</small>':'')+esc(r.title)+'<b>'+(done?'✓ 実装済み':'未実装')+'</b>'
+ return '<td class="mvState '+(done?'ready':'waiting')+'" title="'+esc([item.discTitle,...singers].join(' ・ '))+'">'+(r.song?'<a href="'+url('song',r.song.title)+'">'+title+'</a>':'<div>'+title+'</div>')+'</td>'
  }
  const tags=model.prismFormats.filter(([k])=>r.prism.details[k]).map(([k,t])=>pill(k,short[k]||t))
  if(!tags.length||r.scheduleWindow||status!=='implemented')tags.push(pill('state',r.scheduleWindow||stateNames[status]))
@@ -411,7 +416,7 @@ function albumBody(a){
 
 
 const href=(k,x)=>k==='prism'&&x.song?url('song',x.song):url(k==='rank'?'song':k,x.id??x.name)
-const card=(k,x)=>['album','event'].includes(k)?itemCard(k,x):'<a class="card" style="'+colors[k]+';'+(x.unitStyle||'')+'" href="'+href(k,x)+'"><small><i class="pill">'+esc(k==='rank'?x.rows.length+'回 ・ '+unique(x.rows.map(r=>r[0])).length+'公演':x.tag||labels[k])+'</i> '+esc(x.day)+(x.archive&&k==='program'?'　録画リンクあり':'')+(k==='song'?'　'+x.rows.length+'件':'')+'</small><b>'+esc(x.name)+'</b><span>'+esc(k==='song'?covers.originalCredit(x.name)||'':x.info)+'</span>'+icon('next')+'</a>'
+const card=(k,x)=>k==='articles'?articleLink(x):['album','event'].includes(k)?itemCard(k,x):'<a class="card" style="'+colors[k]+';'+(x.unitStyle||'')+'" href="'+href(k,x)+'"><small><i class="pill">'+esc(k==='rank'?x.rows.length+'回 ・ '+unique(x.rows.map(r=>r[0])).length+'公演':x.tag||labels[k])+'</i> '+esc(x.day)+(x.archive&&k==='program'?'　録画リンクあり':'')+(k==='song'?'　'+x.rows.length+'件':'')+'</small><b>'+esc(x.name)+'</b><span>'+esc(k==='song'?covers.originalCredit(x.name)||'':x.info)+'</span>'+icon('next')+'</a>'
 const grid=(k,a)=>'<div class="grid">'+a.map(x=>card(k,x)).join('')+'</div>'
 function showLink(name){
  const title=name.replace(/^THE IDOLM@STER SHINY COLORS\s+/i,'')
@@ -458,7 +463,11 @@ function broadcast(k,x,detail=false){
  }
  return '<article class="airItem" style="'+theme+'">'+meta+top+'<h2><a href="'+href(k,x)+'">'+esc(title||x.name)+'</a></h2>'+names+'<div class="airFoot">'+actions+'<a href="'+href(k,x)+'">詳細 ›</a></div></article>'
 }
+function articleLink(x){
+ return '<article class="webArticle"><small>'+esc([x.day,x.info,x.tag].filter(Boolean).join(' ・ '))+'</small><h3>'+outside(x.address,x.name)+'</h3>'+(x.verified?'':'<small>リンク先未確認</small>')+'</article>'
+}
 function resultCard(k,x){
+ if(k==='articles')return articleLink(x)
  if(k==='radio'||k==='program')return broadcast(k,x)
  if(k==='member'){
  const c=db.people.find(r=>r[0]===x.name)?.[1]
@@ -466,7 +475,7 @@ function resultCard(k,x){
  }
  if(k==='rank'){
  const rank=x.place
- return '<a class="record" href="'+href(k,x)+'"><strong>'+rank+'位</strong><div><b>'+esc(x.name)+'</b><meter min="0" max="'+x.max+'" value="'+x.score+'"></meter><small>'+(x.byShow?x.rows.length+'回':unique(x.rows.map(r=>r[0])).length+'公演')+'</small></div><strong>'+x.score+(x.byShow?'公演':'回')+'</strong></a>'
+ return '<a class="record" href="'+href(k,x)+'"><strong>'+rank+'位</strong><div><b>'+esc(x.name)+'</b><meter min="0" max="'+x.max+'" value="'+x.score+'"></meter><small>'+esc(x.note)+'</small></div><strong>'+x.score.toLocaleString('ja-JP')+x.suffix+'</strong></a>'
  }
 
  if(k==='links'){
@@ -499,7 +508,7 @@ const paths={
  rank:'M3 20V10h5v10zm6 0V4h6v16zm7 0v-7h5v7z',
  video:'M3 4h18v16H3zM7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4',
  bonus:'M3 8h18v4H3zm2 4v9h14v-9M12 8v13m0-13Q3 7 6 3q3-2 6 5 3-7 6-5 3 4-6 5',
- price:'M5 4l7 9 7-9M6 12h12M6 16h12M12 13v8',
+
  menu:'M3 5h18M3 12h18M3 19h18',filter:'M3 7h10m4 0h4M3 17h4m4 0h10M13 5h4v4h-4zM7 15h4v4H7z',close:'M5 5l14 14M5 19 19 5',next:'M9 5l7 7-7 7'
 }
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
@@ -514,7 +523,7 @@ const dialog=$('dialog')
 dialog.innerHTML='<button id="closeMenu" aria-label="閉じる">'+icon('close')+'</button><nav>'+directory+'</nav>'
 $('#all').onclick=$('#openMenu').onclick=()=>dialog.showModal()
 dialog.onclick=e=>{if(e.target.closest('a,button')||e.target===dialog)dialog.close()}
-const queries={song:'曲名・読み・作家名で検索',album:'アルバム名・収録曲で検索',event:'公演名・会場・曲名で検索',creator:'作家名・曲名で検索',prism:'曲名・ユニット名で検索',program:'番組名・出演者で検索',radio:'回数・出演者で検索'}
+const queries={articles:'記事名・人物名・媒体名で検索',song:'曲名・読み・作家名で検索',album:'アルバム名・収録曲で検索',event:'公演名・会場・曲名で検索',creator:'作家名・曲名で検索',prism:'曲名・ユニット名で検索',program:'番組名・出演者で検索',radio:'回数・出演者で検索'}
 function organize(k,controls){
  const box=$('.tools'),q=$('#q'),sort=$('#sort'),clear=$('#clear')
  q.placeholder=k==='video'?'公演名・収録商品・特典で検索':k==='links'?'動画名・公演名・ユニットで検索':queries[k]||'キーワードで検索'
@@ -580,7 +589,7 @@ function home(){
  ['event','公演','日程・セトリ','#11677f','#dbf3fa'],
  ['album','アルバム','シリーズ・収録曲','#ae4566','#ffe6ee'],
  ['member','メンバー','出演・歌唱履歴','#126a58','#dcf5ed']]
- const sections=[['楽曲とライブ','creator prism costume rank'],['配信と番組','program radio links'],['商品と収録情報','video price']]
+ const sections=[['楽曲とライブ','creator prism costume rank'],['配信と番組','program radio links'],['商品と収録情報','video articles']]
  main.innerHTML='<div class="homeTop"><h1>SHINY COLORS LIVE DATABASE（非公式）</h1>'+searchForm('')+updates+'</div>'+
  '<div class="homeCards">'+paths.map(([k,t,d,ink,bg])=>'<a href="#'+k+'" style="--tone:'+ink+';--wash:'+bg+'"><span>'+icon(k)+'<small>'+(k==='song'?registered.length:list[k].length).toLocaleString()+(k==='member'?'人':'件')+'</small></span><b>'+t+'</b><em>'+d+'</em>'+icon('next')+'</a>').join('')+'</div>'+
  '<div class="routes">'+[['attendance','参加履歴','attendance'],['covers','カバー・合同曲','song'],['rank','ランキング','rank'],['radio','シャニラジ','radio']].map(([k,t,i])=>'<a href="#'+k+'">'+icon(i)+t+'</a>').join('')+'</div>'+
@@ -613,7 +622,7 @@ function changeView(useBlocks){
 function itemCard(k,x,grouped=false){
  const album=k==='album',a=x.disc
  const tags=album?x.tag:x.kind
- const theme=album?unitStyle(parts((a.artist||'').replaceAll(' ／ ','、'))):unitStyleForKind(x.tag)
+ const theme=album?unitStyle(parts((a.artist||'').replaceAll(' ／ ','、'))):unitStyleForKind(x.tag,x.name)
  if(album){
  const seriesKey=t=>t.normalize('NFKC').replace(/^THE IDOLM@STER\s+/i,'').replace(/["“”\s]/g,'').toLowerCase()
  const discParts=x.name.match(/^(.+?)\s+(\d{2}(?:\s.*)?)$/)
@@ -636,8 +645,10 @@ function eventState(day,n){
  if(day===jpDay()&&!n)return '本日開催'
  return n?'セトリ '+n+'曲':day?'開催済み':'日程未定'
 }
-function unitStyleForKind(kind){
- const color=({'発売記念イベント':'#b27823','キャストライブ':'#7152cb','外部':'#457699','XR':'#007b85','合同':'#ce5381','単独':'#485fd4'})[kind.split('|')[0]]||'#7888ad'
+function unitStyleForKind(kind,name=''){
+ if(/SideM/i.test(name)&&/SHINY COLORS/i.test(name))return '--unit:#58bceb;--stripe:linear-gradient(90deg,#0fbe94 50%,#58bceb 50%)'
+
+ const color=({'発売記念イベント':'#83a7be','キャストライブ':'#58bceb','外部':'#75859b','XR':'#8c90c3','合同':'#639fa7','単独':'#58bceb'})[kind.split('|')[0]]||'#7888ad'
  return '--unit:'+color+';--stripe:'+color
 }
 function setlist(x){
@@ -832,7 +843,7 @@ const notes={
  live:'1曲の披露を1件として表示します。歌唱者・衣装は登録表記に基づきます。',
  rank:'同じ公演内での複数披露もそれぞれ1回と数えます。公演数は公演名単位です。',
  member:'歌唱者にキャスト名が明記された記録のみ集計しています。',
- price:'データベースに登録された価格です。現在の販売価格とは異なる場合があります。',
+
  album:'アルバム順はシリーズ内で公式掲載順に表示します。発売日順にも切り替えられます。'
 }
 // Keep screen state in the current history entry, including on reload.
@@ -966,29 +977,38 @@ function songView(x){
  if(btn)$('#tabBody').innerHTML=covers.historyView(x.name,btn.dataset.vocal)
  }
 }
-function priceView(items){
- const yen=v=>Number(v).toLocaleString('ja-JP')+'円'
- const categories=unique(items.map(x=>x.tag))
- const charts=categories.map(c=>{
- const rows=items.filter(r=>r.tag===c&&year(r)&&r.amount>0)
- const yrs=unique(rows.map(year)).sort()
- const pairs=yrs.map(y=>{const a=rows.filter(x=>year(x)===y);return [y+'年 ('+a.length+'件)',Math.round(a.reduce((s,x)=>s+x.amount,0)/a.length)]})
- return pairs.length?'<h3>'+esc(c)+'</h3>'+summaryBars(pairs,'円'):''
- }).join('')
- return '<section class="analysis"><div class="flatTitle">年別の平均登録価格グラフ</div><p class="muted">絞り込み後の価格をカテゴリ別に単純平均。版・席種の構成により変動します。各行の基準日を使用し、中止公演は予定日で集計します。</p>'+charts+'</section><div class="costTable"><table><thead><tr><th>対象・種別</th><th>基準日</th><th>価格</th></tr></thead><tbody>'+items.map(x=>'<tr><td><a href="'+href('price',x)+'">'+esc(x.name)+'</a><small>'+esc(x.tag+' ・ '+x.edition)+'</small></td><td>'+esc(x.day)+'<small>'+esc(x.basis)+'</small></td><td>'+yen(x.amount)+'</td></tr>').join('')+'</tbody></table></div>'
-}
+
 function rankNames(value){
  return unique(parts(value).map(n=>n.replace(/（先導）$/,'').replace(/^田中有紀その他$/,'田中有紀')))
 }
 const rankUnits=unique([...db.people.map(r=>r[2]),...db.live.flatMap(r=>parts(r[5]))]).filter(n=>!['その他','全員','全員歌唱','混合','ソロ','企画パフォーマンス','芹沢あさひその他'].includes(n)&&!db.people.some(r=>r[0]===n))
 function ranked(items,f){
- const m=f.multi
- const a=items.filter(x=>x.name!=='トークのみ').map(x=>{
- const rows=covers.ranking(x).filter(r=>compareNames(rankNames(r[3]),m.person,f.logic)&&singerMatch(parts(r[4]),m.rankUnit||[])&&singerMatch([r[1].slice(0,4)],m.rankYear||[])&&(!m.family?.length||m.family.includes(family(r[0]))))
- return {...x,rows,score:f.sort==='公演数順'?new Set(rows.map(r=>r[0])).size:rows.length}
- }).filter(x=>x.score).sort((a,b)=>b.score-a.score||b.rows.length-a.rows.length)
+ const m=f.multi,mode=f.sort||'披露回数順',today=jpDay()
+ const days=(a,b)=>(Date.parse(b.replaceAll('/','-'))-Date.parse(a.replaceAll('/','-')))/86400000
+ const a=[]
+ for(const x of items){
+ if(x.name==='トークのみ')continue
+ const rows=covers.ranking(x).filter(r=>compareNames(rankNames(r[3]),m.person,f.logic)&&singerMatch([r[1].slice(0,4)],m.rankYear||[])&&(!m.family?.length||m.family.includes(family(r[0]))))
+ if(!rows.length)continue
+ const dates=rows.map(r=>r[1]).filter(d=>/^\d{4}\/\d{2}\/\d{2}$/.test(d)&&d<=today&&Number.isFinite(days(d,today))).sort()
+ const last=dates.at(-1),shows=new Set(rows.map(r=>r[0])).size
+ let score=rows.length,suffix='回',from='',to=''
+ if(mode==='公演数順'){score=shows;suffix='公演'}
+ if(mode==='最終披露から長い順'){if(!last)continue;from=last;to=today}
+ if(mode==='直近2回の披露間隔が長い順'||mode==='過去最長の披露間隔順'){
+ if(dates.length<2)continue
+ from=dates.at(-2);to=last
+ if(mode==='過去最長の披露間隔順')for(let i=1;i<dates.length;i++)if(days(dates[i-1],dates[i])>days(from,to)){from=dates[i-1];to=dates[i]}
+ }
+ if(from){score=days(from,to);suffix='日'}
+ const note=from?(mode==='最終披露から長い順'?'最終 '+from:from+' → '+to)+'　'+rows.length+'回':(suffix==='回'?shows+'公演':rows.length+'回')+(last?'　最終 '+last:'')
+ a.push({...x,rows,score,suffix,note,from,to,shows,last})
+ }
+ const dir=mode==='披露回数が少ない順'?1:-1
+ a.sort((a,b)=>dir*(a.score-b.score)||b.rows.length-a.rows.length||a.name.localeCompare(b.name,'ja'))
+ const max=Math.max(1,...a.map(x=>x.score))
  let rank=0
- a.forEach((x,i)=>{if(!i||x.score!==a[i-1].score)rank=i+1;x.place=rank;x.max=a[0].score;x.byShow=f.sort==='公演数順'})
+ a.forEach((x,i)=>{if(!i||x.score!==a[i-1].score)rank=i+1;x.place=rank;x.max=max})
  return a
 }
 const multiViews=['song','album','event','creator','links','costume','video','bonus']
@@ -1192,9 +1212,10 @@ function setupTools(k,select,controls,f){
  if(groupModes[k]&&['album','costume'].includes(k))promote('groupBy')
 
  if(k==='video')promote('discMode')
+ if(k==='articles')promote('tag')
  if(k==='rank'){promote('rankUnit');promote('person');promote('rankYear')}
  if(k==='prism')promote('layout')
- if(k==='price')promote('tag')
+
  if(k==='creator')promote('tag')
  if(promoted.length){
  const group=document.createElement('div');group.className='promoted'
@@ -1228,7 +1249,9 @@ function detail(k,x){
  show(window.history.state?.role||window.history.state?.source?.role||'すべて');return
  }
  if(k==='event'){
- html+=showTagLinks(x)
+ html+='<div class="eventHeading" style="'+unitStyleForKind(x.tag,x.name)+'">'+showTagLinks(x)+'</div>'
+ const refs=db.eventRefs[x.name]||[]
+ if(refs.length)html+='<section class="panel eventRefs"><h2>公式情報・公演レポート</h2>'+refs.map(([kind,title,url])=>'<div><strong>'+esc(kind)+'</strong>'+outside(url,title||kind)+'</div>').join('')+'</section>'
  if(x.products?.length)html+='<section class="panel"><h2>収録Blu-ray</h2>'+x.products.map(({type,disc,note})=>row(type,'<a href="'+href('video',disc)+'">'+esc(shortDisc(disc.name))+'</a>'+(note?'<p>'+esc(note)+'</p>':''))).join('')+'</section>'
 
  const related=linkedShows.get(x.name)||[]
@@ -1262,13 +1285,14 @@ function browse(k,params){
  const choices=unique(data.flatMap(x=>tags(k,x)))
  const years=unique(data.map(year)).sort().reverse()
  const sort=['名前順']
- if(k==='price')sort.push('価格の安い順','価格の高い順')
+
  if(k==='song')sort.splice(0,sort.length,...Object.keys(sortKeys).slice(1))
  if(k==='album')sort.splice(0,sort.length,'発売日が新しい順','発売日が古い順','名前順','公式サイト掲載順')
  if(k==='prism')sort.push('シリーズ順')
  if(years.length&&!['song','album'].includes(k))sort.push('古い順')
  if(!['song','album'].includes(k)&&data.some(x=>x.rows.length))sort.push('記録件数順')
- if(k==='rank')sort.splice(0,sort.length,'公演数順')
+ if(k==='rank')sort.splice(0,sort.length,'最終披露から長い順','直近2回の披露間隔が長い順','過去最長の披露間隔順','公演数順','披露回数が少ない順')
+ if(k==='articles')sort.splice(0,sort.length,'古い順','名前順')
  main.innerHTML='<h1>'+labels[k]+'</h1>'+(notes[k]?'<details class="listNote"><summary>一覧の見方</summary>'+esc(notes[k])+'</details>':'')+
  '<div class="tools"><input id="q" type="search" aria-label="検索" placeholder="'+esc(hint[k]+'で検索')+'">'+
  (groupModes[k]&&k!=='album'?select('groupBy','グループ分けなし',groupModes[k]):'')+
@@ -1277,7 +1301,7 @@ function browse(k,params){
  (k==='rank'?select('rankUnit','歌唱ユニット',rankUnits)+select('rankYear','全期間',unique(list.live.map(year)).sort().reverse()):'')+
  (k==='album'?select('lantis','ランティス公式分類',[...db.lantisCategoryOrder,'公式分類未確認'])+select('discType','CDの種類',unique(data.map(x=>x.disc.type))):'')+
  (k==='song'?select('game','ゲーム実装',Object.keys(games))+select('scope','登録曲のみ',['その他の楽曲も表示']):'')+
- (choices.length>1&&!['bonus','event'].includes(k)?select('tag',k==='creator'?'すべての担当':k==='price'?'全カテゴリ':k==='album'?'サイト内分類':'すべての分類',k==='album'?albumCategories:choices):'')+
+ (choices.length>1&&!['bonus','event'].includes(k)?select('tag',k==='creator'?'すべての担当':k==='album'?'サイト内分類':'すべての分類',k==='album'?albumCategories:choices):'')+
  (k==='event'?select('sets','公演の表示',['セトリあり','未開催','開催済み']):'')+
  (k==='song'?select('solo','歌唱形態',['ソロ曲のみ'])+select('role','制作担当',roles)+'<input id="author" type="search" placeholder="作家名で検索" aria-label="作家名">'+select('singer','音源歌唱者',unique(data.flatMap(x=>x.singers)))+select('albumFilter','収録アルバム',list.album.map(x=>x.name)):'')+
  (k==='prism'?select('layout','シャニソンシリーズ × ユニット',['曲ごとの表','CDシリーズ × ユニット','カード一覧'])+select('format','映像・遊び方',[...model.prismFormats.map(r=>r[1]),'歌い分け'])+select('series','シリーズ',unique(data.map(x=>x.series)).sort((a,b)=>{const i=s=>couplingOrder.findIndex(t=>s.startsWith(t+" "));return i(a)-i(b)||(i(a)<0?0:a.localeCompare(b,"ja",{numeric:true}))}))+select('version','標準表示',['バージョン別']):'')+
@@ -1310,7 +1334,7 @@ function browse(k,params){
  }
  {
  const save=document.createElement('button')
- save.className='action';save.textContent='CSV保存';save.onclick=()=>k==='album'?albumCSV(current):k==='rank'?archive.csv([['順位','楽曲','披露回数','公演数'],...current.map(x=>[x.place,x.name,x.rows.length,new Set(x.rows.map(r=>r[0])).size])],labels[k]):archive.csv([['名称','日付','分類','詳細'],...current.map(x=>[x.name,x.day,x.tag,x.info])],labels[k])
+ save.className='action';save.textContent='CSV保存';save.onclick=()=>k==='album'?albumCSV(current):k==='rank'?archive.csv([['順位','楽曲','披露回数','公演数','最終披露日','起点','終点','集計値','単位','並び順'],...current.map(x=>[x.place,x.name,x.rows.length,x.shows,x.last||'',x.from,x.to,x.score,x.suffix,$('#sort').value||'披露回数順'])],labels[k]):archive.csv([['名称','日付','分類','詳細'],...current.map(x=>[x.name,x.day,x.tag,x.info])],labels[k])
  $('#status').after(save)
  }
  const actions={song:['solo','ソロ曲のみ'],album:['withVideo','試聴あり']}
@@ -1439,14 +1463,14 @@ function browse(k,params){
  if(k==='album')orderDiscs(current,f)
  if(k==='rank')current=ranked(current,f)
  if(k==='creator'&&f.tag&&!f.sort)current.sort((a,b)=>b.rows.filter(s=>authors.get(b.id).works.get(s).has(f.tag)).length-a.rows.filter(s=>authors.get(a.id).works.get(s).has(f.tag)).length)
- if(f.sort==='価格の安い順')current.sort((a,b)=>a.amount-b.amount)
- if(f.sort==='価格の高い順')current.sort((a,b)=>b.amount-a.amount)
+
+
  if(f.sort==='シリーズ順'&&k==='prism')current.sort((a,b)=>model.comparePrismSeries(a.series,b.series))
  if(f.sort==='名前順'&&k!=='album')current.sort((a,b)=>a.name.localeCompare(b.name,'ja'))
  if(f.sort==='古い順'||f.sets==='未開催'&&!f.sort)current.sort((a,b)=>a.day.localeCompare(b.day))
  if(f.sort==='記録件数順')current.sort((a,b)=>b.rows.length-a.rows.length)
  $('#status').textContent=current.length.toLocaleString()+' / '+data.length.toLocaleString()+' 件'
- $('#stats').innerHTML=k==='rank'?'<p class="muted">'+current.length+'曲 ・ 計 '+current.reduce((n,x)=>n+x.rows.length,0)+'回 ／ '+(f.sort||'披露回数順')+'（トークのみ除外）</p>':''
+ $('#stats').innerHTML=k==='rank'?'<p class="muted">'+esc(f.sort||'披露回数順')+'　'+(f.sort==='最終披露から長い順'?jpDay()+' 時点・最終披露からの経過日数':f.sort?.includes('間隔')?'条件内で2回以上披露した曲が対象。同日の披露は0日。':'計 '+current.reduce((n,x)=>n+x.rows.length,0)+'回')+'</p>':k==='articles'?'<p class="muted">資料台帳でWeb全文公開と記録された記事です。記事名から掲載元へ移動します。</p>':''
  if(k==='rank')$('#status').textContent='対象 '+current.length+'曲'
  if(k==='prism')$('#status').textContent=current.length+'枠 ／ 全'+data.length+'枠（予定・未実装を含む）'
  if(['program','radio','live'].includes(k)){
@@ -1477,9 +1501,7 @@ function browse(k,params){
  $('#results').innerHTML=displayed.map(r=>'<article><div><span class="'+(r.bonus?'discBonus':'discMain')+'">'+(r.bonus?'特典':'本編')+'</span><h3>'+esc(shortDisc(r.title))+'</h3><p>'+esc(r.desc)+'</p><div class="discDates">'+r.shows.slice().sort((a,b)=>a.day.localeCompare(b.day)||a.name.localeCompare(b.name,'ja')).map(e=>'<a href="'+href('event',e)+'">'+esc(e.name.match(/(?:DAY[12](?: [昼夜]公演)?|[昼夜]公演)$/i)?.[0]||'公演')+' セトリ ›</a>').join('')+'</div></div><div><small>収録商品</small>'+r.discs.map(v=>'<a href="'+href('video',v)+'">'+esc(shortDisc(v.name))+' ›</a>').join('')+(r.edition?'<p>'+esc(r.edition)+'</p>':'')+'</div></article>').join('')||emptySearch(f.q)
  $('#more').hidden=true;return
  }
- if(k==='price'&&current.length){
- $('#results').className='prices';$('#results').innerHTML=priceView(current);$('#more').hidden=true;return
- }
+
  if(k==='radio'||k==='program')$('#status').textContent=current.length+(k==='radio'?'回':'件')+' ／ 全'+data.length+(k==='radio'?'回':'件')
  if(k==='song'){
  const base=current.filter(x=>x.nativeRow).length

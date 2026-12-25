@@ -275,6 +275,13 @@ main[data-page=rank] #stats p{margin-top:0}
 #trackQuery{width:100%}
 #trackKind{max-width:100%}
 .itemFoot{flex-wrap:wrap}
+
+.eventHeading{background:var(--stripe) top left/100% 5px no-repeat;padding-top:8px}
+.eventRefs>div{display:grid;grid-template-columns:9em 1fr;gap:8px;border-top:1px solid #e1e8ef;padding:12px 0;align-items:baseline}
+.eventRefs strong{font-size:14px;color:#405772}
+.eventRefs a{color:#135888;overflow-wrap:anywhere;line-height:1.6}
+main .eventTile .showLabels a{color:#34526b;background:#f1f6fa}
+@media(max-width:600px){.eventRefs>div{grid-template-columns:1fr;gap:3px}}
 </style>
 <header></header><aside></aside><dialog aria-label="全メニュー"></dialog><footer></footer>
 <style>
@@ -899,8 +906,14 @@ main .episode:has(iframe) .clip button[data-play]{width:auto}
 .airCompact .episode{grid-template-columns:160px 1fr;padding-block:10px}
 @media(max-width:1120px){main .episode{grid-template-columns:minmax(0,1fr) 115px;gap:7px 12px}.episodeDate{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.episodeTitle,.episodeCast{grid-column:1}.episodePlay{grid-column:2;grid-row:1/4}.episode:has(iframe) .episodePlay{grid-row:auto}}
 @media(max-width:650px){main .episode,.airCompact .episode{grid-template-columns:minmax(0,1fr);padding:14px;gap:8px}.episodeDate{justify-content:space-between;gap:4px}.episodePlay{grid-column:1;grid-row:auto}main .episode .clip{justify-content:flex-start;gap:15px}main .episode .clip button[data-play]{width:auto;min-height:44px;padding:7px 16px}main .episode .clip>a{min-height:44px;font-size:14px}main .episode .airLine{grid-template-columns:47px 1fr}main .episode .airCast{padding:4px 6px}.episodeDate time{font-size:12px}}
+</style><style>.webArticle{background:white;padding:16px;border:1px solid #dce3ed;border-radius:12px;min-width:0;overflow-wrap:anywhere}.webArticle small{font-size:14px;color:#54617a}.webArticle h3{font-size:16px;line-height:1.6;margin:6px 0}.webArticle h3 a{color:#1d467e}main[data-page=articles] #results{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:12px;display:grid}main[data-page=rank] .record strong{white-space:nowrap}main[data-page=rank] .record small{white-space:normal;line-height:1.55;font-size:13px}main[data-page=rank] #sort{max-width:100%;min-width:0}@media(max-width:650px){main[data-page=rank] .bar #sort{grid-column:1/-1;width:100%}}
+main .pickMany .pickList label:not([hidden]){display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:42px;padding:5px 6px;overflow-wrap:anywhere;color:#263855;font-size:15px}
+main .pickMany .pickList label input[type=checkbox]{width:18px!important;min-width:18px!important;max-width:18px;height:18px;min-height:0!important;flex:0 0 18px;margin:0;padding:0}
+main .pickMany[data-field=year] .pickList>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:3px}
+main .pickMany[data-field=year] .pickList>div label{background:#f2f6fa;border-radius:6px}
+main .pickMany[data-field=year] .pickList>div label:has(:checked){background:#dcebf9}
 </style><main id="main"></main>
-<script src="data.js?v=f3d2c563df"></script><script src="app.js?v=63b7f3470d"></script></html>
+<script src="data.js?v=97134279ec"></script><script src="app.js?v=72fd0fcfca"></script></html>
 
 
 
