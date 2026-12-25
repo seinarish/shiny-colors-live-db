@@ -58,7 +58,13 @@ for(const [i,[name,tag,s,d,...links]] of db.programs.entries()){
 for(const [i,[id,d,title,type,unit,mc,guest,v]] of db.radio.entries()){
  const people=unique(db.guests.filter(r=>r[1]===id).map(r=>r[0]))
  const x=entry('radio',id,'第'+id+'回　'+title,d,type||'通常回',showNames(people),people,details(['ユニット',unit],['マンスリーMC',mc],['ゲスト',guest])+row('公式配信',ext(v,'配信ページ')),v,unit+' '+guest+' '+mc)
- Object.assign(x,{title,unit,mc:parts(mc),guest:parts(guest),roles:db.roles[i]||[]})
+ const names=v=>parts((v||'').replaceAll('・','、'))
+ const [later,absent,skip,reading]=db.roles[i]||[]
+ const seen=new Set()
+ const take=v=>names(v).filter(n=>!seen.has(n)&&seen.add(n))
+ const roles=[later,...[absent,skip,reading].map(v=>take(v).join('、'))]
+ const hosts=take(mc)
+ Object.assign(x,{title,unit,mc:hosts,guest:take(guest),roles})
  x.text+=norm('第'+id+'回 '+id+'回')
 
 }
@@ -125,7 +131,7 @@ function player(v,t){
 function videos(a){
  const found=new Map()
  for(const [t,v] of a)if(playerId(v)&&!found.has(playerId(v)))found.set(playerId(v),player(v,t))
- return found.size?'<details class="panel media" open><summary>音源・映像　'+found.size+'件</summary>'+[...found.values()].join('')+'</details>':''
+ return found.size?'<section class="panel media"><div class="flatTitle">音源・映像　'+found.size+'件</div>'+[...found.values()].join('')+'</section>':''
 }
 main.addEventListener('click',e=>{
  const button=e.target.closest('button[data-play]')
@@ -352,7 +358,7 @@ function songBody(x){
  return row('楽曲区分',esc(x.category))+ (s?details(['音源の長さ','フル '+model.durationText(s.durations.full)+' ／ シャニソン '+model.durationText(s.durations.game)],['フル音源公開日',model.fullReleaseFor(s)?.date]):'')+(staff?'<h2>制作クレジット</h2><div class="panel">'+staff+'</div>':'')+
  videos(x.media)+row('収録アルバム',foldText(discs.map(a=>'<a href="'+href('album',a)+'">'+esc(a.name)+'</a>').join('<br>'),discs.length+'枚を表示',discs.length>3))+
  gameInfo(x)+
- (extra.length?'<details class="panel"><summary>配信・ソロコレなどの登録情報</summary>'+extra.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':'')
+ (extra.length?'<section class="panel"><div class="flatTitle">配信・ソロコレなどの登録情報</div>'+extra.map(v=>'<p>'+esc(v)+'</p>').join('')+'</section>':'')
 }
 function albumBody(a){
  const related=list.album.filter(x=>a.related.includes(x.id))
@@ -373,7 +379,7 @@ function showLink(name){
  return '<a class="eventRef" href="'+url('event',name)+'">'+esc(title)+'</a>'
 }
 function foldText(html,caption,fold){
- return fold?'<details class="moreText"><summary>'+esc(caption)+'</summary>'+html+'</details>':html
+ return fold?'<section class="moreText"><div class="flatTitle">'+esc(caption)+'</div>'+html+'</section>':html
 }
 function airRoleMatch(x,role,people,mode){
  const names=role==='MC'?x.mc:x.guest
@@ -399,7 +405,7 @@ function broadcast(k,x,detail=false){
  const links=(x.resources||[]).map((v,j)=>v?outside(v,['告知','まとめ','まとめ 2','まとめ 3'][j]):'').filter(Boolean)
  const theme=radio?unitStyle(parts(x.unit)):'' 
  const actions=play||links.length?'<div class="airActions">'+play+(!detail&&!play?links[0]||'':'')+'</div>':''
- const names=foldText(credits,'出演者 '+x.people.length+'人を表示',!detail&&x.people.length>7)
+ const names=credits
  if(detail){
  const items=list[k],pos=items.indexOf(x)
  const nav=[[-1,'次の回'],[1,'前の回']].map(([d,t])=>items[pos+d]?'<a href="'+href(k,items[pos+d])+'">'+t+(radio?' ・ 第'+esc(items[pos+d].id)+'回':'')+'</a>':'').join('')
@@ -533,7 +539,7 @@ function home(){
  '<h2>生配信の予定・記録</h2><div class="airList">'+list.program.filter(x=>x.stream).slice(0,3).map(x=>broadcast('program',x)).join('')+'</div><p class="muted">更新日　'+esc(db.asOf.slice(0,10))+'</p>'
  $('.homeTop').insertAdjacentHTML('afterend','<div class="homeShort"><a href="#mine">☆ マイページ</a><a href="#guidebook">使い方</a><a href="#sources">出典・更新履歴</a></div>'+
  (savedList('stars').length?'<div class="quick">'+savedList('stars').slice(0,5).map(n=>'<a href="#search?q='+encodeURIComponent(n)+'">'+esc(n)+'</a>').join('')+'</div>':'')+
- (savedList('recent').length&&!personal.private?'<details class="lastItems"><summary>最近見た項目</summary><div class="quick">'+userLinks('recent',6)+'</div></details>':''))
+ (savedList('recent').length&&!personal.private?'<section class="lastItems"><div class="flatTitle">最近見た項目</div><div class="quick">'+userLinks('recent',6)+'</div></section>':''))
  if(matchMedia('(max-width:350px)').matches)$('.homeTop input').placeholder='楽曲・公演などを検索'
  const recent=recentPages()
  if(recent.length){
@@ -664,7 +670,7 @@ function attendance(params){
  const arr=grouped.get(s)
  if(!arr)continue
  const content=key?'<div class="quick">'+arr.map(r=>'<a href="'+toCast(r.person)+'">'+esc(r.person)+'</a>').join('')+'</div>':arr.map(r=>'<a class="record" href="'+toShow(r)+'"><div><small>'+esc(attDay(r)||'日付未照合')+'</small><b>'+showName(r)+'</b><small>'+esc(r.venue)+'</small></div>'+icon('next')+'</a>').join('')
- html+='<details class="roster" '+(select.value||statuses.indexOf(s)<7?'open':'')+'><summary>'+badge(s)+'　'+arr.length+(key?'名':'件')+'</summary>'+content+'</details>'
+ html+='<section class="roster"><div class="flatTitle">'+badge(s)+'　'+arr.length+(key?'名':'件')+'</div>'+content+'</section>'
  }
  }else{
  const order=c=>cast.includes(c)?cast.indexOf(c):db.idolColors[c]?100:80
@@ -683,24 +689,7 @@ function attendance(params){
  $('#attcsv').onclick=()=>archive.csv([['開催日','公演','日程','会場','キャスト','状況'],...rows.map(r=>[attDay(r),...db.attendance[r.i].slice(0,4),r.status])],'参加履歴')
  $('#results').innerHTML=rows.length?html:emptySearch(find.value)
  if(select.value)for(const a of document.querySelectorAll('#results a[href^="#attendance?"]'))a.href+='&status='+encodeURIComponent(select.value)
- for(const group of document.querySelectorAll('.roster')){
- const cards=[...group.querySelectorAll('.record')]
- if(cards.length>12){
- const more=document.createElement('button');more.className='action';more.textContent='残り'+(cards.length-12)+'件を表示'
- cards.slice(12).forEach(el=>el.hidden=true)
- more.onclick=()=>{cards.forEach(el=>el.hidden=false);more.remove()}
- group.append(more)
- }
- }
- const box=$('.shows')
- if(box&&box.children.length>16){
- const cards=[...box.children]
- let end=16
- const button=document.createElement('button')
- const show=()=>{cards.forEach((v,i)=>v.hidden=i>=end);button.hidden=end>=cards.length;button.textContent='さらに表示（残り '+(cards.length-end)+'公演）'}
- button.onclick=()=>{end=Math.min(end+16,cards.length);show()}
- box.after(button);show()
- }
+
  }
  find.oninput=select.onchange=paint;paint()
 }
@@ -772,7 +761,7 @@ function search(q){
  if(k==='rank')continue
  const a=(k==='song'?songCatalog:list[k]).filter(x=>matches(k==='member'?{text:[x.name,x.tag,db.people.find(r=>r[0]===x.name)?.[1]].join(' ')}:x,q))
  a.sort((x,y)=>Number(kanaKey(y.name)===kanaKey(q))-Number(kanaKey(x.name)===kanaKey(q)))
- if(a.length)html+='<details class="searchGroup" '+(!html?'open':'')+'><summary>'+labels[k]+'　'+a.length+'件</summary>'+grid(k,a.slice(0,3))+'<a href="#'+k+'?q='+encodeURIComponent(q)+(k==='attendance'?'&global=1':k==='song'?'&scope='+encodeURIComponent('その他の楽曲も表示'):'')+'">全'+a.length+'件を見る →</a></details>'
+ if(a.length)html+='<section class="searchGroup"><div class="flatTitle">'+labels[k]+'　'+a.length+'件</div>'+grid(k,a.slice(0,3))+'<a href="#'+k+'?q='+encodeURIComponent(q)+(k==='attendance'?'&global=1':k==='song'?'&scope='+encodeURIComponent('その他の楽曲も表示'):'')+'">全'+a.length+'件を見る →</a></section>'
  }
  main.insertAdjacentHTML('beforeend',html||emptySearch(''))
 }
@@ -811,13 +800,11 @@ function summaryBars(pairs,suffix='件',callback=''){
 function tally(a){const m=new Map();for(const v of a)if(v)m.set(v,(m.get(v)||0)+1);return [...m].sort((a,b)=>b[1]-a[1])}
 function annual(a,unit){
  const counts=tally(a.map(year)).sort((a,b)=>a[0].localeCompare(b[0]))
- return counts.length?'<details class="analysis"><summary>年別の'+unit+'</summary>'+summaryBars(counts)+'</details>':''
+ return counts.length?'<section class="analysis"><div class="flatTitle">年別の'+unit+'</div>'+summaryBars(counts)+'</section>':''
 }
 function compactList(items,draw,empty='該当する記録はありません。'){
  if(!items.length)return '<p class="muted">'+empty+'</p>'
- let html=items.slice(0,12).map(draw).join('')
- for(let i=12;i<items.length;i+=20)html+='<details class="pageChunk"><summary>'+ (i+1)+'〜'+Math.min(i+20,items.length)+'件目</summary>'+items.slice(i,i+20).map(draw).join('')+'</details>'
- return html
+ return items.map(draw).join('')
 }
 function tabs(names,renderTab,initial=0){
  const mount=$('#tabBody')
@@ -847,7 +834,7 @@ function profileView(k,x,heading){
  return '<div class="trackFilter"><input type="search" id="profileQuery" aria-label="曲名で絞り込む" placeholder="曲名で絞り込む"><span id="matchedTracks">'+tracks.length+'曲</span></div>'+
  '<div class="profileTracks">'+tracks.map(([n,num])=>{
  const dates=records.get(n).map(r=>'<a href="'+href('event',events.get(r.source[0]))+'"><time>'+esc(r.day)+'</time><span>'+esc(r.source[0])+'</span></a>').join('')
- return '<article><div class="trackLine">'+link('song',n)+'<b>'+num+'回</b></div><details><summary aria-label="'+esc(n)+'の披露履歴">履歴</summary><div class="trackDates">'+dates+'</div></details></article>'
+ return '<article><div class="trackLine">'+link('song',n)+'<b>'+num+'回</b></div><div class="trackDates">'+dates+'</div></article>'
  }).join('')+'</div><p id="noTracks" hidden>一致する曲がありません。</p>'
  }
  $('#tabBody').oninput=e=>{
@@ -864,9 +851,7 @@ function profileView(k,x,heading){
  }
  el.hidden=!matched
  if(matched)total++
- const details=el.querySelector('details')
- details.open=!!matched&&!terms.every(w=>common.includes(w))
- el.querySelector('summary span').textContent=matched+'曲'
+ el.querySelector('.showHeading span').textContent=matched+'曲'
  }
  $('#matchedShows').textContent=total+'公演'
  $('#noShows').hidden=total!==0
@@ -893,7 +878,7 @@ function profileView(k,x,heading){
  const title=name.replace(/^THE IDOLM@STER SHINY COLORS\s+/i,'')
  const day=title.match(/\s+(DAY\s*\d+(?:\s*[昼夜]公演)?)$/i)
  const songs=rows.map(r=>'<a href="'+url('song',r.name)+'"><small>'+esc(r.source[1])+'</small><span>'+esc(r.name)+'</span>'+icon('next')+'</a>').join('')
- return '<article data-index="'+i+'"><details><summary><time>'+esc(show.day)+'</time>'+(day?'<b>'+esc(day[1])+'</b>':'')+'<span>'+rows.length+'曲</span><strong>'+esc(day?title.slice(0,day.index):title)+'</strong></summary><div class="showSongs">'+songs+'</div></details><a class="showFull" href="'+href('event',show)+'" aria-label="'+esc(name)+'の公演詳細">公演詳細 '+icon('next')+'</a></article>'
+ return '<article data-index="'+i+'"><header class="showHeading"><time>'+esc(show.day)+'</time>'+(day?'<b>'+esc(day[1])+'</b>':'')+'<span>'+rows.length+'曲</span><strong>'+esc(day?title.slice(0,day.index):title)+'</strong></header><div class="showSongs">'+songs+'</div><a class="showFull" href="'+href('event',show)+'" aria-label="'+esc(name)+'の公演詳細">公演詳細 '+icon('next')+'</a></article>'
  }).join('')+'</div><p id="noShows" hidden>一致する公演がありません。</p>'
  }
  tabs(units,i=>{
@@ -936,7 +921,7 @@ function priceView(items){
  const pairs=yrs.map(y=>{const a=rows.filter(x=>year(x)===y);return [y+'年 ('+a.length+'件)',Math.round(a.reduce((s,x)=>s+x.amount,0)/a.length)]})
  return pairs.length?'<h3>'+esc(c)+'</h3>'+summaryBars(pairs,'円'):''
  }).join('')
- return '<details class="analysis"><summary>年別の平均登録価格グラフ</summary><p class="muted">絞り込み後の価格をカテゴリ別に単純平均。版・席種の構成により変動します。各行の基準日を使用し、中止公演は予定日で集計します。</p>'+charts+'</details><div class="costTable"><table><thead><tr><th>対象・種別</th><th>基準日</th><th>価格</th></tr></thead><tbody>'+items.map(x=>'<tr><td><a href="'+href('price',x)+'">'+esc(x.name)+'</a><small>'+esc(x.tag+' ・ '+x.edition)+'</small></td><td>'+esc(x.day)+'<small>'+esc(x.basis)+'</small></td><td>'+yen(x.amount)+'</td></tr>').join('')+'</tbody></table></div>'
+ return '<section class="analysis"><div class="flatTitle">年別の平均登録価格グラフ</div><p class="muted">絞り込み後の価格をカテゴリ別に単純平均。版・席種の構成により変動します。各行の基準日を使用し、中止公演は予定日で集計します。</p>'+charts+'</section><div class="costTable"><table><thead><tr><th>対象・種別</th><th>基準日</th><th>価格</th></tr></thead><tbody>'+items.map(x=>'<tr><td><a href="'+href('price',x)+'">'+esc(x.name)+'</a><small>'+esc(x.tag+' ・ '+x.edition)+'</small></td><td>'+esc(x.day)+'<small>'+esc(x.basis)+'</small></td><td>'+yen(x.amount)+'</td></tr>').join('')+'</tbody></table></div>'
 }
 function ranked(items,f){
  const m=f.multi
@@ -1108,10 +1093,9 @@ function groupedView(k,items,mode){
  const box=$('#results');box.className='collection'
 
  if(multiViews.includes(k))changeView(blocks)
- box.innerHTML='<select id="jump" aria-label="グループに移動"><option value="">'+mode+'を選んで移動</option>'+entries.map(([t],i)=>'<option value="s'+i+'">'+esc(t)+'</option>').join('')+'</select>'+entries.map(([t,rows],i)=>'<details class="bundle" id="s'+i+'" '+(entries.length<=5||i===0?'open':'')+'><summary>'+esc(t)+' <span>'+rows.length+(k==='costume'?'着':'件')+'</span></summary></details>').join('')
- function fill(i){const el=$('#s'+i);if(el.open&&!el.querySelector('.grid,.airList'))el.insertAdjacentHTML('beforeend','<div class="'+(['radio','program'].includes(k)?'airList':'grid')+'">'+entries[i][1].map(x=>resultCard(k,x)).join('')+'</div>')}
- entries.forEach((r,i)=>{const el=$('#s'+i);el.ontoggle=()=>fill(i);fill(i)})
- $('#jump').onchange=e=>{if(e.target.value){const el=document.getElementById(e.target.value);el.open=true;fill(+el.id.slice(1));el.scrollIntoView();e.target.value=''}}
+ box.innerHTML='<select id="jump" aria-label="グループに移動"><option value="">'+mode+'を選んで移動</option>'+entries.map(([t],i)=>'<option value="s'+i+'">'+esc(t)+'</option>').join('')+'</select>'+
+ entries.map(([t,rows],i)=>'<section class="bundle" id="s'+i+'"><h2>'+esc(t)+' <small>'+rows.length+(k==='costume'?'着':'件')+'</small></h2><div class="'+(['radio','program'].includes(k)?'airList':'grid')+'">'+rows.map(x=>resultCard(k,x)).join('')+'</div></section>').join('')
+ $('#jump').onchange=e=>{if(e.target.value){document.getElementById(e.target.value).scrollIntoView();e.target.value=''}}
  $('#more').hidden=true
 }
 function setupTools(k,select,controls,f){
@@ -1379,12 +1363,12 @@ function browse(k,params){
  if(k==='prism')$('#status').textContent=current.length+'枠 ／ 全'+data.length+'枠（予定・未実装を含む）'
  if(['program','radio','live'].includes(k)){
  const counts=cast.filter(c=>!m.person?.includes(c)&&c!==f.second).map(c=>[c,current.filter(x=>parts(c).some(n=>x.people.includes(n))).length]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1])
- $('#stats').innerHTML=(counts.length?'<details class="analysis"><summary>'+ (m.person?.length?'共演':'出演')+'件数を比較</summary>'+summaryBars(counts,'件','data-cast')+'</details>':'')+annual(current,k==='live'?'歌唱記録':'放送・出演記録')
+ $('#stats').innerHTML=(counts.length?'<section class="analysis"><div class="flatTitle">'+ (m.person?.length?'共演':'出演')+'件数を比較</div>'+summaryBars(counts,'件','data-cast')+'</section>':'')+annual(current,k==='live'?'歌唱記録':'放送・出演記録')
  }
  if(k==='event')$('#stats').innerHTML=annual(current,'公演数（予定を含む）')
  if(k==='video'){
  const entries=current.flatMap(v=>v.mainShows.map(e=>[e,v])).sort(([a],[b])=>b.day.localeCompare(a.day))
- $('#stats').innerHTML='<details class="discLookup"><summary>本編の公演から探す　'+entries.length+'公演</summary>'+archiveTable(['公演日','公演名','収録商品'],entries.map(([e,v])=>tdRow([esc(e.day),showLink(e.name),'<a href="'+href('video',v)+'">'+esc(v.name.replace(/^THE IDOLM@STER SHINY COLORS /,''))+'</a>'])).join(''))+'</details>'
+ $('#stats').innerHTML='<section class="discLookup"><div class="flatTitle">本編の公演から探す　'+entries.length+'公演</div>'+archiveTable(['公演日','公演名','収録商品'],entries.map(([e,v])=>tdRow([esc(e.day),showLink(e.name),'<a href="'+href('video',v)+'">'+esc(v.name.replace(/^THE IDOLM@STER SHINY COLORS /,''))+'</a>'])).join(''))+'</section>'
  }
  if(k==='price'&&current.length){
  $('#results').className='prices';$('#results').innerHTML=priceView(current);$('#more').hidden=true;return
@@ -1491,9 +1475,8 @@ function start(){
  render()
  archive.decorate()
  const state=window.history.state
- if(state?.opened)document.querySelectorAll('main details').forEach((el,i)=>{if(state.opened[i]!=null){el.open=state.opened[i];if(el.open&&el.classList.contains('bundle'))el.ontoggle?.()}})
- if(state?.showCount){let btn=$('.shows + button');for(let i=16;btn&&i<state.showCount;i+=16)btn.click()}
- if(state?.expandedRoster)document.querySelectorAll('.roster').forEach((el,i)=>{if(state.expandedRoster[i])el.querySelector('.action')?.click()})
+ if(state?.opened)document.querySelectorAll('main details').forEach((el,i)=>{if(state.opened[i]!=null){el.open=state.opened[i]}})
+
  if(state?.top){
  const more=$('#more')
  for(let n=0;n<100&&more&&!more.hidden&&document.querySelectorAll('#results .card,#results .record,#results .performance,#results .airItem,#results .libraryEntry,#results .showSong,#results .liveGrid tbody tr').length<state.count;n++)more.click()
@@ -1592,7 +1575,7 @@ function mobileTools(){
  const status=$('#status')
  if(!status)return
  const area=opt.querySelector('div')
- for(const node of [...main.querySelectorAll(':scope > .action,:scope > .viewChoice,:scope > .saveTools,:scope > .listNote,:scope > .moreText')]){
+ for(const node of [...main.querySelectorAll(':scope > .action,:scope > .viewChoice,:scope > .saveTools,:scope > .listNote')]){
  if(node.id==='compare'||node.id==='attView')continue
  area.append(node)
  }

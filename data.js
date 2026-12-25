@@ -657,7 +657,7 @@ function coverArchive(){
  const rr=all.filter(x=>(!kind||x.type===kind||(kind==='joint'&&[types[7],types[8]].includes(x.type)))&&(!brand||x.brands.includes(brand))&&norm([x.s,x.e,x.p,x.r[3],x.day].join(' ')).includes(q))
  const split=kind==='joint'?'<section class="panel"><b>ブランド合同曲 ・ '+unique(rr.map(x=>x.s)).length+'曲</b>'+row('シャニマス参加',rr.filter(x=>x.type===types[7]).length+'回')+row('他ブランドのみ',rr.filter(x=>x.type===types[8]).length+'回')+'<small>原曲がブランド合同の曲を対象にしています。シャニマス単独で歌った回も「シャニマス参加」に含みます。</small></section>':''
  $('#coverResults').innerHTML='<div class="coverCounts"><b>'+rr.length+'件 ・ '+unique(rr.map(x=>x.s)).length+'曲</b><button id="coverCSV">CSV保存</button></div>'+split+
- '<details class="panel"><summary>曲別ランキング</summary>'+summaryBars(tally(rr.map(x=>x.s)).slice(0,10),'回')+'</details>'+scope()+'<small>一覧には集計対象外の記録も表示します。</small><section class="coverList">'+compactList(rr,x=>record(x))+'</section>'
+ '<section class="panel"><div class="flatTitle">曲別ランキング</div>'+summaryBars(tally(rr.map(x=>x.s)).slice(0,10),'回')+'</section>'+scope()+'<small>一覧には集計対象外の記録も表示します。</small><section class="coverList">'+compactList(rr,x=>record(x))+'</section>'
  bind()
  $('#coverCSV').onclick=()=>archive.csv([['日付','公演','曲順','曲名','歌唱形態','歌唱者','ブランド','尺','記録','出典'],...rr.map(x=>[x.day,x.e,x.num,x.s,x.type,x.p,x.brands.join(' ／ '),x.length,x.source?'参考・公式照合前':'登録',x.source])],'カバー検索')
  }
@@ -686,8 +686,8 @@ function coverArchive(){
  function historyEntry(x){
  const singers=parts(x.p)
  const credits=x.source?creditLine(x.p,x.source,x.order):esc(singers.join('、').replaceAll('その他','ほか（氏名未確認）'))
- const body=singers.length>4||x.p.length>36?'<details><summary>歌唱・出演者を表示</summary>'+credits+'</details>':credits
- return '<article class="songShow"><small>'+esc(x.day)+'　'+esc(x.type)+(x.length==='尺未確認'?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+(x.r[4]?'<details><summary>衣装</summary>'+esc(x.r[4])+'</details>':'')+'</article>'
+ const body=credits
+ return '<article class="songShow"><small>'+esc(x.day)+'　'+esc(x.type)+(x.length==='尺未確認'?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+(x.r[4]?'<section><div class="flatTitle">衣装</div>'+esc(x.r[4])+'</section>':'')+'</article>'
  }
  function historyView(name,mode){
  const allRows=historyFor(name),own=allRows.filter(isOriginal)
@@ -822,7 +822,7 @@ function creditsFor(x){
  const main=parts(covers.originalCredit(x.name)||'')
  const rest=x.singers.filter(n=>!main.includes(n))
  return '<p class="originalName"><span>原曲歌唱</span><strong>'+ (singerLinks(main)||'名義未登録')+'</strong></p>'+
- (rest.length?'<details class="moreText"><summary>別音源の歌唱者 '+rest.length+'名義</summary>'+singerLinks(rest)+'</details>':'')
+ (rest.length?'<section class="moreText"><div class="flatTitle">別音源の歌唱者 '+rest.length+'名義</div>'+singerLinks(rest)+'</section>':'')
 }
 function gameInfo(x){
  const s=byTitle.get(x.name)
