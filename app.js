@@ -569,7 +569,7 @@ function changeView(useBlocks){
  $('#results').classList.toggle('blocks',blocks)
  for(const b of document.querySelectorAll('.viewChoice button'))b.setAttribute('aria-pressed',String((b.id==='blocks')===blocks))
 }
-function itemCard(k,x){
+function itemCard(k,x,grouped=false){
  const album=k==='album',a=x.disc
  const tags=album?x.tag:x.kind
  const theme=album?unitStyle(parts((a.artist||'').replaceAll(' ／ ','、'))):unitStyleForKind(x.tag)
@@ -577,7 +577,10 @@ function itemCard(k,x){
  const title=x.name.startsWith(x.tag+' ')?x.name.slice(x.tag.length+1):x.name
  const number=title.match(/^(\d\d)(?:\s+|$)/)
  const song=number?title.slice(number[0].length):title
- return '<a class="sleeve" style="'+theme+'" href="'+href(k,x)+'"><small>'+esc(x.tag)+(number?'<b>'+number[1]+'</b>':'')+'</small><strong>'+esc(song||a.shortTitle)+'</strong><span>'+esc(a.artist||'')+'</span><time>'+esc(x.day)+'</time></a>'
+ const badge=number?'<b>'+number[1]+'</b>':''
+ const label=grouped?'':esc(x.tag)
+ const primary=song||(grouped&&a.artist?a.artist:a.shortTitle)
+ return '<a class="sleeve" style="'+theme+'" href="'+href(k,x)+'" aria-label="'+esc(a.shortTitle)+'">'+(label||badge?'<small>'+label+badge+'</small>':'')+'<strong>'+esc(primary)+'</strong>'+(a.artist&&a.artist!==primary?'<span>'+esc(a.artist)+'</span>':'')+'<time>'+esc(x.day)+'</time></a>'
  }
  const count=album?(a.officialIndex?a.trackCount+'曲 ・ 公式INDEX':x.rows.length?'登録 '+x.rows.length+'件':'収録内容未登録'):eventState(x.day,x.rows.length)
  const description=album?a.artist:x.venue
@@ -1293,7 +1296,11 @@ function browse(k,params){
  let current=[],shown=0
  function more(){
  const next=current.slice(shown,k==='album'?current.length:shown+48)
- $('#results').insertAdjacentHTML('beforeend',next.map(x=>resultCard(k,x)).join(''))
+ if(k==='album'&&!f.sort){
+ const groups=new Map()
+ for(const x of next)bucket(groups,seriesHeading(x.disc)||'その他',x)
+ $('#results').innerHTML=[...groups].map(([series,albums])=>'<h2 class="albumHeading">'+esc(series)+'<small>'+albums.length+'枚</small></h2>'+albums.map(x=>itemCard(k,x,true)).join('')).join('')
+ }else $('#results').insertAdjacentHTML('beforeend',next.map(x=>resultCard(k,x)).join(''))
  shown+=next.length
  $('#more').hidden=shown>=current.length
  $('#more').textContent='さらに表示（残り '+(current.length-shown)+' 件）'
