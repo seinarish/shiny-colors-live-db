@@ -439,6 +439,12 @@ function broadcast(k,x,detail=false){
  const nav=[[-1,'次の回'],[1,'前の回']].map(([d,t])=>items[pos+d]?'<a href="'+href(k,items[pos+d])+'">'+t+(radio?' ・ 第'+esc(items[pos+d].id)+'回':'')+'</a>':'').join('')
  return '<a href="#'+k+'">← '+(radio?'シャニラジ':'生配信')+'一覧</a><h1>'+esc(x.name)+'</h1><p>'+esc(x.day)+'</p><section class="airItem" style="'+theme+'">'+top+actions+names+(links.length?'<div class="quick">'+links.join('')+'</div>':'')+(x.clips||'')+'</section><nav class="quick">'+nav+'</nav>'
  }
+ if(radio){
+ const link=href(k,x)
+ const type=x.tag==='通常回'?'':'<span class="episodeKind">'+esc(x.tag)+'</span>'
+ const unit=x.unit?'<span class="episodeUnit">'+esc(x.unit)+'</span>':''
+ return '<article class="episode" style="'+theme+'"><div class="episodeDate"><a href="'+link+'">第'+esc(x.id)+'回</a><time>'+esc(x.day)+'</time></div><div class="episodeTitle"><h2><a href="'+link+'">'+esc(title||'シャニラジ')+'</a></h2>'+type+unit+'</div><div class="episodeCast">'+credits+'</div><div class="episodePlay">'+(play||'<a href="'+link+'">詳細を見る ›</a>')+'</div></article>'
+ }
  return '<article class="airItem" style="'+theme+'">'+meta+top+'<h2><a href="'+href(k,x)+'">'+esc(title||x.name)+'</a></h2>'+names+'<div class="airFoot">'+actions+'<a href="'+href(k,x)+'">詳細 ›</a></div></article>'
 }
 function resultCard(k,x){
@@ -780,7 +786,7 @@ function seriesView(items){
  html+='<h3 class="series" id="block'+index+'">'+esc(series)+'<small>'+counts.get(group+series)+'曲</small></h3><div class="tracks">'
  }
  const singers=x.nativeRow?x.primary.join(' ／ '):covers.originalCredit(x.name)||x.category||''
- html+='<a class="track" style="'+x.unitStyle+'" href="'+href('song',x)+'"><i>'+esc(x.volume?'Vol. '+x.volume:x.solo?'ソロ':'♪')+'</i><div><b>'+esc(x.display||x.name)+'</b>'+(singers?'<span>'+esc(singers)+'</span>':'')+'</div><small>全'+covers.historyFor(x.name).length+'回</small>'+icon('next')+'</a>'
+ html+='<a class="track" style="'+x.unitStyle+'" href="'+href('song',x)+'"><i>'+esc(x.volume?'Vol. '+x.volume:x.solo?'ソロ':'♪')+'</i><div><b>'+esc(x.display||x.name)+'</b>'+(singers?'<span>'+singers.split(' ／ ').map(n=>'<em>'+esc(n)+'</em>').join(' ')+'</span>':'')+'</div><small>全'+covers.historyFor(x.name).length+'回</small>'+icon('next')+'</a>'
  }
  $('#results').className='collection'
  changeView(blocks)
@@ -1843,7 +1849,7 @@ function analyticsView(){
  if(!publicHost){if(settings)settings.textContent='プレビューでは計測していません。';return}
  const controls=()=>'<button data-ga="yes">許可する</button><button data-ga="no">許可しない</button>'
  if(settings)settings.innerHTML='現在の設定　'+(gaPermission==='yes'?'許可':'オフ')+'<br>'+controls()
- if(!gaPermission&&!$('#gaNotice')&&!settings){
+ if(!gaPermission&&main.dataset.page==='home'&&!$('#gaNotice')&&!settings){
  const el=document.createElement('section')
  el.id='gaNotice'
  el.innerHTML='<span>利用状況の集計にGoogle AnalyticsとCookieを使用してもよいですか？ <a href="#sources">詳細</a></span><div>'+controls()+'</div>'
