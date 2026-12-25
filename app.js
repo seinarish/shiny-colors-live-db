@@ -162,7 +162,7 @@ function prismData(separate){
  const singers=unique(r.singers.length?r.singers:r.recordings.flatMap(t=>t.singers))
  const types=formats(r.prism)
  const vocals=r.prism.vocals.status==='implemented'
- const displaySeries=couplingDisc(r)||(/既存楽曲2DMV/.test(r.prismSeries)?r.recordings?.[0]?.album||'アルバム別 2DMV':r.prismSeries)
+ const displaySeries=mvSeries(couplingDisc(r)||(/既存楽曲2DMV/.test(r.prismSeries)?r.recordings?.[0]?.album||'シリーズ別 2DMV':r.prismSeries))
  const info=[displaySeries,...singers,...types,vocals?'歌い分け':''].filter(Boolean).join(' ・ ')
  const x=entry('prism',i,r.title,r.implementation.date||'',stateNames[r.implementation.status],info,singers)
  x.text+=norm(' '+(r.song?.aliases||[]).join(' '))
@@ -180,6 +180,9 @@ function prismHeader([unit,label]){
  return '<th scope="col" title="'+esc(unit)+'" style="background:'+bg+';color:'+(lum>.179?'#000':'#fff')+'">'+esc(label)+'</th>'
 }
 
+function mvSeries(album){
+ return album.replace(/\s+\d{2}(?:\s.*)?$/,'').replace(/^COLORFUL FE@THERS\s+-.*-$/,'COLORFUL FE@THERS').replace(/^Synse-Side$/,'Synthe-Side').replace(/^THE IDOLM@STER /,'')
+}
 function couplingDisc(row){
  if(!row.prismSeries?.startsWith('B面・C面（BRILLI@NT WING'))return ''
  return row.recordings.find(r=>couplingOrder.some(s=>r.album.startsWith(s+' ')))?.album||''
@@ -199,12 +202,16 @@ function matrix(items,prismSeries=true){
  const albums=new Map()
  for(const item of new Set(mvSections.flatMap(s=>s.rows.flatMap(g=>g.bands.flat())).filter(Boolean))){
  const title=couplingDisc(item.row)||item.recording?.album||item.row.recordings?.[0]?.album||'収録盤未確認'
- if(!albums.has(title))albums.set(title,[])
- albums.get(title).push([{...item,albumMV:true}])
+ const series=mvSeries(title)
+ if(!albums.has(series))albums.set(series,{series,bands:[],date:'9999'})
+ const group=albums.get(series),date=item.recording?.sortDate||'9999'
+ if(date<group.date)group.date=date
+ group.bands.push([{...item,albumMV:true,discTitle:title}])
  }
- const rows=[...albums].map(([series,bands])=>({series,bands})).sort((a,b)=>(a.bands[0][0].recording?.sortDate||'9999').localeCompare(b.bands[0][0].recording?.sortDate||'9999')||a.series.localeCompare(b.series,'ja',{numeric:true}))
+ const rows=[...albums.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.series.localeCompare(b.series,'ja'))
+ for(const g of rows)g.bands.sort(([a],[b])=>g.series==='COLORFUL FE@THERS'?0:a.discTitle.localeCompare(b.discTitle,'ja',{numeric:true}))
  for(const s of mvSections)sections.splice(sections.indexOf(s),1)
- if(rows.length)sections.push({id:'2d',title:'アルバム別 2DMV',columns:[['2DMV','収録曲・2DMV']],rows})
+ if(rows.length)sections.push({id:'2d',title:'シリーズ別 2DMV',columns:[['2DMV','収録曲・2DMV']],rows})
  }
  const short={'2d':'2D','3d':'3D',xr:'xR',playable:'譜面','mv-only':'視聴'}
  const pill=(k,t)=>'<span class="pf pf-'+k+'">'+esc(t)+'</span>'
@@ -213,8 +220,9 @@ function matrix(items,prismSeries=true){
  const r=item.row,status=r.implementation.status
  if(item.albumMV){
  const done=!!r.prism.details['2d']
- const title='<strong>'+esc(r.title)+'</strong><small>'+esc((r.singers||[]).join('、'))+'</small><b>'+(done?'2DMV 実装済み':'2DMV 未実装')+'</b>'
- return '<td class="mvState '+(done?'ready':'waiting')+'">'+(r.song?'<a href="'+url('song',r.song.title)+'">'+title+'</a>':title)+'</td>'
+ const singers=r.singers?.length?r.singers:item.recording?.singers||[]
+ const title='<strong>'+esc(r.title)+'</strong><small>'+esc(singers.join('、'))+'</small><b>'+(done?'✓ 実装済み':'未実装')+'</b>'
+ return '<div class="mvState '+(done?'ready':'waiting')+'" title="'+esc(item.discTitle)+'" style="'+unitStyle(singers)+'">'+(r.song?'<a href="'+url('song',r.song.title)+'">'+title+'</a>':title)+'</div>'
  }
  const tags=model.prismFormats.filter(([k])=>r.prism.details[k]).map(([k,t])=>pill(k,short[k]||t))
  if(!tags.length||r.scheduleWindow||status!=='implemented')tags.push(pill('state',r.scheduleWindow||stateNames[status]))
@@ -224,7 +232,7 @@ function matrix(items,prismSeries=true){
  return '<td class="'+status+'">'+(r.song?'<a title="'+esc([r.title,r.implementation.date,...formats(r.prism)].filter(Boolean).join(' ・ '))+'" href="'+url('song',r.song.title)+'">'+content+'</a>':'<div>'+content+'</div>')+'</td>'
  }
  return '<div class="quick matrixNav">'+sections.map((s,i)=>'<button data-jump="'+i+'">'+esc(s.title)+'</button>').join('')+'</div><div class="pfLegend">'+model.prismFormats.slice(0,3).map(([k,t])=>pill(k,t)).join('')+pill('vocals','歌い分け実装済み')+'　譜面＝リズムゲーム　視聴＝MV視聴専用</div>'+
- sections.map((s,i)=>'<h2 id="section'+i+'" style="scroll-margin-top:85px">'+esc(s.title)+'</h2><div class="prismCross" tabindex="0"><table style="--cols:'+s.columns.length+'"><thead><tr><th>'+(['existing','new'].includes(s.id)?'周回':'シリーズ')+'</th>'+s.columns.map(prismHeader).join('')+'</tr></thead>'+s.rows.map((g,j)=>'<tbody>'+(g.disc&&g.series.slice(0,-3)!==s.rows[j-1]?.series.slice(0,-3)?'<tr class="discBreak"><th colspan="'+(s.columns.length+1)+'"><span>'+esc(g.series.slice(0,-3))+'　／　B面・C面</span></th></tr>':'')+g.bands.map((cells,i)=>'<tr>'+(i?'':'<th scope="rowgroup" rowspan="'+g.bands.length+'">'+(g.disc?'<span class="discSeries">'+esc(g.series.replace(/ [0-9]+$/,''))+'</span><b class="discNo">'+esc(g.series.match(/[0-9]+$/)?.[0])+'</b>':esc(g.series))+'</th>')+cells.map(cell).join('')+'</tr>').join('')+'</tbody>').join('')+'</table></div>').join('')
+ sections.map((s,i)=>s.id==='2d'&&prismSeries?'<h2 id="section'+i+'" style="scroll-margin-top:85px">'+esc(s.title)+'</h2><div class="mvShelf">'+s.rows.map(g=>'<section><h3>'+esc(g.series)+' <small>'+g.bands.filter(([item])=>item.row.prism.details['2d']).length+' / '+g.bands.length+'曲 実装</small></h3><div>'+g.bands.map(([item])=>cell(item)).join('')+'</div></section>').join('')+'</div>':'<h2 id="section'+i+'" style="scroll-margin-top:85px">'+esc(s.title)+'</h2><div class="prismCross" tabindex="0"><table style="--cols:'+s.columns.length+'"><thead><tr><th>'+(['existing','new'].includes(s.id)?'周回':'シリーズ')+'</th>'+s.columns.map(prismHeader).join('')+'</tr></thead>'+s.rows.map((g,j)=>'<tbody>'+(g.disc&&g.series.slice(0,-3)!==s.rows[j-1]?.series.slice(0,-3)?'<tr class="discBreak"><th colspan="'+(s.columns.length+1)+'"><span>'+esc(g.series.slice(0,-3))+'　／　B面・C面</span></th></tr>':'')+g.bands.map((cells,i)=>'<tr>'+(i?'':'<th scope="rowgroup" rowspan="'+g.bands.length+'">'+(g.disc?'<span class="discSeries">'+esc(g.series.replace(/ [0-9]+$/,''))+'</span><b class="discNo">'+esc(g.series.match(/[0-9]+$/)?.[0])+'</b>':esc(g.series))+'</th>')+cells.map(cell).join('')+'</tr>').join('')+'</tbody>').join('')+'</table></div>').join('')
 }
 const songMap=new Map(list.song.map(x=>[x.name,x]))
 const discsBySong=new Map()
@@ -1599,8 +1607,9 @@ function mobileTools(){
 function prismFocus(){
  const nav=$('.matrixNav')
  if(!nav)return
- const blocks=[...main.querySelectorAll('.prismCross')]
+ const blocks=[...main.querySelectorAll('.prismCross,.mvShelf')]
  const choices=unique(blocks.flatMap(b=>[...b.querySelectorAll('thead th[title]')].map(t=>t.title)))
+ if($('.mvShelf')&&!choices.includes('2DMV'))choices.push('2DMV')
  const label=document.createElement('label')
  label.className='matrixFocus'
  label.innerHTML='列を選ぶ<select aria-label="表示するユニット・列"><option value="">全列（横にスクロール）</option>'+choices.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select>'
@@ -1612,7 +1621,7 @@ function prismFocus(){
  blocks.forEach((b,i)=>{
  const header=[...b.querySelectorAll('thead th[title]')]
  const column=header.findIndex(h=>h.title===sel.value)
- const hide=!!sel.value&&column<0
+ const hide=!!sel.value&&(b.classList.contains('mvShelf')?sel.value!=='2DMV':column<0)
  b.hidden=hide;b.previousElementSibling.hidden=hide
  nav.querySelectorAll('button')[i].hidden=hide
  b.classList.toggle('oneUnit',!!sel.value)
