@@ -574,6 +574,8 @@ function coverArchive(){
  let active=defaults,local=true
  try{const a=JSON.parse(localStorage.getItem(storage));if(Array.isArray(a))active=a.concat(a.includes(types[2])?[types[7]]:[]);else if(a?.v===2&&Array.isArray(a.active))active=a.active}catch{local=false}
  const key=s=>norm(s).replace(/\((?:short|full|メドレー|medley)(?:ver\.?)?\)$/,'')
+ const baseName=name=>canonicalSongs.get(trackKey(name))?.originalTrack?.name||name
+ const performanceKey=name=>key(baseName(name))
  const catalog=new Map(db.categories.map(([s,c])=>[key(s),[s,c]]))
  const people=new Map(),members=new Map(),original=new Map()
  for(const [idol,casts,unit] of db.people){
@@ -588,9 +590,9 @@ function coverArchive(){
  const titles=new Set(list.song.map(x=>x.name)),representative=new Map(),all=[],bySong=new Map(),byEvent=new Map()
  for(const [i,r] of [...db.live,...external].entries()){
  const [e,num,title,p,,,ver,brands]=r
- const [canonical,category]=catalog.get(key(title))||[title,'']
- if(!representative.has(key(title)))representative.set(key(title),titles.has(canonical)?canonical:title)
- const s=representative.get(key(title))
+ const [canonical,category]=catalog.get(performanceKey(title))||[baseName(title),'']
+ if(!representative.has(performanceKey(title)))representative.set(performanceKey(title),canonicalSongs.get(performanceKey(title))?.name||(titles.has(canonical)?canonical:baseName(title)))
+ const s=representative.get(performanceKey(title))
  const credit=original.get(key(s))||''
  const ids=parts(p).map(n=>people.get(norm(n))), known=unique(ids)
  const units=parts(credit),required=units.length&&units.every(n=>members.has(n))?unique(units.flatMap(n=>members.get(n))):[]
@@ -681,12 +683,12 @@ function coverArchive(){
  }
  function rows(e){return (byEvent.get(e)||[]).filter(included).map(x=>[x.e,x.num,x.s,x.p])}
  function ranking(x){return (bySong.get(key(x.name))||[]).filter(y=>y.s===x.name&&included(y)).map(y=>[y.e,y.day,y.s,y.r[3]+';'+y.p,y.r[5]||''])}
- function count(name){return (bySong.get(key(name))||[]).filter(included).length}
- const historyFor=name=>[...(bySong.get(key(name))||[])].sort((a,b)=>b.day.localeCompare(a.day))
+ function count(name){return (bySong.get(performanceKey(name))||[]).filter(included).length}
+ const historyFor=name=>[...(bySong.get(performanceKey(name))||[])].sort((a,b)=>b.day.localeCompare(a.day))
  function historyEntry(x){
  const singers=parts(x.p)
  const credits=x.source?creditLine(x.p,x.source,x.order):esc(singers.join('、').replaceAll('その他','ほか（氏名未確認）'))
- const body=credits
+ const body=(x.r[2]!==baseName(x.r[2])?'<p class="versionNote">'+esc(x.r[2])+'</p>':'')+credits
  return '<article class="songShow"><small>'+esc(x.day)+'　'+esc(x.type)+(x.length==='尺未確認'?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+(x.r[4]?'<section><div class="flatTitle">衣装</div>'+esc(x.r[4])+'</section>':'')+'</article>'
  }
  function historyView(name,mode){

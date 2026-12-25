@@ -917,8 +917,22 @@ main .pickMany .pickList label input[type=checkbox]{width:18px!important;min-wid
 main .pickMany[data-field=year] .pickList>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:3px}
 main .pickMany[data-field=year] .pickList>div label{background:#f2f6fa;border-radius:6px}
 main .pickMany[data-field=year] .pickList>div label:has(:checked){background:#dcebf9}
+
+main[data-page=program] .airList{grid-template-columns:minmax(0,1fr);gap:10px}
+main[data-page=program] .streamRow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(165px,.5fr);gap:18px;align-items:center;padding:16px 20px}
+main .streamTopic{display:inline-flex;align-items:center;color:#09656d;background:#e8f7f6;border-radius:6px;font-size:14px;padding:5px 8px;text-decoration:none}
+main .streamTopic:hover{text-decoration:underline}
+main .streamRow .airMeta time{font-variant-numeric:tabular-nums;color:#405876;font-size:14px}
+main .streamRow .airFoot{border:0;margin:0;padding:0;flex-wrap:wrap}
+main .streamRow .airTags{margin:0}
+main .streamChoices button{font-size:14px;min-height:36px;padding:6px 10px}
+main .streamChoices button[aria-pressed=true]{background:#11676a;color:white}
+main.airCompact .streamRow .streamPeople{display:none}
+main.airCompact .streamRow{grid-template-columns:1fr}
+main.airCompact .streamRow .airTags{display:flex}
+@media(max-width:950px){main[data-page=program] .streamRow{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}}
 </style><main id="main"></main>
-<script src="data.js?v=516b91b1eb"></script><script src="app.js?v=d8a48934c6"></script></html>
+<script src="data.js?v=3aaa63ef8a"></script><script src="app.js?v=f1c9f73b83"></script></html>
 
 
 
