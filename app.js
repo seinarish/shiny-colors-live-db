@@ -791,6 +791,12 @@ for(const version of allSongEntries){
  relatedTracks.get(original).push(version)
  original.text+=norm(' '+version.name)
 }
+const rankCategories=new Map(db.categories.map(([name,kind])=>[trackKey(name),kind]))
+for(const x of allSongEntries){
+ if(x.category!=='未分類')continue
+ const album=byTitle.get(x.name)?.recordings.some(r=>/^(?:THE IDOLM@STER SHINY COLORS |enzaPJ:REFRAC7IONS|Project“ReLight”AXE8)/i.test(r.album))
+ x.category=rankCategories.get(trackKey(x.name))||(album?'オリジナル':'未分類')
+}
 const songCatalog=allSongEntries.filter(x=>!x.originalTrack)
 list.rank=songCatalog
 function versionLinks(x){
@@ -1037,7 +1043,7 @@ function songView(x){
  const delta=history.length-used
  const reason=(x.originalTrack||relatedTracks.has(x)?'原曲と別バージョンを合算。':'')+(delta?'全履歴との差は '+delta+'回。集計対象外の歌唱形態・演奏尺を除いています。':'現在は全履歴が対象です。')
  const related='<div class="quick songRelated">'+[['prism','シャニソン'],['covers','カバー・合同曲']].map(([k,t])=>'<a href="#'+k+'?q='+encodeURIComponent(x.name)+'">'+t+'</a>').join('')+'</div>'
- main.innerHTML='<a href="#song">← 楽曲一覧</a><h1>'+esc(x.name)+'</h1>'+creditsFor(x)+'<div class="songMetrics">'+[['発売日',x.day||'未登録'],['全披露',history.length+'回'],['最終披露',history[0]?.day||'—']].map(([t,v])=>'<div><small>'+t+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="scopeNote">全履歴のうち、<a href="#rank?q='+encodeURIComponent(x.name)+'">現在の集計設定では '+used+'回</a>。'+reason+'</p>'+tabFrame+related
+ main.innerHTML='<a href="#song">← 楽曲一覧</a><h1>'+esc(x.name)+'</h1>'+creditsFor(x)+'<div class="songMetrics">'+[['発売日',x.day||'未登録'],['全披露',history.length+'回'],['最終披露',history[0]?.day||'—']].map(([t,v])=>'<div><small>'+t+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="scopeNote">全履歴のうち、<a href="#rank?'+(x.category==='オリジナル'?'':'rankSongs=すべての楽曲&amp;')+'q='+encodeURIComponent(x.name)+'">現在の集計設定では '+used+'回</a>。'+reason+'</p>'+tabFrame+related
  tabs(['楽曲情報','披露履歴','音源・映像'],i=>{
  if(i===0)return versionLinks(x)+build.innerHTML
  if(i===2)return media?'<section class="panel media"><div class="mediaCount">'+media.querySelectorAll('.clip').length+'件 ・ ▶ でこのページ内で再生</div>'+[...media.querySelectorAll('.clip')].map(el=>el.outerHTML).join('')+'</section>':'再生できる動画は未登録です。'
@@ -1059,6 +1065,10 @@ function ranked(items,f){
  const a=[]
  for(const x of items){
  if(x.name==='トークのみ')continue
+ if(!f.rankSongs&&x.category!=='オリジナル')continue
+ if(f.rankSongs==='未分類のみ'&&x.category!=='未分類')continue
+ if(f.rankSongs==='ブランド合同曲のみ'&&x.category!=='ブランド合同')continue
+ if(f.rankSongs==='他作品の楽曲のみ'&&x.category!=='外部')continue
  const rows=covers.ranking(x).filter(r=>singerMatch(parts(r[4]),m.rankUnit||[])&&compareNames(rankNames(r[3]),m.person,f.logic)&&singerMatch([r[1].slice(0,4)],m.rankYear||[])&&(!m.family?.length||m.family.includes(family(r[0]))))
  if(!rows.length)continue
  const dates=rows.map(r=>r[1]).filter(d=>/^\d{4}\/\d{2}\/\d{2}$/.test(d)&&d<=today&&Number.isFinite(days(d,today))).sort()
@@ -1157,6 +1167,20 @@ for(const x of list.event){
  }
  }
  x.text+=' '+norm([x.kind,x.family,...x.topics].join(' '))
+}
+function rankGroup(x){
+ if(x.kinds.includes('合同')||/M@STER EXPO|IDOL WORLD SUPER FESTIVAL|異次元フェス/.test(x.name))return '合同公演'
+ if(x.kind==='外部')return '外部イベント'
+ if(x.kind==='発売記念イベント')return '発売記念イベント'
+ if(is283Performance(x.name))return '283 Production LIVE Performance'
+ if(x.topics.includes('周年'))return '周年ライブ'
+ return '単独ライブ・その他'
+}
+const rankGroups=new Map()
+for(const group of ['周年ライブ','単独ライブ・その他','283 Production LIVE Performance','発売記念イベント','合同公演','外部イベント']){
+ for(const x of list.event.filter(x=>x.rows.length&&rankGroup(x)===group).sort((a,b)=>b.day.localeCompare(a.day))){
+ if(!rankGroups.has(x.family))rankGroups.set(x.family,group)
+ }
 }
 function showTagLinks(x,compact=false){
  const links=[...x.kinds.map(t=>[t,'tag']),...x.topics.map(t=>[t,'topic'])]
@@ -1285,7 +1309,7 @@ function setupTools(k,select,controls,f){
 
  if(k==='video')promote('discMode')
  if(k==='articles'){promote('subject');promote('tag');promote('year')}
- if(k==='rank'){promote('rankUnit');promote('person');promote('rankYear')}
+ if(k==='rank'){promote('rankSongs');promote('family');promote('rankUnit');promote('person');promote('rankYear')}
  if(k==='prism')promote('layout')
 
  if(k==='creator')promote('tag')
@@ -1368,10 +1392,10 @@ function browse(k,params){
  main.innerHTML='<h1>'+labels[k]+'</h1>'+(notes[k]?'<details class="listNote"><summary>一覧の見方</summary>'+esc(notes[k])+'</details>':'')+
  '<div class="tools"><input id="q" type="search" aria-label="検索" placeholder="'+esc(hint[k]+'で検索')+'">'+
  (groupModes[k]&&k!=='album'?select('groupBy','グループ分けなし',groupModes[k]):'')+
- (['event','live','rank'].includes(k)?select('family','公演シリーズ',unique(list.event.map(x=>family(x.name)))):'')+
+ (['event','live','rank'].includes(k)?select('family','公演シリーズ',k==='rank'?[...rankGroups.keys()]:unique(list.event.map(x=>family(x.name)))):'')+
  (k==='articles'?select('subject','テーマ',unique(data.flatMap(x=>x.subjects))):'')+
  (k==='video'?select('discMode','公演別（本編・特典）',['本編のみ','特典のみ','商品別']):'')+
- (k==='rank'?select('rankUnit','歌唱ユニット',rankUnits)+select('rankYear','全期間',unique(list.live.map(year)).sort().reverse()):'')+
+ (k==='rank'?select('rankSongs','シャニマス楽曲のみ',['すべての楽曲','ブランド合同曲のみ','他作品の楽曲のみ','未分類のみ'])+select('rankUnit','歌唱ユニット',rankUnits)+select('rankYear','全期間',unique(list.live.map(year)).sort().reverse()):'')+
  (k==='album'?select('lantis','ランティス公式分類',[...db.lantisCategoryOrder,'公式分類未確認'])+select('discType','CDの種類',unique(data.map(x=>x.disc.type))):'')+
  (k==='song'?select('game','ゲーム実装',Object.keys(games))+select('scope','登録曲のみ',['その他の楽曲も表示']):'')+
  (choices.length>1&&!['bonus','event'].includes(k)?select('tag',k==='creator'?'すべての担当':k==='album'?'サイト内分類':'すべての分類',k==='album'?albumCategories:choices):'')+
@@ -1811,6 +1835,7 @@ function mobileTools(){
  }
  if(k==='rank'){
  const group=tools.querySelector('.promoted')
+ if(group&&$('#rankSongs'))$('#rankSongs').setAttribute('aria-label','集計する楽曲')
  if(group)group.classList.add('rankPick')
  }
  const buttons=[...main.querySelectorAll(':scope > .action')]

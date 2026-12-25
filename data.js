@@ -686,10 +686,15 @@ function coverArchive(){
  function count(name){return (bySong.get(performanceKey(name))||[]).filter(included).length}
  const historyFor=name=>[...(bySong.get(performanceKey(name))||[])].sort((a,b)=>b.day.localeCompare(a.day))
  function historyEntry(x){
+ const clothes=parts(x.r[4])
+ const outfits=clothes.length?'<section class="wornList"><strong>衣装'+(clothes.length>1?' ・ '+clothes.length+'着':'')+'</strong><div>'+clothes.map(name=>{
+ const item=list.costume.find(c=>c.name===name)
+ return item?'<a style="'+item.unitStyle+'" href="'+href('costume',item)+'">'+esc(name)+' <span>›</span></a>':'<span>'+esc(name)+'</span>'
+ }).join('')+'</div></section>':'' 
  const singers=parts(x.p)
  const credits=x.source?creditLine(x.p,x.source,x.order):esc(singers.join('、').replaceAll('その他','ほか（氏名未確認）'))
  const body=(x.r[2]!==baseName(x.r[2])?'<p class="versionNote">'+esc(x.r[2])+'</p>':'')+credits
- return '<article class="songShow"><small>'+esc(x.day)+'　'+esc(x.type)+(x.length==='尺未確認'?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+(x.r[4]?'<section><div class="flatTitle">衣装</div>'+esc(x.r[4])+'</section>':'')+'</article>'
+ return '<article class="songShow"><small>'+esc(x.day)+'　'+esc(x.type)+(x.length==='尺未確認'?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+outfits+'</article>'
  }
  function historyView(name,mode){
  const allRows=historyFor(name),own=allRows.filter(isOriginal)
@@ -886,7 +891,7 @@ function attachChoices(k,params,controls,update){
  const box=document.createElement('details')
  box.className='pickMany'
  box.dataset.field=id
- const heading=id==='person'&&['program','radio'].includes(k)?'出演者':names[id]
+ const heading=k==='rank'&&id==='family'?'公演シリーズ':id==='person'&&['program','radio'].includes(k)?'出演者':names[id]
  box.innerHTML='<summary></summary><div class="pickList">'+(opts.length>8?'<input type="search" placeholder="候補を検索" aria-label="'+heading+'の候補を検索">':'')+'<button type="button">選択を解除</button><div></div></div>'
  const content=box.querySelector('.pickList>div')
  if(id==='rankUnit')content.insertAdjacentHTML('beforebegin','<p class="muted">公演での歌唱ユニットで集計します。複数選ぶと、いずれかに該当する披露が対象です。</p>')
@@ -895,7 +900,7 @@ function attachChoices(k,params,controls,update){
  if(id==='person'&&params.get('cast'))parts(params.get('cast')).forEach(n=>chosen.add(n))
  let prev=''
  for(const n of opts){
- const unit=id==='person'?db.people[personOrder(n)]?.[2]||'その他の名義':''
+ const unit=k==='rank'&&id==='family'?rankGroups.get(n):id==='person'?db.people[personOrder(n)]?.[2]||'その他の名義':''
  if(unit!==prev){
  content.insertAdjacentHTML('beforeend','<b>'+esc(unit)+(k==='rank'&&id==='person'&&unit!=='その他の名義'?'<button type="button" data-members="'+esc(unit)+'">全名義を選択</button>':'')+'</b>')
  prev=unit
