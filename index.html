@@ -844,8 +844,30 @@ main .profileTracks .trackDates a{font-size:.82rem}
 main[data-page=album] #results .albumHeading:first-child{margin-top:0}
 .albumHeading small{font-size:.8rem;color:#53627b;letter-spacing:0;white-space:nowrap;font-weight:500}
 .albumHeading:after{content:"";height:1px;flex:1;background:#d4dceb}
-#results .albumHeading~.sleeve small{justify-content:flex-start}</style><main id="main"></main>
-<script src="data.js?v=8062480d38"></script><script src="app.js?v=5f55e6ca45"></script></html>
+#results .albumHeading~.sleeve small{justify-content:flex-start}</style><style>main .videoNav{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 18px}
+main .videoNav button{background:#e0f3f1;color:#10565c;border:1px solid #c2e5df;min-height:42px;border-radius:10px;padding:7px 11px;font-weight:650;font-size:14px}
+.videoNav span{font-size:13px;font-variant-numeric:tabular-nums;margin-left:4px}
+main .videoNav button:hover{background:#c4eae7}
+main[data-page=links] .blocks .grid,main[data-page=links] #results.grid.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(325px,100%),1fr));gap:12px}
+main[data-page=links] .bundle h2{font-size:19px;margin:23px 0 12px}
+main #results .videoLink.libraryEntry{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:12px;padding:16px;min-width:0;border:1px solid #d2dde9;border-radius:14px;background:white;box-shadow:0 2px 5px #19355c06;margin:0}
+main #results .videoLink h3{font-size:17px;line-height:1.48;font-weight:700;letter-spacing:0;margin:0;padding:0;overflow-wrap:anywhere;text-wrap:pretty}
+main #results .videoLink h3 a{color:#172941;text-decoration:none;display:block}
+main #results .videoLink h3 a:hover{text-decoration:underline}
+main #results .videoLink p{font-size:14px;line-height:1.6;color:#425672;margin:7px 0 0;padding-left:9px;border-left:4px solid var(--unit);overflow-wrap:anywhere}
+main #results .videoLink .clip{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:0;margin:0;width:100%}
+main #results .videoLink .clip button[data-play]{display:flex;justify-content:center;background:#06656c;color:white;font-size:15px;min-height:44px;padding:8px 15px;gap:9px;border-radius:9px;font-weight:700}
+main #results .videoLink .clip button[data-play]:before{color:white;background:none;height:auto;flex:0 0 auto;font-size:14px}
+main .clip button[data-play][aria-expanded=true] span{display:none}
+main .clip button[data-play][aria-expanded=true]:after{content:'閉じる';font-size:15px}
+main #results .videoLink .clip>a,main .panel.media .clip>a{font-size:14px;min-height:44px;justify-content:center;font-weight:600;border:1px solid #d7e1ed;background:#f7f9fd;color:#294361;border-radius:9px;padding:6px 14px;text-decoration:none}
+main .panel.media .clip button[data-play]{font-size:16px;color:#192d46;font-weight:700;line-height:1.5;min-height:56px}
+main .panel.media .clip button[data-play] small{font-size:14px;color:#425774}
+main .panel.media .clip{padding:10px 0}
+main #results .videoLink:has(iframe){grid-column:1/-1}
+main .clip iframe{width:100%;max-width:850px;height:auto;aspect-ratio:16/9;justify-self:center}
+@media(max-width:560px){main .videoNav{display:grid;grid-template-columns:1fr 1fr}main .videoNav button{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;font-size:14px}main .panel.media .clip>a{padding:5px 8px}main #results .videoLink.libraryEntry{padding:14px}}</style><main id="main"></main>
+<script src="data.js?v=e678b234cb"></script><script src="app.js?v=66b29c5a07"></script></html>
 
 
 
