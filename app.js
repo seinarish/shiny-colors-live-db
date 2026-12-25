@@ -1071,8 +1071,12 @@ function rankNames(value){
  return unique(parts(value).map(n=>n.replace(/（先導）$/,'').replace(/^田中有紀その他$/,'田中有紀')))
 }
 const rankUnits=unique([...db.people.map(r=>r[2]),...db.live.flatMap(r=>parts(r[5]))]).filter(n=>!['その他','全員','全員歌唱','混合','ソロ','企画パフォーマンス','芹沢あさひその他'].includes(n)&&!db.people.some(r=>r[0]===n))
+function rankDay(f){
+ const date=(f.until||'').replaceAll('-','/')
+ return /^\d{4}\/\d{2}\/\d{2}$/.test(date)&&date<=jpDay()?date:jpDay()
+}
 function ranked(items,f){
- const m=f.multi,mode=f.sort||'披露回数順',today=jpDay()
+ const m=f.multi,mode=f.sort||'披露回数順',today=rankDay(f)
  const days=(a,b)=>(Date.parse(b.replaceAll('/','-'))-Date.parse(a.replaceAll('/','-')))/86400000
  const a=[]
  for(const x of items){
@@ -1081,7 +1085,7 @@ function ranked(items,f){
  if(f.rankSongs==='未分類のみ'&&x.category!=='未分類')continue
  if(f.rankSongs==='ブランド合同曲のみ'&&x.category!=='ブランド合同')continue
  if(f.rankSongs==='他作品の楽曲のみ'&&x.category!=='外部')continue
- const rows=covers.ranking(x).filter(r=>singerMatch(parts(r[4]),m.rankUnit||[])&&compareNames(rankNames(r[3]),m.person,f.logic)&&singerMatch([r[1].slice(0,4)],m.rankYear||[])&&(!m.family?.length||m.family.includes(family(r[0]))))
+ const rows=covers.ranking(x).filter(r=>r[1]&&r[1]<=today&&singerMatch(parts(r[4]),m.rankUnit||[])&&compareNames(rankNames(r[3]),m.person,f.logic)&&singerMatch([r[1].slice(0,4)],m.rankYear||[])&&(!m.family?.length||m.family.includes(family(r[0]))))
  if(!rows.length)continue
  const dates=rows.map(r=>r[1]).filter(d=>/^\d{4}\/\d{2}\/\d{2}$/.test(d)&&d<=today&&Number.isFinite(days(d,today))).sort()
  const last=dates.at(-1),shows=new Set(rows.map(r=>r[0])).size
@@ -1427,6 +1431,17 @@ function browse(k,params){
  const controls=[...document.querySelectorAll('.tools input,.tools select')]
  const refreshChips=organize(k,controls)
  setupTools(k,select,controls,f)
+ if(k==='rank'){
+ const latest=jpDay().replaceAll('/','-')
+ const box=document.createElement('div')
+ box.className='rankDate'
+ box.innerHTML='<label for="until">この日まで</label><input type="date" id="until" max="'+latest+'"><button type="button">今日に戻す</button><small>指定日の公演を含み、翌日以降は集計しません。</small>'
+ $('.bar').after(box)
+ const input=box.querySelector('input')
+ controls.push(input)
+ if(!f.until||f.until>latest)f.until=latest
+ box.querySelector('button').onclick=()=>{input.value=jpDay().replaceAll('/','-');update()}
+ }
  if(['live','program','radio','event'].includes(k)){
  const showStats=document.createElement('button');showStats.className='action';showStats.id='compare'
  showStats.textContent=k==='event'?'年別集計':'集計を見る';showStats.setAttribute('aria-expanded','false')
@@ -1444,7 +1459,7 @@ function browse(k,params){
  }
  {
  const save=document.createElement('button')
- save.className='action';save.textContent='CSV保存';save.onclick=()=>k==='album'?albumCSV(current):k==='rank'?archive.csv([['順位','楽曲','披露回数','公演数','最終披露日','起点','終点','集計値','単位','並び順'],...current.map(x=>[x.place,x.name,x.rows.length,x.shows,x.last||'',x.from,x.to,x.suffix==="日付"?x.last:x.score,x.suffix,$('#sort').value||'披露回数順'])],labels[k]):archive.csv([['名称','日付','分類','詳細'],...current.map(x=>[x.name,x.day,x.tag,x.info])],labels[k])
+ save.className='action';save.textContent='CSV保存';save.onclick=()=>k==='album'?albumCSV(current):k==='rank'?archive.csv([['順位','楽曲','披露回数','公演数','最終披露日','起点','終点','集計値','単位','並び順','集計基準日'],...current.map(x=>[x.place,x.name,x.rows.length,x.shows,x.last||'',x.from,x.to,x.suffix==="日付"?x.last:x.score,x.suffix,$('#sort').value||'披露回数順',rankDay(f)])],labels[k]):archive.csv([['名称','日付','分類','詳細'],...current.map(x=>[x.name,x.day,x.tag,x.info])],labels[k])
  $('#status').after(save)
  }
  const actions={song:['solo','ソロ曲のみ'],album:['withVideo','試聴あり']}
@@ -1527,7 +1542,12 @@ function browse(k,params){
  if(k==='event'&&f.sets==='未開催'&&!f.sort)$('#sort').options[0].textContent='開催が近い順'
  else if(k==='event')$('#sort').options[0].textContent='新しい順'
  const query=new URLSearchParams()
- for(const el of controls)if(el.value)query.set(el.id,el.value)
+ if(k==='rank'){
+ const input=$('#until')
+ if(input.value>input.max)input.value=input.max
+ f.until=input.value
+ }
+ for(const el of controls)if(el.value&&!(el.id==='until'&&el.value===el.max))query.set(el.id,el.value)
  multi.read(f,query)
  const column=$('.matrixFocus select')?.value??params.get('column')
  if(k==='prism'&&column&&(!f.layout||f.layout==='CDシリーズ × ユニット'))query.set('column',column)
@@ -1590,7 +1610,7 @@ function browse(k,params){
  if(f.sort==='古い順'||f.sets==='未開催'&&!f.sort)current.sort((a,b)=>a.day.localeCompare(b.day))
  if(f.sort==='記録件数順')current.sort((a,b)=>b.rows.length-a.rows.length)
  $('#status').textContent=current.length.toLocaleString()+' / '+data.length.toLocaleString()+' 件'
- $('#stats').innerHTML=k==='rank'?'<p class="muted">'+esc(f.sort||'披露回数順')+'　'+(f.sort==='最終披露から長い順'?jpDay()+' 時点・最終披露からの経過日数':f.sort?.includes('間隔')?'条件内で2回以上披露した曲が対象。同日の披露は0日。':'計 '+current.reduce((n,x)=>n+x.rows.length,0)+'回')+'</p>':k==='articles'?'<p class="muted">資料台帳でWeb全文公開と記録された記事です。記事名から掲載元へ移動します。</p>':''
+ $('#stats').innerHTML=k==='rank'?'<p class="muted">'+esc(rankDay(f)+' 時点 ・ '+(f.sort||'披露回数順'))+'　'+(f.sort==='最終披露から長い順'?'最終披露からの経過日数':f.sort?.includes('間隔')?'条件内で2回以上披露した曲が対象。同日の披露は0日。':'計 '+current.reduce((n,x)=>n+x.rows.length,0)+'回')+'</p>':k==='articles'?'<p class="muted">資料台帳でWeb全文公開と記録された記事です。記事名から掲載元へ移動します。</p>':''
  if(k==='rank')$('#status').textContent='対象 '+current.length+'曲'
  if(k==='prism')$('#status').textContent=current.length+'枠 ／ 全'+data.length+'枠（予定・未実装を含む）'
  if(['program','radio','live'].includes(k)){
@@ -1646,6 +1666,7 @@ function browse(k,params){
  shown=0;more()
  }
  for(const el of controls){el.value=f[el.id]||'';if(el.tagName==='SELECT'&&el.selectedIndex<0)el.selectedIndex=0;el.oninput=update}
+ if(k==='rank')$('#until').onchange=e=>{if(!e.target.value)e.target.value=e.target.max;update()}
  const multi=attachChoices(k,params,controls,update)
  const logic=$('#logic')
  if(logic){
