@@ -948,10 +948,29 @@ function profileView(k,x,heading){
  const records=new Map()
  for(const r of live)bucket(records,r.name,r)
  return choice+'<div class="trackFilter"><input type="search" id="profileQuery" aria-label="曲名で絞り込む" placeholder="曲名で絞り込む"><span id="matchedTracks">'+tracks.length+'曲</span></div>'+
- '<div class="profileTracks">'+tracks.map(([n,num])=>{
+ '<div class="profileTracks'+(member?'':' wearTracks')+'">'+tracks.map(([n,num])=>{
+ if(!member)return '<article><div class="trackLine">'+link('song',n)+'<b>'+num+'回</b><time>最終 '+esc(records.get(n)[0].day)+'</time><button type="button" data-worn="'+esc(n)+'" aria-label="'+esc(n)+'の着用履歴">履歴 ›</button></div></article>'
  const dates=records.get(n).map(r=>'<a href="'+href('event',events.get(r.source[0]))+'"><time>'+esc(r.day)+'</time><span>'+esc(r.source[0])+'</span></a>').join('')
  return '<article><div class="trackLine">'+link('song',n)+'<b>'+num+'回</b></div><div class="trackDates">'+dates+'</div></article>'
  }).join('')+'</div><p id="noTracks" hidden>一致する曲がありません。</p>'
+ }
+ if(!member){
+ const dialog=document.createElement('dialog')
+ dialog.className='wearHistory'
+ dialog.setAttribute('aria-labelledby','wearTitle')
+ main.append(dialog)
+ $('#tabBody').onclick=e=>{
+ const btn=e.target.closest('[data-worn]')
+ if(!btn)return
+ const song=btn.dataset.worn,cast=$('#wearer').value
+ const rows=(cast?wearers.get(cast).rows:live).filter(r=>r.name===song)
+ dialog.innerHTML='<div class="wearHead"><h2 id="wearTitle">'+esc(song)+'</h2><form method="dialog"><button>閉じる</button></form><small>'+esc(cast||'全員・着用者未特定を含む')+' ・ 着用履歴 '+rows.length+'回</small></div>'+rows.map(r=>{
+ const name=r.source[0],short=name.replace(/^THE IDOLM@STER SHINY COLORS\s+/i,'')
+ return '<a href="'+href('event',events.get(name))+'"><time>'+esc(r.day)+'</time><span>'+esc(short)+'</span></a>'
+ }).join('')
+ dialog.showModal()
+ dialog.scrollTop=0
+ }
  }
  $('#tabBody').oninput=e=>{
  if(e.target.id==='wearer'){$('#tabBody').innerHTML=songRows(e.target.value);return}
