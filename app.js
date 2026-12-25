@@ -1849,12 +1849,6 @@ function analyticsView(){
  if(!publicHost){if(settings)settings.textContent='プレビューでは計測していません。';return}
  const controls=()=>'<button data-ga="yes">許可する</button><button data-ga="no">許可しない</button>'
  if(settings)settings.innerHTML='現在の設定　'+(gaPermission==='yes'?'許可':'オフ')+'<br>'+controls()
- if(!gaPermission&&main.dataset.page==='home'&&!$('#gaNotice')&&!settings){
- const el=document.createElement('section')
- el.id='gaNotice'
- el.innerHTML='<span>利用状況の集計にGoogle AnalyticsとCookieを使用してもよいですか？ <a href="#sources">詳細</a></span><div>'+controls()+'</div>'
- if($('.homeTop'))$('.homeTop').after(el);else if($('main h1')?.parentElement===main)$('main h1').after(el);else main.append(el)
- }
  if(gaPermission!=='yes')return
  const page=main.dataset.page
  const key=Object.hasOwn(labels,page)||['home','sources','search','mine','guidebook','report','covers','guestShow'].includes(page)?page:'home'
@@ -1874,7 +1868,6 @@ document.addEventListener('click',e=>{
  if(!b||!publicHost)return
  gaPermission=b.dataset.ga
  try{localStorage.setItem('sc-pages-analytics',gaPermission)}catch{}
- $('#gaNotice')?.remove()
  if(gaPermission==='no'){gaFrame?.remove();gaFrame=null;gaLast=''}
  if($('#gaSettings'))provenance()
  analyticsView()
