@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>シャニマス ライブデータベース（非公式）</title>
+<title>SHINY COLORS LIVE DATABASE（非公式）</title>
 <meta name="description" content="シャニマスの楽曲、公演、セットリスト、歌唱・出演履歴を探せる非公式ファンサイトです。">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'"><link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCIgeTE9IjAiIHgyPSIuOCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzMDM0NzciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDEzMzQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNhKSIvPjxnIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI2LjUiPjxwYXRoIHN0cm9rZT0iIzM4ZTVmMyIgZD0iTTExIDMydjkiLz48cGF0aCBzdHJva2U9IiMzY2FmZmYiIGQ9Ik0yMS41IDIxdjI2Ii8+PHBhdGggc3Ryb2tlPSIjOTU4MGZmIiBkPSJNMzIgMTJ2NDAiLz48cGF0aCBzdHJva2U9IiNmNTczY2QiIGQ9Ik00Mi41IDI5djE3Ii8+PHBhdGggc3Ryb2tlPSIjZmY5MDc5IiBkPSJNNTMgMzN2NyIvPjwvZz48cGF0aCBmaWxsPSIjZmZkZjY4IiBkPSJNNDggNVE0OSAxNSA1OSAxNlE0OSAxNyA0OCAyN1E0NyAxNyAzNyAxNlE0NyAxNSA0OCA1Ii8+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
 :root{--a:#5146bd;--bg:#eeecff;--ink:#202741;--sub:#58657d;--line:#dfe5ef;--rail:236px}
@@ -866,8 +866,18 @@ main .panel.media .clip button[data-play] small{font-size:14px;color:#425774}
 main .panel.media .clip{padding:10px 0}
 main #results .videoLink:has(iframe){grid-column:1/-1}
 main .clip iframe{width:100%;max-width:850px;height:auto;aspect-ratio:16/9;justify-self:center}
-@media(max-width:560px){main .videoNav{display:grid;grid-template-columns:1fr 1fr}main .videoNav button{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;font-size:14px}main .panel.media .clip>a{padding:5px 8px}main #results .videoLink.libraryEntry{padding:14px}}</style><style>.pickList b:has([data-members]){display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.pickList b[hidden]{display:none!important}main .pickList b button[data-members]{margin:0;padding:5px 10px;min-height:36px;background:white;color:#862345;border:1px solid #d7b0bf;font-size:14px}</style><main id="main"></main>
-<script src="data.js?v=f3d2c563df"></script><script src="app.js?v=86b9873dde"></script></html>
+@media(max-width:560px){main .videoNav{display:grid;grid-template-columns:1fr 1fr}main .videoNav button{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;font-size:14px}main .panel.media .clip>a{padding:5px 8px}main #results .videoLink.libraryEntry{padding:14px}}</style><style>.pickList b:has([data-members]){display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.pickList b[hidden]{display:none!important}main .pickList b button[data-members]{margin:0;padding:5px 10px;min-height:36px;background:white;color:#862345;border:1px solid #d7b0bf;font-size:14px}</style><style>a.brand{display:flex;align-items:center;gap:9px;text-decoration:none;line-height:1.15;font-size:14px;letter-spacing:.035em;font-weight:800}
+.brand img{width:37px;height:37px;flex:none}.brand span{display:block;white-space:nowrap}.brand span strong{display:block;color:#3352b3;font-size:12px;letter-spacing:.085em;margin-top:3px}
+main .homeTop h1{font-size:clamp(17px,4.1vw,27px);line-height:1.3;letter-spacing:.02em}
+main .discIndex{display:grid;gap:12px}.discIndex article{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;background:white;border:1px solid #dadfeb;padding:16px;border-radius:14px}
+.discIndex article>div{min-width:0}.discIndex article>div+div{border-left:1px solid #dde3ed;padding-left:18px}
+.discIndex h3{font-size:16px;line-height:1.5;color:#1e2b41;margin:7px 0 0}.discIndex p{font-size:14px;color:#42526a;line-height:1.55;margin:6px 0}.discIndex small{display:block;color:#56637b}
+.discIndex article a{display:block;color:#235498;line-height:1.5;font-weight:600;overflow-wrap:anywhere;padding:5px 0}.discDates{display:flex;gap:12px;flex-wrap:wrap}.discDates a{font-size:14px}
+.discMain,.discBonus{background:#e1edff;color:#164c95;padding:4px 10px;border-radius:7px;font-size:13px;font-weight:700}.discBonus{background:#fff0cf;color:#794309}
+#gaNotice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:white;border:1px solid #dce2ed;border-radius:12px;padding:12px;font-size:14px;color:#33405b;margin:12px 0}
+main button[data-ga]{background:#e9effe;color:#253d77;min-height:42px;padding:8px 13px;margin:4px 6px 0 0}
+@media(max-width:680px){.discIndex article{grid-template-columns:1fr;gap:8px}.discIndex article>div+div{border-left:0;border-top:1px solid #dde3ed;padding:10px 0 0}header a.brand{font-size:13px}header .brand img{height:36px;width:36px}}</style><style>.brand img{border-radius:25%;box-shadow:0 2px 6px #18225221}a.brand span{font-weight:800;color:#192249;letter-spacing:.025em}a.brand span strong{color:#4543ab;font-weight:750}</style><main id="main"></main>
+<script src="data.js?v=f3d2c563df"></script><script src="app.js?v=88b18cefc1"></script></html>
 
 
 
