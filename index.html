@@ -276,7 +276,14 @@ main[data-page=rank] #stats p{margin-top:0}
 #trackKind{max-width:100%}
 .itemFoot{flex-wrap:wrap}
 
-.eventHeading{background:var(--stripe) top left/100% 5px no-repeat;padding-top:8px}
+main .detailHead.eventHeading{position:relative;border:1px solid var(--line);padding-top:20px;background:white}
+main .eventHeading::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--stripe)}
+main .eventHeading h1{margin:0 0 8px;line-height:1.4;text-wrap:pretty}
+main .eventHeading p{margin:4px 0;color:#40546c}
+main .eventHeading .showLabels{display:flex;flex-wrap:wrap;margin:12px 0 0;gap:6px}
+main .eventHeading .showLabels a{max-width:100%;overflow-wrap:anywhere;white-space:normal;background:#f0f5fa;color:#24496c}
+main .eventRefs h2{margin:0 0 12px;padding:0;font-size:18px;line-height:1.45}
+main .eventRefs>div:last-child{padding-bottom:0}
 .eventRefs>div{display:grid;grid-template-columns:9em 1fr;gap:8px;border-top:1px solid #e1e8ef;padding:12px 0;align-items:baseline}
 .eventRefs strong{font-size:14px;color:#405772}
 .eventRefs a{color:#135888;overflow-wrap:anywhere;line-height:1.6}
@@ -287,6 +294,7 @@ main[data-page=articles] .promoted{display:grid;grid-template-columns:repeat(aut
 .versions>a{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:10px;border-top:1px solid #dae3ef;padding:12px 0;overflow-wrap:anywhere}
 .versions small{font-size:12px;color:#44587c}.versions strong{white-space:nowrap;font-size:14px}
 .wearer{display:grid;gap:6px;font-weight:bold}.wearer select{width:100%;max-width:420px;font:inherit;padding:10px;background:#fff;color:#172642;border:1px solid #afc2da;border-radius:8px}
+.noVoice{display:inline-block;font-size:13px;background:#eff4fb;color:#344f6d;padding:3px 7px;border-radius:6px;margin:3px 6px}
 </style>
 <header></header><aside></aside><dialog aria-label="全メニュー"></dialog><footer></footer>
 <style>
@@ -959,8 +967,16 @@ main .rankPick [data-field=family] .pickList label{line-height:1.5}
 .wornList>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(228px,100%),1fr));gap:6px;margin-top:6px}
 main .wornList a,.wornList>div>span{display:flex;justify-content:space-between;align-items:center;gap:6px;border-left:5px solid var(--unit,#a7b7cd);padding:9px 12px;background:#f4f7fb;color:#192d49;font-size:15px;line-height:1.5;text-decoration:none;border-radius:6px;min-height:44px}
 main .wornList a:hover{background:#e9eff8}
+
+main .showList .showHeading{background:#f0f4fa;border-bottom:1px solid #d9e2ee;padding:14px 16px;gap:6px 10px}
+main .showHeading time{font-size:14px;font-weight:600;color:#354b66}
+.showHeading small{flex-basis:100%;font-size:14px;color:#506077}
+.showHeading b{padding:3px 9px;background:white;border-radius:6px;color:#314871}
+.showHeading strong{line-height:1.5}
+.wearTracks .shortCount{grid-column:1;grid-row:2;font-size:13px;color:#52627a}
+@media(max-width:650px){.wearTracks .shortCount{grid-row:3;grid-column:1/-1;margin-top:-7px}}
 </style><main id="main"></main>
-<script src="data.js?v=4f36b2261e"></script><script src="app.js?v=6b9aeaf888"></script></html>
+<script src="data.js?v=4e23400df3"></script><script src="app.js?v=9ac90ea845"></script></html>
 
 
 

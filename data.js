@@ -590,6 +590,7 @@ function coverArchive(){
  const titles=new Set(list.song.map(x=>x.name)),representative=new Map(),all=[],bySong=new Map(),byEvent=new Map()
  for(const [i,r] of [...db.live,...external].entries()){
  const [e,num,title,p,,,ver,brands]=r
+ if(noVocal(title))continue
  const [canonical,category]=catalog.get(performanceKey(title))||[baseName(title),'']
  if(!representative.has(performanceKey(title)))representative.set(performanceKey(title),canonicalSongs.get(performanceKey(title))?.name||(titles.has(canonical)?canonical:baseName(title)))
  const s=representative.get(performanceKey(title))
@@ -682,7 +683,7 @@ function coverArchive(){
  return rows.length?'<section class="panel"><h2>外部カバー ・ '+rows.length+'件</h2>'+note+'<div class="quick">'+unique(rows.flatMap(x=>x.brands)).map(b=>'<a href="#covers?'+esc(new URLSearchParams({q:name,brand:b}))+'">'+esc(b)+'</a>').join('')+'</div>'+rows.map(x=>record(x,'event')).join('')+'</section>':''
  }
  function rows(e){return (byEvent.get(e)||[]).filter(included).map(x=>[x.e,x.num,x.s,x.p])}
- function ranking(x){return (bySong.get(key(x.name))||[]).filter(y=>y.s===x.name&&included(y)).map(y=>[y.e,y.day,y.s,y.r[3]+';'+y.p,y.r[5]||''])}
+ function ranking(x){return (bySong.get(key(x.name))||[]).filter(y=>y.s===x.name&&included(y)).map(y=>[y.e,y.day,y.s,y.r[3]+';'+y.p,y.r[5]||'',y.length])}
  function count(name){return (bySong.get(performanceKey(name))||[]).filter(included).length}
  const historyFor=name=>[...(bySong.get(performanceKey(name))||[])].sort((a,b)=>b.day.localeCompare(a.day))
  function historyEntry(x){
