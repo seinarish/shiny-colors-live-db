@@ -209,8 +209,9 @@ function matrix(items,prismSeries=true){
  const mvSections=sections.filter(s=>['other','2d'].includes(s.id))
  const albums=new Map()
  for(const item of new Set(mvSections.flatMap(s=>s.rows.flatMap(g=>g.bands.flat())).filter(Boolean))){
- const title=couplingDisc(item.row)||item.recording?.album||item.row.recordings?.[0]?.album||'収録盤未確認'
- const series=mvSeries(title)
+ const sourceSeries=item.row.prismSeries||item.recording?.series||''
+ const title=couplingDisc(item.row)||item.recording?.album||item.row.recordings?.[0]?.album||(/AXE8/i.test(sourceSeries)?sourceSeries:'収録盤未確認')
+ const series=mvSeries(/AXE8/i.test(sourceSeries)?sourceSeries:title)
  if(!albums.has(series))albums.set(series,{series,bands:[],date:'9999'})
  const group=albums.get(series),date=item.recording?.sortDate||'9999'
  if(date<group.date)group.date=date
@@ -218,6 +219,10 @@ function matrix(items,prismSeries=true){
  }
  const rows=[...albums.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.series.localeCompare(b.series,'ja'))
  for(const g of rows)g.bands.sort(([a],[b])=>g.series==='COLORFUL FE@THERS'?0:a.discTitle.localeCompare(b.discTitle,'ja',{numeric:true}))
+ for(const g of rows)if(/AXE8/i.test(g.series)){
+ const ordered=axeOrder(g.bands.map(([item])=>({series:g.series,primary:item.recording?.singers||item.row.singers,item})))
+ g.bands=ordered.map(x=>[x.item])
+ }
  for(const s of mvSections)sections.splice(sections.indexOf(s),1)
  if(rows.length)sections.push({id:'2d',title:'シリーズ別 2DMV',columns:[['2DMV','収録曲・2DMV']],rows})
  }
@@ -786,7 +791,7 @@ function search(q){
  if(k==='rank')continue
  const a=(k==='song'?songCatalog:list[k]).filter(x=>matches(k==='member'?{text:[x.name,x.tag,db.people.find(r=>r[0]===x.name)?.[1]].join(' ')}:x,q))
  a.sort((x,y)=>Number(kanaKey(y.name)===kanaKey(q))-Number(kanaKey(x.name)===kanaKey(q)))
- if(a.length)html+='<section class="searchGroup"><div class="flatTitle">'+labels[k]+'　'+a.length+'件</div>'+grid(k,a.slice(0,3))+'<a href="#'+k+'?q='+encodeURIComponent(q)+(k==='attendance'?'&global=1':k==='song'?'&scope='+encodeURIComponent('その他の楽曲も表示'):'')+'">全'+a.length+'件を見る →</a></section>'
+ if(a.length)html+='<section class="searchGroup"><div class="flatTitle">'+labels[k]+'　'+a.length+'件</div>'+grid(k,a.slice(0,k==='event'?6:3))+'<a href="#'+k+'?q='+encodeURIComponent(q)+(k==='attendance'?'&global=1':k==='song'?'&scope='+encodeURIComponent('その他の楽曲も表示'):'')+'">全'+a.length+'件を見る →</a></section>'
  }
  main.insertAdjacentHTML('beforeend',html||emptySearch(''))
 }
@@ -1023,14 +1028,22 @@ for(const x of list.event){
  x.kind=x.tag.split('|')[0]
  x.family=family(x.name)
  x.topics=showTopics(x)
+ x.kinds=[x.kind]
+ if(x.topics.includes('オーケストラ')){
+ x.text+=' '+norm('オケマス '+x.day.slice(0,4))
+ if(/^THE IDOLM@STER (?:20th anniversary )?ORCHESTRA CONCERT/i.test(x.name)){
+ x.kinds.push('合同')
+ x.text+=' '+norm('合同オーケストラ 合同オケマス オケマス'+x.day.slice(0,4)+' '+x.rows.flatMap(r=>[r[2],r[3]]).join(' '))
+ }
+ }
  x.text+=' '+norm([x.kind,x.family,...x.topics].join(' '))
 }
 function showTagLinks(x,compact=false){
- const links=[[x.kind,'tag'],...x.topics.map(t=>[t,'topic'])]
+ const links=[...x.kinds.map(t=>[t,'tag']),...x.topics.map(t=>[t,'topic'])]
  if(!x.topics.includes(x.family)&&list.event.some(y=>y!==x&&y.family===x.family))links.push([x.family,'family'])
  if(compact)links.shift()
  if(!links.length)return ''
- return '<div class="showLabels">'+links.map(([label,key])=>'<a href="#event?'+esc(new URLSearchParams({tag:x.kind,[key]:label}))+'">#'+esc(label)+'</a>').join('')+'</div>'
+ return '<div class="showLabels">'+links.map(([label,key])=>'<a href="#event?'+esc(new URLSearchParams({...label==='オーケストラ'?{}:{tag:x.kind},[key]:label}))+'">#'+esc(label)+'</a>').join('')+'</div>'
 }
 function eventFilters(params,update,multi){
  const box=document.createElement('section')
@@ -1042,14 +1055,14 @@ function eventFilters(params,update,multi){
  let expanded=false
  const choice=(type,t,count,on)=>'<button style="'+(type==='kind'&&t?unitStyleForKind(t):'')+'" data-facet="'+type+'" value="'+esc(t)+'" aria-pressed="'+on+'">'+(type==='topic'?'#':'')+esc(t||'すべて')+' <small>'+count+'</small></button>'
  function paint(){
- const subset=list.event.filter(x=>!kind||x.kind===kind)
+ const subset=list.event.filter(x=>!kind||x.kinds.includes(kind))
  const topics=unique(subset.flatMap(x=>x.topics))
  const count=t=>subset.filter(x=>x.topics.includes(t)).length
- const priority=['周年','ツアー','対バン','ソロライブ','リスアニ','アニサマ','KIMCHIKURA','TIF']
+ const priority=['周年','ツアー','対バン','オーケストラ','ソロライブ','リスアニ','アニサマ','KIMCHIKURA','TIF']
  const score=t=>selected.has(t)?-2:priority.includes(t)?priority.indexOf(t):20
  topics.sort((a,b)=>score(a)-score(b)||count(b)-count(a))
  const shown=expanded?topics:topics.filter((t,i)=>i<4||selected.has(t))
- box.innerHTML='<b>公演の種類</b><div>'+['',...kinds].map(t=>choice('kind',t,list.event.filter(x=>!t||x.kind===t).length,kind===t)).join('')+'</div>'+
+ box.innerHTML='<b>公演の種類</b><div>'+['',...kinds].map(t=>choice('kind',t,list.event.filter(x=>!t||x.kinds.includes(t)).length,kind===t)).join('')+'</div>'+
  (kind||selected.size?'<b>タグで絞る</b><div>'+shown.map(t=>choice('topic',t,count(t),selected.has(t))).join('')+(topics.length>4?'<button data-facet="expand" aria-expanded="'+expanded+'">'+(expanded?'閉じる':'ほか '+(topics.length-shown.length)+'件')+'</button>':'')+'</div>':'')
  const picker=document.querySelector('[data-field="family"]')
  if(picker){
@@ -1071,7 +1084,7 @@ function eventFilters(params,update,multi){
  box.querySelectorAll('button').forEach(el=>{if(el.dataset.facet===b.dataset.facet&&el.value===b.value)el.focus({preventScroll:true})})
  }
  paint()
- return {read(q){if(kind)q.set('tag',kind);for(const t of selected)q.append('topic',t)},accept(x){return (!kind||x.kind===kind)&&(!selected.size||x.topics.some(t=>selected.has(t)))}}
+ return {read(q){if(kind)q.set('tag',kind);for(const t of selected)q.append('topic',t)},accept(x){return (!kind||x.kinds.includes(kind))&&(!selected.size||x.topics.some(t=>selected.has(t)))}}
 }
 for(const x of list.costume){
  const data=db.clothes.find(r=>r[0]===x.name)
