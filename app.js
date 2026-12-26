@@ -615,7 +615,7 @@ function home(){
  ['album','アルバム','シリーズ・収録曲','#ae4566','#ffe6ee'],
  ['member','メンバー','出演・歌唱履歴','#126a58','#dcf5ed']]
  const sections=[['楽曲とライブ','creator prism costume rank'],['配信と番組','program radio links'],['商品と収録情報','video articles']]
- main.innerHTML='<div class="homeTop"><h1>SHINY COLORS LIVE DATABASE（非公式）</h1>'+searchForm('')+updates+'</div>'+
+ main.innerHTML='<div class="homeTop"><h1>SHINY COLORS LIVE DATABASE</h1>'+searchForm('')+updates+'</div>'+
  '<div class="homeCards">'+paths.map(([k,t,d,ink,bg])=>'<a href="#'+k+'" style="--tone:'+ink+';--wash:'+bg+'"><span>'+icon(k)+'<small>'+(k==='song'?registered.length:list[k].length).toLocaleString()+(k==='member'?'人':'件')+'</small></span><b>'+t+'</b><em>'+d+'</em>'+icon('next')+'</a>').join('')+'</div>'+
  '<div class="routes">'+[['attendance','参加履歴','attendance'],['covers','カバー・合同曲','song'],['rank','ランキング','rank'],['radio','シャニラジ','radio']].map(([k,t,i])=>'<a href="#'+k+'">'+icon(i)+t+'</a>').join('')+'</div>'+
  '<div class="homeSections">'+sections.map(([t,keys])=>'<section><h2>'+t+'</h2><div class="tiles">'+keys.split(' ').map(k=>'<a class="tile" href="#'+k+'" style="'+colors[k]+'"><i>'+icon(k)+'</i><div><b>'+labels[k]+'</b><small>'+hint[k]+'</small></div><em>'+(k==='rank'?ranked(list.song,{multi:{}}).length+'曲':k==='prism'?list.prism.length+'枠':list[k].length.toLocaleString())+'</em>'+icon('next')+'</a>').join('')+'</div></section>').join('')+'</div>'+
