@@ -1974,7 +1974,7 @@ function mobileTools(){
  if(k==='rank'){
  const group=tools.querySelector('.promoted')
  if(group&&$('#rankSongs'))$('#rankSongs').setAttribute('aria-label','集計する楽曲')
- if(group)group.classList.add('rankPick')
+ if(group){group.classList.add('rankPick');if($('#chips'))group.after($('#chips'))}
  }
  const buttons=[...main.querySelectorAll(':scope > .action')]
  if(area.childElementCount||buttons.length){

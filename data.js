@@ -920,7 +920,36 @@ function attachChoices(k,params,controls,update){
  const heading=k==='rank'&&id==='family'?'公演シリーズ':id==='person'&&['program','radio'].includes(k)?'出演者':names[id]
  box.innerHTML='<summary></summary><div class="pickList">'+(opts.length>8?'<input type="search" placeholder="候補を検索" aria-label="'+heading+'の候補を検索">':'')+'<button type="button">選択を解除</button><div></div></div>'
  const content=box.querySelector('.pickList>div')
- if(id==='rankUnit')content.insertAdjacentHTML('beforebegin','<p class="muted">公演での歌唱ユニットで集計します。複数選ぶと、いずれかに該当する披露が対象です。</p>')
+ if(id==='rankUnit')content.insertAdjacentHTML('beforebegin','<p class="muted">複数選択すると、いずれかのユニットの披露を集計します。</p>')
+ if(k==='rank'){
+  box.classList.add('rankMenu')
+  const panel=content.parentElement
+  const done=document.createElement('button')
+  done.type='button';done.textContent='閉じる';done.className='rankDone'
+  panel.querySelector('button').after(done)
+  const close=()=>{box.open=false;box.querySelector('summary').focus({preventScroll:true})}
+  done.onclick=close
+  box.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}}
+  box.ontoggle=()=>{
+   if(!box.open)return
+   const controller=new AbortController(),opts={signal:controller.signal}
+   const place=()=>{
+    const r=box.getBoundingClientRect(),w=Math.min(360,innerWidth-24)
+    const above=r.top>innerHeight-r.bottom&&innerHeight-r.bottom<360
+    panel.style.width=w+'px'
+    panel.style.left=Math.min(innerWidth-w-12,Math.max(12,r.left))-r.left-1+'px'
+    panel.style.maxHeight=Math.max(140,Math.min(380,(above?r.top:innerHeight-r.bottom)-18))+'px'
+    panel.classList.toggle('above',above)
+   }
+   place()
+   const dismiss=e=>{if(!box.contains(e.target))box.open=false}
+   document.addEventListener('pointerdown',dismiss,opts)
+   document.addEventListener('focusin',dismiss,opts)
+   window.addEventListener('resize',place,opts)
+   window.addEventListener('hashchange',()=>controller.abort(),opts)
+   box.addEventListener('toggle',()=>controller.abort(),{once:true})
+  }
+ }
  const chosen=new Set(params.getAll(id))
  if(el.value)chosen.add(el.value)
  if(id==='person'&&params.get('cast'))parts(params.get('cast')).forEach(n=>chosen.add(n))
