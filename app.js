@@ -1085,7 +1085,7 @@ function ranked(items,f){
  if(f.rankSongs==='未分類のみ'&&x.category!=='未分類')continue
  if(f.rankSongs==='ブランド合同曲のみ'&&x.category!=='ブランド合同')continue
  if(f.rankSongs==='他作品の楽曲のみ'&&x.category!=='外部')continue
- const rows=covers.ranking(x).filter(r=>r[1]&&r[1]<=today&&singerMatch(parts(r[4]),m.rankUnit||[])&&compareNames(rankNames(r[3]),m.person,f.logic)&&singerMatch([r[1].slice(0,4)],m.rankYear||[])&&(!m.family?.length||m.family.includes(family(r[0]))))
+ const rows=covers.ranking(x,f).filter(r=>(!m.rankKind?.length||singerMatch(events.get(r[0])?.kinds||['外部'],m.rankKind))&&r[1]&&r[1]<=today&&singerMatch(parts(r[4]),m.rankUnit||[])&&compareNames(rankNames(r[3]),m.person,f.logic)&&singerMatch([r[1].slice(0,4)],m.rankYear||[])&&(!m.family?.length||m.family.includes(family(r[0]))))
  if(!rows.length)continue
  const dates=rows.map(r=>r[1]).filter(d=>/^\d{4}\/\d{2}\/\d{2}$/.test(d)&&d<=today&&Number.isFinite(days(d,today))).sort()
  const last=dates.at(-1),shows=new Set(rows.map(r=>r[0])).size
@@ -1326,7 +1326,7 @@ function setupTools(k,select,controls,f){
 
  if(k==='video')promote('discMode')
  if(k==='articles'){promote('subject');promote('tag');promote('year')}
- if(k==='rank'){promote('rankSongs');promote('family');promote('rankUnit');promote('person');promote('rankYear')}
+ if(k==='rank'){promote('rankSongs');promote('rankKind');promote('rankUnit');promote('person');promote('rankYear')}
  if(k==='prism')promote('layout')
 
  if(k==='creator')promote('tag')
@@ -1337,6 +1337,10 @@ function setupTools(k,select,controls,f){
  if(!$('#options').querySelector('select,input'))$('#toggle').hidden=true
 }
 
+function concertVideos(title){
+ const key=n=>concertKey(n).replace(/["“”]/g,'')
+ return videos(db.links.filter(([kind,name])=>kind==='公演ダイジェスト'&&key(name)===key(title)).map(([kind,name,url,label])=>[label||kind,url]))
+}
 function detail(k,x){
  if(k==='radio'||k==='program'){main.classList.remove('airCompact');main.innerHTML=broadcast(k,x,true);return}
  let html='<a href="#'+k+'">← '+labels[k].replace(/一覧$/,'')+'一覧</a><h1>'+esc(x.name)+'</h1><p><b class="pill">'+esc(x.tag||labels[k])+'</b> '+esc(x.day)+'</p><p>'+esc(x.info)+'</p><p>'+(k==='song'?'':esc(x.extra))+'</p>'
@@ -1346,6 +1350,7 @@ function detail(k,x){
  if(k==='member'||k==='costume')return profileView(k,x,html)
  if(k==='song')return songView(x)
 
+ if(k==='video'||k==='event')html+=concertVideos(x.name)
  if(x.body)html+='<section class="panel">'+x.body+'</section>'
  if(k==='album')html+=albumBody(x.disc)
  if(k==='creator'){
@@ -1412,7 +1417,7 @@ function browse(k,params){
  (['event','live','rank'].includes(k)?select('family','公演シリーズ',k==='rank'?[...rankGroups.keys()]:unique(list.event.map(x=>family(x.name)))):'')+
  (k==='articles'?select('subject','テーマ',unique(data.flatMap(x=>x.subjects))):'')+
  (k==='video'?select('discMode','公演別（本編・特典）',['本編のみ','特典のみ','商品別']):'')+
- (k==='rank'?select('rankSongs','シャニマス楽曲のみ',['すべての楽曲','ブランド合同曲のみ','他作品の楽曲のみ','未分類のみ'])+select('rankUnit','歌唱ユニット',rankUnits)+select('rankYear','全期間',unique(list.live.map(year)).sort().reverse()):'')+
+ (k==='rank'?select('rankSongs','シャニマス楽曲のみ',['すべての楽曲','ブランド合同曲のみ','他作品の楽曲のみ','未分類のみ'])+select('rankKind','公演の種類',['キャストライブ','XR','外部','合同','発売記念イベント','単独'])+select('rankUnit','歌唱ユニット',rankUnits)+select('rankYear','全期間',unique(list.live.map(year)).sort().reverse()):'')+
  (k==='album'?select('lantis','ランティス公式分類',[...db.lantisCategoryOrder,'公式分類未確認'])+select('discType','CDの種類',unique(data.map(x=>x.disc.type))):'')+
  (k==='song'?select('game','ゲーム実装',Object.keys(games))+select('scope','登録曲のみ',['その他の楽曲も表示']):'')+
  (choices.length>1&&!['bonus','event'].includes(k)?select('tag',k==='creator'?'すべての担当':k==='album'?'サイト内分類':'すべての分類',k==='album'?albumCategories:choices):'')+
@@ -1440,6 +1445,11 @@ function browse(k,params){
  const input=box.querySelector('input')
  controls.push(input)
  if(!f.until||f.until>latest)f.until=latest
+ const ruleBox=document.createElement('div')
+ ruleBox.className='rankRules'
+ ruleBox.innerHTML=select('rankSize','演奏尺を問わない',['ショート・メドレーを除く','フル確認済みのみ','ショートのみ','メドレーのみ'])+select('rankMembers','人数を問わない',['原曲メンバー全員が参加'])+select('rankCover','カバーを含む',['カバーを除く','カバーのみ'])+'<small id="ruleNote"></small>'
+ box.after(ruleBox)
+ controls.push(...ruleBox.querySelectorAll('select'))
  box.querySelector('button').onclick=()=>{input.value=jpDay().replaceAll('/','-');update()}
  }
  if(['live','program','radio','event'].includes(k)){
@@ -1459,7 +1469,7 @@ function browse(k,params){
  }
  {
  const save=document.createElement('button')
- save.className='action';save.textContent='CSV保存';save.onclick=()=>k==='album'?albumCSV(current):k==='rank'?archive.csv([['順位','楽曲','披露回数','公演数','最終披露日','起点','終点','集計値','単位','並び順','集計基準日'],...current.map(x=>[x.place,x.name,x.rows.length,x.shows,x.last||'',x.from,x.to,x.suffix==="日付"?x.last:x.score,x.suffix,$('#sort').value||'披露回数順',rankDay(f)])],labels[k]):archive.csv([['名称','日付','分類','詳細'],...current.map(x=>[x.name,x.day,x.tag,x.info])],labels[k])
+ save.className='action';save.textContent='CSV保存';save.onclick=()=>k==='album'?albumCSV(current):k==='rank'?archive.csv([['順位','楽曲','披露回数','公演数','最終披露日','起点','終点','集計値','単位','並び順','集計基準日','公演の種類','演奏尺','原曲メンバー','カバー'],...current.map(x=>[x.place,x.name,x.rows.length,x.shows,x.last||'',x.from,x.to,x.suffix==="日付"?x.last:x.score,x.suffix,$('#sort').value||'披露回数順',rankDay(f),f.multi.rankKind.join('・')||'全公演',f.rankSize||'指定なし',f.rankMembers||'指定なし',f.rankCover||'指定なし'])],labels[k]):archive.csv([['名称','日付','分類','詳細'],...current.map(x=>[x.name,x.day,x.tag,x.info])],labels[k])
  $('#status').after(save)
  }
  const actions={song:['solo','ソロ曲のみ'],album:['withVideo','試聴あり']}
@@ -1601,7 +1611,15 @@ function browse(k,params){
  }
  }
  if(k==='album')orderDiscs(current,f)
- if(k==='rank')current=ranked(current,f)
+ if(k==='rank'){
+ current=ranked(current,f)
+ const notes=['共通の集計設定の範囲で絞り込みます。']
+ if(f.rankSize==='フル確認済みのみ')notes.push('フルと明記された記録のみ。尺未確認は対象外です。')
+ if(f.rankSize==='ショート・メドレーを除く')notes.push('尺未確認を含みます。')
+ if(f.rankMembers)notes.push('原曲の全員を特定でき、全員の参加を確認できる記録のみ。')
+ if(f.rankCover==='カバーを除く')notes.push('カバー・合同歌唱・判定保留を除きます。')
+ $('#ruleNote').textContent=notes.join(' ')
+ }
  if(k==='creator'&&f.tag&&!f.sort)current.sort((a,b)=>b.rows.filter(s=>authors.get(b.id).works.get(s).has(f.tag)).length-a.rows.filter(s=>authors.get(a.id).works.get(s).has(f.tag)).length)
 
 
