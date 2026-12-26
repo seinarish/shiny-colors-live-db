@@ -1350,7 +1350,7 @@ function detail(k,x){
  if(k==='member'||k==='costume')return profileView(k,x,html)
  if(k==='song')return songView(x)
 
- if(k==='video'||k==='event')html+=concertVideos(x.name)
+ if(k==='event')html+=concertVideos(x.name)
  if(x.body)html+='<section class="panel">'+x.body+'</section>'
  if(k==='album')html+=albumBody(x.disc)
  if(k==='creator'){
