@@ -309,6 +309,9 @@ main .rankRules select{min-width:0;width:100%;font-size:15px}
 .xGroup label{flex:1 1 260px;min-width:0;font-weight:bold}.xGroup select{display:block;width:100%;margin-top:4px;font-weight:400}.xGroup button,.xViewer button{background:#193857;color:white;padding:10px 16px;border-radius:9px;margin-right:10px}
 .xViewer{border:0;border-radius:16px;width:min(94vw,590px);padding:14px;color:#193857}.xViewer::backdrop{background:#10203999}.xViewer iframe{display:block;border:0;width:100%;height:68dvh;margin-top:8px}
 
+main .tools:not(.global):has(.rankMenu[open]){overflow:visible;position:relative;z-index:26}
+main .tools .rankMenu .pickList input[type=search]{width:100%;max-width:100%;display:block}
+main .tools .rankPick #rankSongs{width:100%;max-width:100%}
 main .tools .pickMany.rankMenu,main .tools .pickMany.rankMenu[open]{position:relative;grid-column:auto;flex:1 1 165px;min-width:0}
 main .tools .pickMany.rankMenu summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main .tools .rankMenu[open]{z-index:25}
