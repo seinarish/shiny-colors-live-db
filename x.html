@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Xの投稿</title>
+<style>body{margin:0;font:14px system-ui;color:#334155;text-align:center}</style>
+<body><div id="post">読み込み中…</div>
+<script>
+const id=location.hash.slice(1),post=document.getElementById('post')
+function fail(){post.textContent='投稿を表示できません。Xで開いてください。'}
+if(/^\d{10,22}$/.test(id)){
+ const js=document.createElement('script')
+ js.src='https://platform.twitter.com/widgets.js'
+ js.onerror=fail
+ js.onload=async()=>{
+  try{
+   post.textContent=''
+   const widget=await twttr.widgets.createTweet(id,post,{dnt:true,conversation:'none',lang:'ja',align:'center'})
+   if(!widget)fail()
+  }catch{fail()}
+ }
+ document.head.append(js)
+}
+</script></body></html>

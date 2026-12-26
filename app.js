@@ -960,7 +960,7 @@ function profileView(k,x,heading){
  const programs=member?['radio','program'].flatMap(t=>list[t].filter(v=>parts(c).some(n=>v.people.includes(n))).map(v=>({...v,kind:t}))).sort((a,b)=>b.day.localeCompare(a.day)):[]
  const crew=member?parts(c).flatMap(n=>performers.get(n)||[]):[]
  const units=member?['概要','歌唱楽曲','公演','番組']:['概要','着用者・楽曲','公演別','着用記録']
- main.innerHTML=heading+tabFrame
+ main.innerHTML=heading+xPosts(k,x.name)+tabFrame
  function rec(r){return '<article class="historyItem"><time>'+esc(r.day)+'</time>'+showTrack(r.name)+showLink(r.source[0])+'</article>'}
  const wearers=new Map()
  if(!member){
@@ -1079,7 +1079,7 @@ function songView(x){
  main.innerHTML='<a href="#song">← 楽曲一覧</a><h1>'+esc(x.name)+'</h1>'+creditsFor(x)+'<div class="songMetrics">'+[['発売日',x.day||'未登録'],['全披露',history.length+'回'],['最終披露',history[0]?.day||'—']].map(([t,v])=>'<div><small>'+t+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="scopeNote">全履歴のうち、<a href="#rank?'+(x.category==='オリジナル'?'':'rankSongs=すべての楽曲&amp;')+'q='+encodeURIComponent(x.name)+'">現在の集計設定では '+used+'回</a>。'+reason+'</p>'+tabFrame+related
  tabs(['楽曲情報','披露履歴','音源・映像'],i=>{
  if(i===0)return versionLinks(x)+build.innerHTML
- if(i===2)return media?'<section class="panel media"><div class="mediaCount">'+media.querySelectorAll('.clip').length+'件 ・ ▶ でこのページ内で再生</div>'+[...media.querySelectorAll('.clip')].map(el=>el.outerHTML).join('')+'</section>':'再生できる動画は未登録です。'
+ if(i===2)return xPosts('song',x.name)+(media?'<section class="panel media"><div class="mediaCount">'+media.querySelectorAll('.clip').length+'件 ・ ▶ でこのページ内で再生</div>'+[...media.querySelectorAll('.clip')].map(el=>el.outerHTML).join('')+'</section>':'YouTube動画は未登録です。')
  return covers.historyView(x.name)
  })
  $('#tabBody').onclick=e=>{
@@ -1362,8 +1362,38 @@ function concertVideos(title){
  const key=n=>concertKey(n).replace(/["“”]/g,'')
  return videos(db.links.filter(([kind,name])=>(kind==='公演ダイジェスト'&&name.split(';').some(n=>key(n)===key(title))||kind==='XR冒頭無料配信'&&name===title)).map(([kind,name,url,label])=>[label||kind,url]))
 }
+
+function xPosts(kind,name){
+ const rows=db.xPosts?.[kind]?.[name]
+ if(!rows?.length)return ''
+ const group=(video,title)=>{
+  const items=rows.filter(r=>r[3]===video)
+  if(!items.length)return ''
+  return '<div class="xGroup"><label>'+title+'（'+items.length+'件）<select aria-label="'+title+'">'+items.map(([id,handle,label],i)=>'<option value="'+id+'" data-handle="'+esc(handle)+'">'+(i+1)+'　'+esc(label)+'</option>').join('')+'</select></label><div><button type="button" data-xopen>投稿を表示</button> '+outside('https://x.com/'+items[0][1]+'/status/'+items[0][0],'Xで開く')+'</div></div>'
+ }
+ return '<section class="panel xPosts"><h2>Xの公式投稿</h2>'+group(true,'動画')+group(false,'告知・関連投稿')+'<small>「投稿を表示」を押すとXから読み込みます。</small></section>'
+}
+document.addEventListener('change',e=>{
+ if(!e.target.matches('.xGroup select'))return
+ const opt=e.target.selectedOptions[0]
+ e.target.closest('.xGroup').querySelector('a').href='https://x.com/'+opt.dataset.handle+'/status/'+opt.value
+})
+document.addEventListener('click',e=>{
+ const group=e.target.closest('[data-xopen]')?.closest('.xGroup')
+ if(!group)return
+ const opt=group.querySelector('select').selectedOptions[0]
+ const modal=document.createElement('dialog')
+ modal.className='xViewer'
+ modal.innerHTML='<div><button autofocus>閉じる</button>'+group.querySelector('a').outerHTML+'</div><strong>'+esc(opt.textContent)+'</strong><iframe title="Xの公式投稿" allow="fullscreen" src="./x.html#'+opt.value+'"></iframe>'
+ modal.querySelector('button').onclick=()=>modal.close()
+ const close=()=>modal.close()
+ modal.onclose=()=>{window.removeEventListener('hashchange',close);modal.remove()}
+ document.body.append(modal)
+ modal.showModal()
+ window.addEventListener('hashchange',close,{once:true})
+})
 function detail(k,x){
- if(k==='radio'||k==='program'){main.classList.remove('airCompact');main.innerHTML=broadcast(k,x,true);return}
+ if(k==='radio'||k==='program'){main.classList.remove('airCompact');main.innerHTML=broadcast(k,x,true)+xPosts(k,x.name);return}
  let html='<a href="#'+k+'">← '+labels[k].replace(/一覧$/,'')+'一覧</a><h1>'+esc(x.name)+'</h1><p><b class="pill">'+esc(x.tag||labels[k])+'</b> '+esc(x.day)+'</p><p>'+esc(x.info)+'</p><p>'+(k==='song'?'':esc(x.extra))+'</p>'
  if(['program','radio','live'].includes(k)&&x.people?.length>4){
  html=html.replace('<p>'+esc(x.info)+'</p>','')
@@ -1388,7 +1418,7 @@ function detail(k,x){
  show(window.history.state?.role||window.history.state?.source?.role||'すべて');return
  }
  if(k==='event'){
- html+=showTagLinks(x)
+ html+=showTagLinks(x)+xPosts(k,x.name)
  const refs=db.eventRefs[x.name]||[]
  if(refs.length)html+='<section class="panel eventRefs"><h2>公式情報・公演レポート</h2>'+refs.map(([kind,title,url])=>'<div><strong>'+esc(kind)+'</strong>'+outside(url,title||kind)+'</div>').join('')+'</section>'
  if(x.products?.length)html+='<section class="panel"><h2>収録Blu-ray</h2>'+x.products.map(({type,disc,note})=>row(type,'<a href="'+href('video',disc)+'">'+esc(shortDisc(disc.name))+'</a>'+(note?'<p>'+esc(note)+'</p>':''))).join('')+'</section>'
