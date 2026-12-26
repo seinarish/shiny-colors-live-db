@@ -1053,8 +1053,154 @@ main .showHeading time{font-size:14px;font-weight:600;color:#354b66}
 .showHeading strong{line-height:1.5}
 .wearTracks .shortCount{grid-column:1;grid-row:2;font-size:13px;color:#52627a}
 @media(max-width:650px){.wearTracks .shortCount{grid-row:3;grid-column:1/-1;margin-top:-7px}}
+
+/* Lookup, matrix navigation, and list actions */
+main .searchJumps,main .searchMore{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+main .searchJumps button,main .searchMore a,main #allScheduled,main #clearWithSort,main .versionResult{background:#eaf1fc;border-radius:8px;min-height:42px;padding:8px 12px;color:#244c81;font-weight:600;font-size:14px;line-height:1.45;display:inline-flex;align-items:center;white-space:normal}
+main .searchMore a:first-child,main #allScheduled{background:#254b81;color:white}
+main .searchGroup h2{scroll-margin-top:76px}
+main .searchHit,.songWithVersion{min-width:0}
+main .songWithVersion .card{height:auto}
+main .versionResult{display:flex;overflow-wrap:anywhere;margin-top:4px}
+main .libraryEntry .creditHit{margin:6px 0;padding:8px 10px;color:#144875;background:#e9f4ff;border-radius:6px;font-size:14px;font-weight:600}
+main .saveActions{flex-basis:100%;border-top:1px solid #dbe3f2;padding-top:8px}
+main .saveActions .quick{margin:0 0 4px}
+main .saveActions small{display:block;font-size:13px;color:#4b607b}
+main .matrixNav{display:flex;align-items:center;gap:8px;margin:8px 0;overflow:visible}
+main .matrixNav select, main .matrixFocus select{flex:1;min-width:0;max-width:26rem;min-height:42px}
+main .matrixNav button{padding:8px 12px;min-height:42px;border-radius:8px;background:#334b82;color:white;font-size:14px;font-weight:600}
+main .matrixFocus label{display:inline-flex;align-items:center;gap:5px;min-height:42px;font-weight:600;color:#253f64}
+main .matrixFocus input{width:18px;height:18px;accent-color:#374e9d}
+main .columnMiss{padding:14px 12px;border-radius:12px;background:white;color:#253f64;border:1px solid #d0dcef}
+main .pfLegend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;line-height:1.5;color:#40536d}
+main .pfLegend details{padding:0;margin:0;background:transparent;border:none}
+main .pfLegend details[open]{flex-basis:100%}
+main .pfLegend summary{font-size:13px;padding:4px 0}
+main .eventSplit{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+main .kindSelect{display:none}
+main .episodeTitle h2 a,main .episodeDate a,main .airItem h2 a,main .showLabels a,main .fresh a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere}
+main .episodeTitle h2 a,main .airItem h2 a{color:#174e73}
+main .episodeTitle h2 a:hover,main .airItem h2 a:hover{text-decoration:underline}
+main .showLabels a{padding:6px 9px;font-size:13px}
+main :is(.prismCross,.songWithVersion) a:focus-visible{outline:3px solid #23549d;outline-offset:-2px}
+@media(max-width:700px){
+ main .searchJumps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+ main .searchJumps button{flex:none}
+ main .matrixFocus{margin:5px 0}
+ main .matrixFocus label{font-size:13px}
+ main .matrixNav{margin:5px 0}
+ main .matrixNav button{font-size:13px;padding:8px}
+ main .unitShortcuts{display:none}
+ main[data-page=prism] #results h2[id^=section]{margin:10px 0 6px;font-size:17px}
+ main .eventFilters{padding:0;border:0;margin:6px 0;background:transparent}
+ main .eventFilters .kindSelect{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+ main .eventFilters .kindSelect select{min-width:0;flex:1}
+ main .eventFilters>.kindSelect+b, main .eventFilters>.kindSelect+b+div{display:none}
+ main[data-page=event] #eventTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0}
+ main[data-page=event] #eventTabs button{padding:6px 1px;font-size:13px;min-height:42px}
+ main .eventSplit{font-size:15px;margin:0;padding:4px 6px}
+ main #allScheduled{font-size:13px;padding:6px 8px}
+}
+main[data-page="attendance"] .dataScroll td a,
+main[data-page="attendance"] #results .muted a,
+main[data-page="attendance"] #attReset,
+main .unlistedShows a, main .castBreakdown a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  min-width:44px;
+  max-width:100%;
+  padding:5px 6px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+main[data-page="attendance"] .dataScroll td:first-child a{width:100%}
+main[data-page="attendance"] .attMetrics{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+main .castBreakdown, main .unlistedShows {
+  display:grid;
+  gap:6px;
+  margin:12px 0;
+  padding:12px;
+  background:white;
+  border:1px solid #d6deec;
+  border-radius:12px;
+}
+main .castBreakdown a,main .unlistedShows a{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  border-top:1px solid #e4eaf4;
+}
+main .castBreakdown small{color:#495d77}
+main .showList .showSongs a[hidden],main .showList article[hidden],main .profileTracks article[hidden]{display:none!important}
+
+/* The player belongs to the whole broadcast row, not the link column. */
+main[data-page=program] .streamRow:has(.clip iframe) {
+ grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+}
+main[data-page=program] .streamRow .airFoot:has(iframe) {
+ grid-column:1/-1;
+ width:100%;
+}
+main[data-page=program] .streamRow .clip iframe {
+ width:100%;
+ max-width:850px;
+ margin-inline:auto;
+}
+main .discIndex .discSection {
+ font-size:16px;
+ margin:12px 0 2px;
+ color:#593817;
+}
+@media(max-width:750px) {
+ main[data-page=program] .streamRow:has(.clip iframe) {
+  grid-template-columns:minmax(0,1fr);
+ }
+}
+
+main .detailHead .rankingOrigin{margin:12px 0;padding:10px 14px;border-left:4px solid #4653a4;border-radius:6px;background:#f0f3ff;color:#223864;overflow-wrap:anywhere}
+.rankingOrigin :is(small,strong,span){display:block}
+.rankingOrigin strong{font-size:1.1rem;margin:3px 0}
+.rankingOrigin span{font-size:.88rem;line-height:1.6}
+main #rankWarnings>div{padding:12px 14px;border:1px solid #e8cc94;border-radius:12px;background:#fff9ec;color:#58451b;margin:8px 0}
+#rankWarnings p{margin:0 0 8px;line-height:1.6}
+main #rankWarnings button{padding:8px 12px;border-radius:8px;color:#213e72;background:white;border:1px solid #bbcade;font-weight:600}
+main .coverScope [role=status]:not(:empty){display:block;padding:6px;color:#633d08;background:#fff9ec}
+
+
+main .searchJumps select{display:none}
+main .tabs:has(>a:nth-child(4)){gap:3px;padding:3px}
+main .tabs:has(>a:nth-child(4)) a{font-size:13px;padding:12px 1px;white-space:nowrap}
+main[data-page=event]:has(>.latest)>h1{float:left;margin:4px 0 0}
+main[data-page=event]>.latest{float:right;display:inline-flex;align-items:center;font-size:13px;margin:0;min-height:44px}
+main[data-page=event]>.tools{clear:both}
+main .nextDates{display:grid;grid-column:1/-1;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+main[data-page=event] #results .nextEvent{display:flex;flex-direction:column;align-items:stretch;gap:3px;background:#fff;border:1px solid #dae3ef;border-left:5px solid var(--unit);border-radius:12px;padding:10px 30px 10px 12px;min-height:0;position:relative;min-width:0}
+main #results .nextEvent b,main #results .nextEvent span,main #results .nextEvent small{display:block;margin:0;padding:0;line-height:1.5;overflow-wrap:anywhere}
+main #results .nextEvent span,main #results .nextEvent small{font-size:13px;color:#435875}
+main #results .nextEvent svg{position:absolute;right:8px;top:calc(50% - 10px)}
+@media(max-width:700px){
+ main .searchJumps select{display:block;min-width:0;flex:1;font-size:14px;background:#f1f5fc}
+ main .searchJumps button{display:none}
+ main[data-page=attendance] .tabs{margin-top:6px}
+ main[data-page=attendance]>.muted{margin:6px 0;font-size:13px}
+ main[data-page=attendance] .attbar{gap:5px}
+ main[data-page=attendance] .attbar+details{margin-top:5px}
+ main[data-page=attendance] .columnPicker{margin:4px 0;padding:7px 10px}
+ main:is([data-page=attendance],[data-page=event],[data-page=prism],[data-page=rank]) .tools{margin:6px 0}
+ main:is([data-page=attendance],[data-page=event],[data-page=prism],[data-page=rank]) .listHeader{margin:5px 0;gap:4px}
+ main:is([data-page=attendance],[data-page=prism]) .listHeader button.action, main:is([data-page=attendance],[data-page=prism]) .listHeader summary{padding:9px 5px}
+ main[data-page=prism] .bar:has(#sort[hidden]),main[data-page=rank] .bar{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ main[data-page=prism] .bar:has(#sort[hidden]) .field,main[data-page=rank] .bar .field{grid-column:1}
+ main[data-page=rank] .bar select{grid-column:1/-1}
+ main[data-page=prism] #status{max-width:63%}
+ main[data-page=prism] .pfLegend{gap:0 6px}
+ main[data-page=prism] #results h2[id^=section]{margin:4px 0}
+}
+
 </style><main id="main"></main>
-<script src="data.js?v=03bc799e17"></script><script src="app.js?v=da141a50aa"></script></html>
+<script src="data.js?v=d6a5c813f4"></script><script src="app.js?v=ced1194122"></script></html>
 
 
 
