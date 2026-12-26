@@ -323,6 +323,56 @@ main .tools .rankMenu .pickList .rankDone{float:right;background:#ebf1fa}
 main .rankMenu .pickList>div{clear:both}
 main .tools .rankPick+#chips{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%}
 main .tools .rankPick+#chips>*{flex:none;white-space:nowrap}
+main .quick.streamChoices{display:block;padding:5px 0}
+main .quick.streamChoices>div{display:flex;flex-wrap:wrap;gap:5px;padding:5px}
+main .quick.streamChoices>div[hidden]{display:none!important}
+main .quick.streamChoices .topicTabs button{flex:1;min-width:0;padding:5px 2px}
+main .quick.streamChoices .topicTabs button[aria-pressed=true]{background:#d4f4ed;color:#065c58;box-shadow:inset 0 -3px #126a68}
+main .quick.streamChoices [data-topic]{padding:5px 8px}
+main .quick.streamChoices [data-topic][aria-pressed=true]{background:#11676a;color:white}
+main .searchHit{min-width:0;background:white;border-bottom:1px solid #e2e8f3}
+main .searchHit>small{display:block;padding:8px 12px 0;color:#485c79;font-weight:600}
+main .searchHit>a{height:auto}
+main #results.collection:has(.songSeries) #jump{position:sticky;top:0;z-index:5;height:42px;background-color:white}
+main #results.collection .songSeries .series{top:42px}
+main #options>.rankRules select{min-width:0;max-width:100%}
+</style><style>
+main[data-page=rank] #options>.rankDate,main[data-page=rank] #options>.rankRules,main[data-page=rank] #options>.rankPick{grid-column:1/-1;width:100%;min-width:0}
+main[data-page=rank] #options:has(.rankMenu[open]){overflow:visible}
+main[data-page=rank] #options[hidden]{display:none!important}
+main[data-page=rank] .record strong small{display:block;font-size:11px}
+main .songMetrics:not(.attMetrics){grid-template-columns:repeat(4,minmax(0,1fr))}
+main .columnPicker{background:white;padding:9px 12px;border:1px solid #dae2ef;border-radius:10px;margin:10px 0}
+.columnPicker label{display:inline-flex;align-items:center;padding:10px;gap:5px}
+.columnPicker input{width:18px;height:18px}
+main .dataScroll tr>[hidden],main .prismCross [hidden],main .prismCross[hidden],main .matrixNav [hidden]{display:none!important}
+main .dataScroll:not(.showGrid) tr>:first-child{position:sticky;left:0;background:#f3f7ff}
+main .quick.streamChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));white-space:normal;gap:10px;overflow:visible}
+main .streamChoices>div{background:#fff;border-radius:12px;padding:8px 10px;min-width:0}
+main .streamChoices>div>b{font-size:13px;color:#385864}
+main .streamChoices>div>div,.unitShortcuts{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
+main .streamChoices button{font-size:13px;white-space:normal}
+.unitShortcuts button{padding:7px 10px;color:#193857;background:white;border:1px solid #dae2ef;border-left:5px solid var(--unit,#405485);border-radius:8px;font-size:13px}
+.unitShortcuts button[aria-pressed=true]{background:#223859;color:white}
+main .prismCross.oneUnit table{table-layout:fixed;width:100%;min-width:0}
+main .prismCross.oneUnit th,main .prismCross.oneUnit td{min-width:0;overflow-wrap:anywhere}
+main .prismCross.oneUnit thead th:first-child{width:30%}
+main .eventSplit{grid-column:1/-1;font-size:18px;padding:10px 12px;background:#ecf4ff;border-radius:9px;margin:8px 0}
+main[data-page=album] #results.grid,main #results.collection{overflow:visible}
+main #results .songSeries .series,main #results .bundle>h2,main[data-page=album] #results .albumHeading{position:sticky;top:0;z-index:4;background:#f4f7fc;padding:9px 4px;margin:10px 0;scroll-margin-top:70px}
+main #results.collection #jump{position:relative;top:auto}
+@media(max-width:700px){
+main .quick.streamChoices{grid-template-columns:1fr;gap:4px}
+
+main .streamChoices>div>div{margin:0}
+main .songMetrics:not(.attMetrics){grid-template-columns:repeat(2,minmax(0,1fr))}
+main .tools #eventTabs{flex-wrap:wrap}
+main #eventTabs button{font-size:12px;padding:6px}
+main .attendanceGrid table{min-width:100%}
+main .attendanceGrid tr>:first-child{width:36vw;min-width:36vw}
+main .unitShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+main .unitShortcuts button{font-size:12px;padding:6px 2px;min-height:40px}
+}
 </style>
 <header></header><aside></aside><dialog aria-label="全メニュー"></dialog><footer></footer>
 <style>
@@ -1004,7 +1054,7 @@ main .showHeading time{font-size:14px;font-weight:600;color:#354b66}
 .wearTracks .shortCount{grid-column:1;grid-row:2;font-size:13px;color:#52627a}
 @media(max-width:650px){.wearTracks .shortCount{grid-row:3;grid-column:1/-1;margin-top:-7px}}
 </style><main id="main"></main>
-<script src="data.js?v=9c0ca34631"></script><script src="app.js?v=2d385f606f"></script></html>
+<script src="data.js?v=03bc799e17"></script><script src="app.js?v=da141a50aa"></script></html>
 
 
 

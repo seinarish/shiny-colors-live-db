@@ -571,8 +571,10 @@ function coverArchive(){
  types.push('ブランド合同曲・シャニマス参加','ブランド合同曲・他ブランドのみ')
  const defaults=types.filter(t=>t!==types[3]&&t!==types[8]).concat(lengths)
  const storage='shiny.cover.scope.1'
- let active=defaults,local=true
- try{const a=JSON.parse(localStorage.getItem(storage));if(Array.isArray(a))active=a.concat(a.includes(types[2])?[types[7]]:[]);else if(a?.v===2&&Array.isArray(a.active))active=a.active}catch{local=false}
+ const kinds=['キャストライブ','XR','合同','外部','発売記念イベント','単独']
+ const showKinds=e=>events.get(e)?.kinds||['外部']
+ let enabled=kinds,active=defaults,local=true
+ try{const a=JSON.parse(localStorage.getItem(storage));if(Array.isArray(a))active=a.concat(a.includes(types[2])?[types[7]]:[]);else if(a?.v===3&&Array.isArray(a.active)&&Array.isArray(a.enabled)){active=a.active;enabled=a.enabled}else if(a?.v===2&&Array.isArray(a.active))active=a.active}catch{local=false}
  const key=s=>norm(s).replace(/\((?:short|full|メドレー|medley)(?:ver\.?)?\)$/,'')
  const baseName=name=>canonicalSongs.get(trackKey(name))?.originalTrack?.name||name
  const performanceKey=name=>key(baseName(name))
@@ -622,25 +624,33 @@ function coverArchive(){
  all.push(x);bucket(bySong,key(s),x);bucket(byEvent,e,x)
  }
  all.sort((a,b)=>b.day.localeCompare(a.day))
- function included(x){return active.includes(x.type)&&active.includes(x.length)}
+ function scopeLabel(){
+ const excluded=kinds.filter(t=>!enabled.includes(t))
+ const custom=types.concat(lengths).filter(t=>active.includes(t)!==defaults.includes(t)).map(t=>t+(active.includes(t)?'を追加':'を除外'))
+ return [excluded.length?excluded.join('・')+'を除外中':'',custom.length>3?'歌唱形態・尺を変更中':custom.join('・')].filter(Boolean).join(' ／ ')
+ }
+ function included(x){return !showKinds(x.e).some(k=>kinds.includes(k)&&!enabled.includes(k))&&active.includes(x.type)&&active.includes(x.length)}
  const isOriginal=x=>x.type===types[0]||x.type===types[5]
  const originalCredit=name=>original.get(key(name))
  function scope(){
  const opts=(items,title)=>'<fieldset><legend>'+title+'</legend>'+items.map(t=>{
- const count=all.filter(x=>x.type===t||x.length===t).length
- return '<label><input type="checkbox" value="'+t+'" '+(active.includes(t)?'checked':'')+'><span>'+t+'</span><small>'+count+'</small></label>'
+ const count=all.filter(x=>x.type===t||x.length===t||showKinds(x.e).includes(t)).length
+ return '<label><input type="checkbox" value="'+t+'" '+((kinds.includes(t)?enabled:active).includes(t)?'checked':'')+'><span>'+t+'</span><small>'+count+'</small></label>'
  }).join('')+'</fieldset>'
- return '<details class="panel coverScope"><summary>共通の集計設定（全期間）　'+all.filter(x=>x.s!=='トークのみ'&&included(x)).length.toLocaleString()+'件</summary><form><div class="scopeActions"><button type="button" data-own>原曲メンバーだけ</button><button type="button" data-default>初期設定</button><button type="submit">適用</button></div>'+opts(types,'歌唱形態')+'<details><summary>演奏尺を選ぶ</summary>'+opts(lengths,'演奏尺')+'</details><small>ランキング・披露回数に共通。原曲メンバーだけには一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱で判定します。</small></form></details>'
+ return '<details class="panel coverScope"><summary>共通の集計設定　'+esc(scopeLabel()||'標準')+' ・ 全期間 '+all.filter(x=>x.s!=='トークのみ'&&included(x)).length.toLocaleString()+'件</summary><form><div class="scopeActions"><button type="button" data-own>原曲メンバーだけ</button><button type="button" data-default>初期設定</button><button type="submit">適用</button></div>'+opts(kinds,'集計する公演')+'<small>チェックを外した分類を除外します。複数分類に該当する場合は除外を優先します。公演詳細・全披露履歴には全件を残します。</small>'+opts(types,'歌唱形態')+'<details><summary>演奏尺を選ぶ</summary>'+opts(lengths,'演奏尺')+'</details><small>ランキング・披露回数に共通。原曲メンバーだけには一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱で判定します。</small><button type="submit">この端末に保存して適用</button></form></details>'
  }
  function bind(){
  const form=$('.coverScope form')
  if(!form)return
- form.querySelector('[data-own]').onclick=()=>{for(const c of form.querySelectorAll('input'))c.checked=[types[0],types[5],...lengths].includes(c.value);form.requestSubmit()}
- form.querySelector('[data-default]').onclick=()=>{for(const c of form.querySelectorAll('input'))c.checked=defaults.includes(c.value)}
+ form.querySelector('[data-own]').onclick=()=>{for(const c of form.querySelectorAll('input'))if(!kinds.includes(c.value))c.checked=[types[0],types[5],...lengths].includes(c.value);form.requestSubmit()}
+ form.querySelector('[data-default]').onclick=()=>{for(const c of form.querySelectorAll('input'))c.checked=kinds.includes(c.value)||defaults.includes(c.value)}
  form.onsubmit=e=>{
- e.preventDefault();active=[...form.querySelectorAll('input:checked')].map(c=>c.value)
- try{localStorage.setItem(storage,JSON.stringify({v:2,active}))}catch{local=false}
- render();archive.decorate();if(!local)$('.coverScope')?.insertAdjacentHTML('beforebegin','<p>端末に保存できないため、今回のみ適用しました。</p>')
+ e.preventDefault();const values=[...form.querySelectorAll('input:checked')].map(c=>c.value)
+ enabled=kinds.filter(t=>values.includes(t));active=values.filter(t=>!kinds.includes(t))
+ try{localStorage.setItem(storage,JSON.stringify({v:3,active,enabled}))}catch{local=false}
+ render();archive.decorate()
+ $('.coverScope')?.insertAdjacentHTML('beforebegin','<p role="status" class="muted">'+(local?'設定を保存しました。':'設定を適用しました。')+'</p>')
+ if(!local)$('.coverScope')?.insertAdjacentHTML('beforebegin','<p>端末に保存できないため、今回のみ適用しました。</p>')
  }
  }
  function record(x,mode){
@@ -716,7 +726,7 @@ function coverArchive(){
  (mode==='own'?'<p class="muted">一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱です。</p>':'')+
  annual(rr.map(x=>({day:x.day})),'披露回数')+compactList(rr,historyEntry)
  }
- return {page,scope,bind,isOriginal,originalCredit,event,rows,ranking,count,historyView,historyFor,guestShow,eventLink,analysisSets}
+ return {page,scope,scopeLabel,included,bind,isOriginal,originalCredit,event,rows,ranking,count,historyView,historyFor,guestShow,eventLink,analysisSets}
 }
 
 ;/* Display order only: no changes to the event or performance records. */
