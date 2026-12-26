@@ -865,7 +865,21 @@ function implementationTable(items){
  return tdRow([label+'<small>'+esc(x.people.join('、'))+'</small>',status,esc(x.day||r.scheduleWindow),esc(x.series),x.types.map(t=>'<span class="formatTag">'+esc(t)+'</span>').join(' '),esc(v.date?date(v.date):stateNames[v.status]||'未確認'),release?esc(date(release)):''])
  }).join(''),'prismList')
 }
-function attendanceTable(rows,byEvent,target,key){
+function attendanceTable(rows,byEvent,target,key,idolMode){
+ if(idolMode&&!byEvent&&!target){
+  const totals=new Map()
+  for(const r of rows)bucket(totals,r.person,r)
+  return archiveTable(['アイドル','ユニット','歌唱公演','出演予定','最終歌唱日'],[...totals].sort(([a],[b])=>personOrder(a)-personOrder(b)).map(([n,rs])=>{
+   const sung=rs.filter(r=>r.status==='参加')
+   return tdRow(['<a href="'+toCast(n)+'">'+esc(n)+'</a>',esc(personLabel(n)),sung.length,rs.filter(r=>r.status==='出演予定').length,sung.map(attDay).sort().pop()||'—'])
+  }).join(''))
+ }
+ if(idolMode&&target){
+  return (key?'':'<p>歌唱 '+rows.filter(r=>r.status==='参加').length+'公演　／　出演予定 '+rows.filter(r=>r.status==='出演予定').length+'公演</p>')+archiveTable([key?'アイドル':'開催日',key?'所属':'公演','状況','歌唱曲'],rows.map(r=>{
+   const songs=idolSongs.get(creditKey(r.name,r.person))||[]
+   return tdRow([key?'<a href="'+toCast(r.person)+'">'+esc(r.person)+'</a>':esc(attDay(r)),key?esc(eventTeam(r)):'<a href="'+url('event',r.name)+'">'+showName(r)+'</a>',badge(r.status),songs.length?'<details><summary>'+songs.length+'曲</summary>'+songs.map(esc).join('<br>')+'</details>':'—'])
+  }).join(''))
+ }
  const timed=rows.map(r=>[r,archive.links.get(r.key)])
  if(target&&!key){
  const counts=[['参加',['参加']],['出演予定',['出演予定']],['一部参加等',['一部楽曲参加','トークのみ参加','サプライズ披露']],['欠席・急遽不参加',['欠席','急遽不参加']]]
@@ -874,14 +888,14 @@ function attendanceTable(rows,byEvent,target,key){
  }
  const totals=new Map()
  if(!target)for(const [r] of timed)bucket(totals,byEvent?r.key:r.person,r)
- if(!target&&!byEvent)return archiveTable(['キャスト・アイドル','参加','一部参加等','欠席等','出演予定','対象外等','登録枠'],[...totals].sort(([a],[b])=>personOrder(a)-personOrder(b)).map(([n,rs])=>{
+ if(!target&&!byEvent)return archiveTable(['キャスト・担当アイドル','参加','一部参加等','欠席等','出演予定','対象外等','登録枠'],[...totals].sort(([a],[b])=>personOrder(a)-personOrder(b)).map(([n,rs])=>{
  const count=(...s)=>rs.filter(r=>s.includes(r.status)).length
  return tdRow(['<a href="'+toCast(n)+'">'+esc(n)+'</a><small>'+esc(personLabel(n))+'</small>',count('参加'),count('一部楽曲参加','トークのみ参加','サプライズ披露'),count('欠席','急遽不参加'),count('出演予定'),count('対象外','ユニット出演予定なし'),rs.length])
  }).join(''),'attendanceGrid')
  if(key&&target)return archiveTable(['キャスト','アイドル','公演時の所属','参加状況'],timed.map(([r])=>tdRow(['<a href="'+toCast(r.person)+'">'+esc(r.person)+'</a>',esc(personLabel(r.person)),esc(eventTeam(r)),badge(r.status)])).join(''))
  return archiveTable(['日付','参加・予定','公演・日程','会場'],timed.filter(([r])=>totals.get(r.key)[0]===r).map(([r,n])=>{
  const arr=totals.get(r.key)
- return tdRow([esc(events.get(n)?.day),attendanceTotal(arr),'<a href="'+toShow(r)+'">'+showName(r)+'</a>',esc(r.venue)])
+ return tdRow([esc(events.get(n)?.day),rosterLabel(r)+' ・ '+attendanceTotal(arr),'<a href="'+toShow(r)+'">'+showName(r)+'</a>',esc(r.venue)])
  }).join(''),'showGrid rosterList')
 }
 function personOrder(n){

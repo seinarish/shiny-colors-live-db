@@ -76,9 +76,27 @@ for(const [i,[id,d,title,type,unit,mc,guest,v]] of db.radio.entries()){
 }
 // Keep original row IDs for saved links. Count only the applicable cast for 三峰結華.
 const mitsumineCast=parts(db.people.find(r=>r[0]==='三峰結華')?.[1]||'')
+// Separate character credits from actor attendance, even in mixed shows.
+const idolNames=new Set(db.people.map(r=>r[0]))
+const idolSongs=new Map()
+const creditKey=(show,idol)=>JSON.stringify([show,idol])
+const explicitIds=new Set(db.attendance.map(r=>creditKey(r[0],r[3])))
+const eventVenues=new Map(db.events.map(r=>[r[0],r[2]]))
+for(const [show,order,title,singers] of db.live){
+ if(noVocal(title))continue
+ for(const idol of new Set(parts(singers))){
+  if(!idolNames.has(idol))continue
+  const id=creditKey(show,idol)
+  if(!idolSongs.has(id)){
+   idolSongs.set(id,[])
+   if(!explicitIds.has(id))db.attendance.push([show,'',eventVenues.get(show),idol,'参加'])
+  }
+  idolSongs.get(id).push(title)
+ }
+}
 const attendanceEntries=[...db.attendance.entries()].filter(([,r])=>!(r[4]==='対象外'&&mitsumineCast.includes(r[3])))
 for(const [i,[title,s,venue,c,status]] of attendanceEntries)
- entry('attendance',i,title,'',status,c+' ・ '+s+' ・ '+venue,[c],details(['キャスト',c],['日程',s],['会場',venue]))
+ entry('attendance',i,title,'',status,c+' ・ '+s+' ・ '+venue,[c],details([idolNames.has(c)?'アイドル':'キャスト',c],['日程',s],['会場',venue]))
 for(const [i,[tag,n,v,kind='',day='']] of db.links.entries()){
  const album=tag==='アルバム試聴'&&db.discs.find(a=>norm(a.shortTitle)===norm(n)||norm(a.shortTitle).startsWith(norm(n))&&/\d{2}$/.test(n))
  const radio=tag==='ラジオ切り抜き'&&list.radio.find(x=>x.id===n)
@@ -690,7 +708,8 @@ const statusOrder=['参加','一部楽曲参加','サプライズ披露','トー
 const statuses=unique([...statusOrder,...db.attendance.map(r=>r[4])])
 const badge=s=>'<span class="state s'+statuses.indexOf(s)+'">'+esc(s)+'</span>'
 const personInfo=c=>db.people.find(r=>parts(r[1]).includes(c))
-const personLabel=c=>personInfo(c)?.[0]|| (db.idolColors[c]?'アイドル名の記録':'')
+const personLabel=c=>personInfo(c)?.[0]|| (idolNames.has(c)?db.people.find(p=>p[0]===c)[2]:'')
+const rosterLabel=r=>idolNames.has(r.person)?'アイドル':'キャスト'
 const showName=r=>esc(r.name.replace(/^THE IDOLM@STER SHINY COLORS\s*/i,''))+(r.slot&&!r.name.includes(r.slot)?'　'+esc(r.slot):'')
 function eventTeam(r){
  if(r.status.includes('ユニット出演予定なし')||r.status==='対象外')return ''
@@ -710,14 +729,16 @@ function attendance(params){
  const key=params.get('show')
  const byEvent=!!key||params.get('by')==='event'
  const target=key?rosters.get(key):selected?performers.get(selected):null
- const top='<h1>'+icon('attendance')+'参加履歴</h1><div class="tabs"><a class="'+(!byEvent?'chosen':'')+'" href="#attendance">キャスト別</a><a class="'+(byEvent?'chosen':'')+'" href="#attendance?by=event">公演別</a></div>'
- const desc=target?(key?showName(target[0])+' ・ '+target.length+'人':esc(selected)):(byEvent?'公演を選んで出演者を確認':'キャストを選んで公演履歴を確認')
+ const idolMode=!!(target?idolNames.has(target[0].person):!byEvent&&params.get('by')==='idol')
+ const pool=[...rosters.values()].flat().filter(r=>byEvent||idolNames.has(r.person)===idolMode)
+ const top='<h1>'+icon('attendance')+'参加履歴</h1><div class="tabs"><a class="'+(!byEvent&&!idolMode?'chosen':'')+'" href="#attendance">キャスト別</a><a class="'+(idolMode&&!byEvent?'chosen':'')+'" href="#attendance?by=idol">アイドル別</a><a class="'+(byEvent?'chosen':'')+'" href="#attendance?by=event">公演別</a></div>'
+ const desc=target?(key?showName(target[0])+' ・ '+rosterLabel(target[0])+' '+target.length+'人':esc(selected)):(byEvent?'公演を選んで出演者を確認':idolMode?'アイドル名義の公演履歴':'キャストを選んで公演履歴を確認')
  const state={}
- const field=byEvent&&target?'キャスト名':!byEvent&&!target?'キャスト名・アイドル名・ユニット':'公演名・日程・会場'
- main.innerHTML=top+'<h2>'+desc+'</h2><p class="muted">'+(target?(key?esc(target[0].venue):esc(personLabel(selected))):byEvent?'日程と会場ごとに表示します。':'アイドル名で登録された履歴は別に表示します。')+'</p><div class="tools"><div class="attbar"><input type="search" id="find" aria-label="履歴検索" placeholder="'+field+'で検索"><select id="state" aria-label="参加状況"><option value="">すべての状況</option>'+statuses.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select></div></div><div id="status" aria-live="polite"></div><div id="results"></div>'
+ const field=byEvent&&target?(idolMode?'アイドル名':'キャスト名'):!byEvent&&!target?(idolMode?'アイドル名・ユニット':'キャスト名・アイドル名・ユニット'):'公演名・日程・会場'
+ main.innerHTML=top+'<h2>'+desc+'</h2><p class="muted">'+(target?(key?esc(target[0].venue):esc(personLabel(selected))):byEvent?'同じ公演でもキャスト名義とアイドル名義は別の行に表示します。':idolMode?'セットリストに本人のアイドル名がある公演を1公演1回で集計。歌唱なしの曲とキャスト名義の出演は除外し、出演予定は別に表示します。':'キャスト名義の記録です。XRなどの出演は「アイドル別」で確認できます。')+'</p><div class="tools"><div class="attbar"><input type="search" id="find" aria-label="履歴検索" placeholder="'+field+'で検索"><select id="state" aria-label="参加状況"><option value="">すべての状況</option>'+statuses.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select></div></div><div id="status" aria-live="polite"></div><div id="results"></div>'
  const find=$('#find'),select=$('#state')
- const years=unique((target||[...rosters.values()].flat()).map(r=>attDay(r).slice(0,4))).sort().reverse()
- $('.attbar').insertAdjacentHTML('afterend','<div class="attbar attDates">'+(selected&&!key?'<select id="attPerson" aria-label="キャスト">'+[...performers.keys()].map(n=>'<option '+(selected===n?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>':'')+'<select id="attYear" aria-label="開催年"><option value="">すべての年</option>'+years.map(y=>'<option>'+esc(y)+'</option>').join('')+'</select><select id="attOrder" aria-label="日付順"><option value="">新しい順</option><option value="asc">古い順</option></select><label><input type="checkbox" id="attRelease" checked>発売記念イベントを含める</label></div>')
+ const years=unique((target||pool).map(r=>attDay(r).slice(0,4))).sort().reverse()
+ $('.attbar').insertAdjacentHTML('afterend','<div class="attbar attDates">'+(selected&&!key?'<select id="attPerson" aria-label="'+(idolMode?'アイドル':'キャスト')+'">'+[...performers.keys()].filter(n=>idolNames.has(n)===idolMode).map(n=>'<option '+(selected===n?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>':'')+'<select id="attYear" aria-label="開催年"><option value="">すべての年</option>'+years.map(y=>'<option>'+esc(y)+'</option>').join('')+'</select><select id="attOrder" aria-label="日付順"><option value="">新しい順</option><option value="asc">古い順</option></select><label><input type="checkbox" id="attRelease" checked>発売記念イベントを含める</label></div>')
  if($('#attPerson'))$('#attPerson').onchange=e=>{location.hash=toCast(e.target.value)}
  if(key||(!target&&!byEvent))$('#attOrder').hidden=true
  $('#attYear').value=params.get('year')||''
@@ -746,11 +767,11 @@ function attendance(params){
  $('#attView').textContent=useTable?'カード表示へ':'表で見る'
  for(const [name,val] of [['q',state.q],['status',state.status],['year',$('#attYear').value],['order',$('#attOrder').value],['excludeRelease',$('#attRelease').checked?'':'1']]){if(val)qp.set(name,val);else qp.delete(name)}
  rememberQuery(qp)
- const rows=(target||[...rosters.values()].flat()).filter(r=>attDay(r).startsWith($('#attYear').value)&&($('#attRelease').checked||!/発売記念/.test(r.name))&&(!select.value||r.status===select.value)&&matches({text:norm(attDay(r)+' '+eventTeam(r)+' '+(params.has('global')?db.attendance[r.i].join(' '):byEvent===!!target?castName(r.person):[r.name,r.slot,r.venue].join(' ')))},find.value)).sort((a,b)=>($('#attOrder').value?-1:1)*attDay(b).localeCompare(attDay(a)))
+ const rows=(target||pool).filter(r=>attDay(r).startsWith($('#attYear').value)&&($('#attRelease').checked||!/発売記念/.test(r.name))&&(!select.value||r.status===select.value)&&matches({text:norm(attDay(r)+' '+eventTeam(r)+' '+(params.has('global')?db.attendance[r.i].join(' '):byEvent===!!target?castName(r.person):[r.name,r.slot,r.venue].join(' ')))},find.value)).sort((a,b)=>($('#attOrder').value?-1:1)*attDay(b).localeCompare(attDay(a)))
  const grouped=new Map()
  for(const r of rows)bucket(grouped,target?r.status:byEvent?r.key:r.person,r)
  let html=''
- if(useTable&&rows.length)html=attendanceTable(rows,byEvent,target,key)
+ if(useTable&&rows.length)html=attendanceTable(rows,byEvent,target,key,idolMode)
  else if(target){
  for(const s of statuses){
  const arr=grouped.get(s)
@@ -765,15 +786,19 @@ function attendance(params){
  html='<div class="'+(byEvent?'shows':'profiles')+'">'+items.map(arr=>{
  const r=arr[0],c=r.person
  const summary=statuses.map(s=>[s,arr.filter(x=>x.status===s).length]).filter(t=>t[1]).map(([s,n])=>badge(s+'').replace('</span>',' '+n+'</span>')).join('')
- if(byEvent)return '<a class="record" href="'+toShow(r)+'"><div><small>'+esc(attDay(r)||'日付未照合')+'</small><b>'+showName(r)+'</b><small>'+esc(r.venue)+'</small><div class="badges">'+summary+'</div></div>'+icon('next')+'</a>'
+ if(byEvent)return '<a class="record" href="'+toShow(r)+'"><div><small>'+rosterLabel(r)+' ・ '+esc(attDay(r)||'日付未照合')+'</small><b>'+showName(r)+'</b><small>'+esc(r.venue)+'</small><div class="badges">'+summary+'</div></div>'+icon('next')+'</a>'
  const p=personInfo(c)
  return '<a class="profile" style="'+unitStyle([p?.[0]||c])+'" href="'+toCast(c)+'"><b>'+esc(c)+'</b><small>'+esc(personLabel(c))+'</small><div class="badges">'+summary+'</div></a>'
  }).join('')+'</div>'
  }
- $('#status').textContent=(target?'':grouped.size+(byEvent?'公演':'名義')+' ・ ')+rows.length.toLocaleString()+'件の記録'
+ $('#status').textContent=(target?'':grouped.size+(byEvent?'公演枠':'名義')+' ・ ')+rows.length.toLocaleString()+'件の記録'
  if(!$('#attcsv'))$('#status').insertAdjacentHTML('afterend','<button id="attcsv" class="action">履歴CSV</button>')
- $('#attcsv').onclick=()=>archive.csv([['開催日','公演','日程','会場','キャスト','状況'],...rows.map(r=>[attDay(r),...db.attendance[r.i].slice(0,4),r.status])],'参加履歴')
+ $('#attcsv').onclick=()=>archive.csv([['開催日','公演','日程','会場',byEvent&&!target?'出演名義':idolMode?'アイドル':'キャスト','状況'],...rows.map(r=>[attDay(r),...db.attendance[r.i].slice(0,4),r.status])],'参加履歴')
  $('#results').innerHTML=rows.length?html:emptySearch(find.value)
+ if(idolMode&&!target&&!byEvent&&!find.value&&!select.value&&!$('#attYear').value&&$('#attRelease').checked){
+ const missing=[...idolNames].filter(n=>!performers.has(n))
+ if(missing.length)$('#results').insertAdjacentHTML('beforeend','<p class="muted">アイドル名義の記録なし（'+missing.length+'人）　'+missing.map(n=>link('member',n)).join(' ・ ')+'</p>')
+ }
  if(select.value)for(const a of document.querySelectorAll('#results a[href^="#attendance?"]'))a.href+='&status='+encodeURIComponent(select.value)
 
  }
@@ -1057,10 +1082,10 @@ function profileView(k,x,heading){
  }).join('')+'</div><p id="noShows" hidden>一致する公演がありません。</p>'
  }
  tabs(units,i=>{
- if(i===0)return '<div class="metrics">'+[[tracks.length,'楽曲'],[shows.length,member?'歌唱公演':'着用公演'],[live.length,member?'歌唱記録':'着用記録'],...(member?[[programs.length,'番組・ラジオ']]:[])].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+' </div><p class="muted">'+notes[k]+'</p>'+annual(live,member?'歌唱記録':'着用記録')+'<h2>よく披露された曲</h2>'+summaryBars(tracks.slice(0,5),'回')+'<h2>直近の歌唱記録</h2>'+live.slice(0,3).map(rec).join('')+(member?'<p><a href="'+toCast(c)+'">全参加履歴 '+crew.length+'件 →</a></p>':'')
+ if(i===0)return '<div class="metrics">'+[[tracks.length,'楽曲'],[shows.length,member?'歌唱公演':'着用公演'],[live.length,member?'歌唱記録':'着用記録'],...(member?[[programs.length,'番組・ラジオ']]:[])].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+' </div><p class="muted">'+notes[k]+'</p>'+annual(live,member?'歌唱記録':'着用記録')+'<h2>よく披露された曲</h2>'+summaryBars(tracks.slice(0,5),'回')+'<h2>直近の歌唱記録</h2>'+live.slice(0,3).map(rec).join('')+(member?'<p><a href="'+toCast(c)+'">キャスト参加履歴 '+crew.length+'件 →</a></p>'+(performers.has(x.name)?'<p><a href="'+toCast(x.name)+'">アイドル名義の公演履歴 →</a></p>':''):'')
  if(i===1)return songRows()
  if(!member)return i===2?byShow():compactList(live,rec)
- if(i===2)return '<a class="jumpEvent" href="'+toCast(c)+'">参加・欠席を含む履歴 '+crew.length+'件 →</a><h2>歌唱した公演</h2>'+byShow()
+ if(i===2)return (performers.has(x.name)?'<a class="jumpEvent" href="'+toCast(x.name)+'">アイドル名義の公演履歴 →</a>':'')+'<a class="jumpEvent" href="'+toCast(c)+'">参加・欠席を含む履歴 '+crew.length+'件 →</a><h2>歌唱した公演</h2>'+byShow()
 
  if(i===3)return '<div class="quick">'+['radio','program'].map(t=>'<a href="#'+t+'?cast='+encodeURIComponent(c)+'">'+labels[t]+' '+programs.filter(v=>v.kind===t).length+'件</a>').join('')+'</div>'+compactList(programs,r=>row(r.day,'<a href="'+href(r.kind,r)+'">'+esc(r.name)+'</a>'))
 
@@ -1424,7 +1449,7 @@ function detail(k,x){
  if(x.products?.length)html+='<section class="panel"><h2>収録Blu-ray</h2>'+x.products.map(({type,disc,note})=>row(type,'<a href="'+href('video',disc)+'">'+esc(shortDisc(disc.name))+'</a>'+(note?'<p>'+esc(note)+'</p>':''))).join('')+'</section>'
 
  const related=linkedShows.get(x.name)||[]
- if(related.length)html+='<div class="quick">'+related.map(r=>'<a href="'+toShow(r)+'">出演者・参加状況 '+esc(r.slot)+' →</a>').join('')+'</div>'
+ if(related.length)html+='<div class="quick">'+related.map(r=>'<a href="'+toShow(r)+'">'+(idolNames.has(r.person)?'アイドル出演履歴':'出演者・参加状況')+' '+esc(r.slot)+' →</a>').join('')+'</div>'
  html+=setlist(x)
  }
  if(x.people?.length&&['radio','program','live'].includes(k)){
@@ -1889,7 +1914,7 @@ function guide(){
  main.innerHTML='<a href="#home">← ホーム</a><h1>初めての方へ</h1><div class="helpGrid">'+[
  ['曲を探す','楽曲名や略称で検索。原曲歌唱の名義を押すと、その名義の音源を一覧にできます。','song','楽曲一覧'],
  ['ライブで誰が歌った？','各公演のセットリストから曲ごとの出演者と衣装を確認できます。','event','公演'],
- ['誰が出演した？','参加履歴でキャスト別・公演別を選択。開催前の記録は予定で、参加実績には含めません。','attendance','参加履歴'],
+ ['誰が出演した？','参加履歴でキャスト別・アイドル別・公演別を選択。開催前の記録は予定で、参加実績には含めません。','attendance','参加履歴'],
  ['共演回を探す','出演者を複数選択し「全員」を選ぶと共演回、「いずれか」で各人の出演回をまとめて検索できます。','radio','シャニラジ'],
  ['キーワードと絞り込み','空白で区切ると全語一致。いずれかの語で探す場合は OR を挟みます。例　放クラ OR アルスト。同じ分類内の複数選択は原則いずれかに一致。分類をまたぐとすべての条件に一致します。','search','横断検索'],
  ['登録数の違い','楽曲は登録曲が基本です。別尺をまとめ、ライブ限定曲は範囲を広げて探せます。実装表には別版や予定枠、ランキングには対象内で披露された曲を含みます。','prism','シャニソン実装'],
