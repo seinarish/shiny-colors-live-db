@@ -684,7 +684,8 @@ function coverArchive(){
  const where=mode==='event'?'':mode==='song'?eventLink(x.e):Object.hasOwn(db.guestShows,x.e)?eventLink(x.e):showLink(x.e)
  return '<article class="songShow"><small>'+esc(x.day)+'　'+esc(x.type)+(x.length==='尺未確認'?'':' ・ '+x.length)+'　'+esc(x.num)+'</small><h3>'+(mode==='song'?where:link('song',x.s))+'</h3>'+(mode==='song'?'':where)+'<div class="creditsBox">'+foldText(names,'歌唱・出演者を見る',x.p.length>36)+'</div>'+(x.brands.length?'<small>'+esc(x.brands.join(' ／ '))+' ・ 参考記録（公式照合前）</small>':'')+'</article>'
  }
- const note='<p class="muted">外部カバーと他ブランドだけの合同曲は参考記録で、初期集計から除外。名前を押すと他の出演記録も探せます。出典の表記には歌唱以外の出演も含みます。M番号は公演全体の曲順です。</p>'
+ const note='<p>一部の公演・曲順・歌唱者は、'+outside('https://music765plus.com/オープンデータ','アイドルマスター楽曲メモのオープンデータ')+' と '+outside('https://imas-db.jp/','アイマスDB')+' を参考に、当サイトの分類に合わせて整理しています。</p>'+
+ '<p class="muted">外部カバーと他ブランドだけの合同曲は参考記録で、初期集計から除外。名前を押すと他の出演記録も探せます。出典の表記には歌唱以外の出演も含みます。M番号は公演全体の曲順です。</p>'
  function page(){
  const options=arr=>arr.map(t=>'<option>'+esc(t)+'</option>').join('')
  const p=new URLSearchParams(location.hash.split('?')[1])
@@ -835,7 +836,14 @@ for(const [id,rr] of [...rosters]){
  rosters.delete(id)
 }
 function csv(rows,name){
- const content=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/^(?=\s*[=+@-])/,"'").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ function field(x){
+  const s=String(x??'')
+  // These two catalog labels begin with a literal hyphen. Keep the spreadsheet guard for every other value.
+  const literal=s==='-28 colors- COLLECTION'||s==='-28 Colors- COLLECTION'
+  const text=!literal&&/^\s*[=+@-]/.test(s)?"'"+s:s
+  return '"'+text.replaceAll('"','""')+'"'
+ }
+ const content=rows.map(r=>r.map(field).join(',')).join('\r\n')
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',content],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 function view(k,p){if(k==='guestShow'){covers.guestShow(p.get('name'));return true}if(k==='covers'){covers.page();return true}return false}
@@ -910,7 +918,7 @@ function implementationTable(items){
  return tdRow([label+'<small>'+esc(x.people.join('、'))+'</small>',status,esc(x.day||r.scheduleWindow),esc(x.series),x.types.map(t=>'<span class="formatTag">'+esc(t)+'</span>').join(' '),esc(v.date?date(v.date):stateNames[v.status]||'未確認'),release?esc(date(release)):''])
  }).join(''),'prismList')
 }
-function attendanceTable(rows,byEvent,target,key,idolMode){
+function attendanceTable(rows,byEvent,target,key,idolMode,status){
  if(idolMode&&!byEvent&&!target){
   const totals=new Map()
   for(const r of rows)bucket(totals,r.person,r)
@@ -935,10 +943,15 @@ function attendanceTable(rows,byEvent,target,key,idolMode){
  }
  const totals=new Map()
  if(!target)for(const [r] of timed)bucket(totals,byEvent?r.key:r.person,r)
- if(!target&&!byEvent)return archiveTable(['キャスト・担当アイドル','参加','一部参加等','欠席等','出演予定','対象外等','登録枠'],[...totals].sort(([a],[b])=>personOrder(a)-personOrder(b)).map(([n,rs])=>{
- const count=(...s)=>rs.filter(r=>s.includes(r.status)).length
- return tdRow(['<a href="'+toCast(n)+'">'+esc(n)+'</a><small>'+esc(personLabel(n))+'</small>',count('参加'),count('一部楽曲参加','トークのみ参加','サプライズ披露'),count('欠席','急遽不参加'),count('出演予定'),count('対象外','ユニット出演予定なし'),rs.length])
- }).join(''),'attendanceGrid')
+ if(!target&&!byEvent){
+  const headers=status?['キャスト・担当アイドル',status]:['キャスト・担当アイドル','参加','一部参加等','欠席等','出演予定','対象外等','登録枠']
+  return archiveTable(headers,[...totals].sort(([a],[b])=>personOrder(a)-personOrder(b)).map(([n,rs])=>{
+   const name='<a href="'+toCast(n)+'">'+esc(n)+'</a><small>'+esc(personLabel(n))+'</small>'
+   if(status)return tdRow([name,rs.length])
+   const count=(...s)=>rs.filter(r=>s.includes(r.status)).length
+   return tdRow([name,count('参加'),count('一部楽曲参加','トークのみ参加','サプライズ披露'),count('欠席','急遽不参加'),count('出演予定'),count('対象外','ユニット出演予定なし'),rs.length])
+  }).join(''),status?'attendanceFiltered':'attendanceGrid')
+ }
  if(key&&target){
   const mainRows=rows.filter(r=>personInfo(r.person)),guests=rows.filter(r=>!personInfo(r.person))
   const headline=attendanceSummary(rows)

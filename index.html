@@ -831,6 +831,19 @@ main :focus-visible{outline:3px solid #2965c9;outline-offset:3px}
 .issueForm label{display:block;margin-bottom:14px}
 .issueForm :is(input,textarea),#issueOut textarea{display:block;width:100%;font:inherit;border:1px solid #aebed7;border-radius:8px;background:white;padding:10px}
 .issueForm button,.pinButton[aria-pressed=true]{background:#493ca5;color:white}
+.issuePage{max-width:720px;margin-inline:auto}
+.issuePage p{margin:8px 0 14px;line-height:1.7}
+.issuePage .issueForm label{color:var(--ink);font-weight:650}
+.issuePage .issueForm :is(input,textarea){margin-top:5px;font-size:16px;font-weight:400;line-height:1.5}
+.issueForm p,.issueContact{font-size:14px;color:var(--sub)}
+#issueOut{scroll-margin-top:16px;background:white;border:1px solid #cdd6e5;border-radius:14px;padding:16px;margin:16px 0}
+#issueOut h2{margin:0 0 10px;font-size:19px}
+#issueOut textarea{line-height:1.55;resize:vertical;background:#f6f8fd}
+#issueOut .quick{display:flex;align-items:center;gap:8px;margin-top:8px}
+#issueOut:not([hidden])+.issueContact{display:none}
+#issueOut h3{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:16px}
+.issueSend a{display:inline-flex;justify-content:center;background:#483ca2;color:#fff;border-radius:9px;padding:11px 16px}
+@media(max-width:550px){.issueForm button,.issueSend a{width:100%;min-height:44px}}
 #notice{position:fixed;z-index:2000;bottom:95px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#203352;color:white;box-shadow:0 4px 14px #24305733;border-radius:12px;width:max-content;max-width:90vw}
 main .listHeader{gap:6px;justify-content:flex-start;margin:10px 0 14px;clear:both}
 main .listHeader #status{margin:0 auto 0 0;padding:0;font-size:14px;float:none;line-height:1.5}
@@ -1238,7 +1251,7 @@ main .recentItems span{min-width:0;overflow-wrap:anywhere;line-height:1.5;paddin
 main .lastItems .recent{border-top:1px solid var(--rule);padding-top:8px}
 main .lastItems .recent button{min-height:40px;padding:6px;background:#edf2fb;color:var(--link);border-radius:7px}
 </style><main id="main"></main>
-<script src="data.js?v=650a8450ae"></script><script src="app.js?v=b1d58bc4ce"></script></html>
+<script src="data.js?v=a60ee10e1a"></script><script src="app.js?v=6e60d03d53"></script></html>
 
 
 
