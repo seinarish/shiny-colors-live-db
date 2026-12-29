@@ -1,3 +1,15 @@
+// sync_pages packs repeated strings by column. Direct development builds
+// already have arrays. Expand each published table once, in source order.
+for(const key of ['live','attendance']){
+ const cols=db[key].columns
+ if(!cols)continue
+ const rows=new Array(cols[0][1].length)
+ for(let i=0;i<rows.length;i++){
+  const row=rows[i]=new Array(cols.length)
+  for(let j=0;j<cols.length;j++)row[j]=cols[j][0][cols[j][1][i]]
+ }
+ db[key]=rows
+}
 const $=s=>document.querySelector(s), main=$('main')
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const unique=a=>[...new Set(a.filter(Boolean))]
@@ -7,23 +19,32 @@ const labels={song:'楽曲',event:'公演',album:'アルバム'}
 const url=(k,n)=>'#'+k+'/'+encodeURIComponent(n)
 const link=(k,n)=>'<a href="'+url(k,n)+'">'+esc(n)+'</a>'
 const list={song:[],event:[],album:[],live:[]}
+const dayFormat=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'})
+function bucket(map,key,item){if(!map.has(key))map.set(key,[]);map.get(key).push(item)}
 function add(k,name,day,info,tag,rows,extra=''){
  list[k].push({name,day:date(day),info,tag,rows,extra,text:norm([name,day,info,tag,extra,...rows.flat()].join(' '))})
 }
+const events=new Map(),creditsBySong=new Map()
+{
+// Keep source row numbers intact when sorting setlists and song histories.
+const order=new Intl.Collator('ja',{numeric:true})
+const sets=new Map(),performances=new Map(),recordings=new Map()
+for(const r of db.live)bucket(sets,r[0],r)
 for(const [name,d,venue,kind] of db.events){
- const rows=db.live.filter(x=>x[0]===name).sort((a,b)=>a[1].localeCompare(b[1],'ja',{numeric:true}))
+ const rows=(sets.get(name)||[]).sort((a,b)=>order.compare(a[1],b[1]))
  add('event',name,d,venue+' ・ '+eventState(date(d),rows.length),kind,rows)
  list.event.at(-1).venue=venue
+ events.set(name,list.event.at(-1))
 }
-for(const n of unique([...db.records.map(x=>x[0]),...db.live.map(x=>x[2]),...db.credits.map(x=>x[0])])){
- const rec=db.records.filter(x=>x[0]===n)
- const rows=db.live.filter(x=>x[2]===n).map(x=>[x[0],list.event.find(e=>e.name===x[0]).day,...x.slice(2),db.live.indexOf(x)]).sort((a,b)=>b[1].localeCompare(a[1]))
- const credit=unique(db.credits.filter(x=>x[0]===n).map(x=>x.slice(1).map((v,i)=>v?['作詞 ','作曲 ','編曲 '][i]+v:'').filter(Boolean).join(' ／ '))).join(' ・ ')
+for(const [i,r] of db.live.entries())bucket(performances,r[2],[r[0],events.get(r[0]).day,...r.slice(2),i])
+for(const r of db.records)bucket(recordings,r[0],r)
+for(const r of db.credits)bucket(creditsBySong,r[0],r)
+for(const n of unique([...recordings.keys(),...performances.keys(),...creditsBySong.keys()])){
+ const rec=recordings.get(n)||[]
+ const rows=(performances.get(n)||[]).sort((a,b)=>b[1].localeCompare(a[1]))
+ const credit=unique((creditsBySong.get(n)||[]).map(x=>x.slice(1).map((v,i)=>v?['作詞 ','作曲 ','編曲 '][i]+v:'').filter(Boolean).join(' ／ '))).join(' ・ ')
  add('song',n,rec.map(x=>x[2]).filter(Boolean).sort()[0]||'',unique(rec.map(x=>x[3])).join(' ／ '),rows.length?'披露あり':'披露記録なし',rows,credit)
 }
-for(const n of unique(db.records.map(x=>x[1])).filter(n=>n!=='アルバム未収録')){
- const rows=db.records.filter(x=>x[1]===n)
- add('album',n,rows.map(x=>x[2]).filter(Boolean).sort()[0]||'',unique(rows.map(x=>x[3])).join(' ／ '),'登録曲 '+unique(rows.map(x=>x[0])).length+'曲',rows)
 }
 
 
@@ -49,9 +70,15 @@ colors.venue='--a:#116584;--bg:#def3fb'
 colors.works='--a:#3659a0;--bg:#e8f0ff'
 const parts=s=>unique((s||'').split(/[;；、,，\n]/).map(v=>v.trim()))
 const cast=db.people.flatMap(r=>r[1].split(';'))
+const personPositions=new Map(),castPeople=new Map(),creditUnits=new Map()
+for(const [i,r] of db.people.entries()){
+ const [idol,c,unit]=r,names=parts(c)
+ for(const n of names)if(!castPeople.has(n))castPeople.set(n,r)
+ for(const n of [idol,...names])if(!personPositions.has(n))personPositions.set(n,i)
+ for(const n of [idol,...names,unit])if(!creditUnits.has(n))creditUnits.set(n,unit)
+}
 const row=(label,value)=>value?'<div class="row'+(/^\d+(回|件|曲|名|公演)$/.test(label)?' countRow':/^\d{4}[/-]/.test(label)?' datedRow':'')+'"><span>'+esc(label)+'</span><div>'+value+'</div></div>':''
 const outside=(v,t)=>v?'<a target="_blank" rel="noopener noreferrer" href="'+esc(v)+'">'+esc(t)+' ↗</a>':''
-const ext=(v,t)=>player(v,t)
 const details=(...pairs)=>pairs.map(([t,v])=>row(t,esc(v))).join('')
 const showNames=a=>a.join(' ・ ')
 function entry(k,id,name,day,tag,info,people=[],body='',archive='',more=''){
@@ -66,13 +93,16 @@ for(const [i,[name,tag,s,d,...links]] of db.programs.entries()){
  const start=!half&&!categories.includes('ブランド合同')&&/\d+(?:周年|(?:st|nd|rd|th)anniversary)(?:前夜祭|直前|スタート)/.test(normalized)
  const series=start?'周年前夜祭・スタート':half?'ハーフ周年':''
  const topics=unique([...categories,...(series?['周年',series]:[])])
- const x=entry('program' ,db.programIds[i],name||'名称未登録',d,topics.join('、')||'未分類',showNames(people),people,
- links.map((v,j)=>row('関連リンク',ext(v,['告知','まとめ','まとめ 2','まとめ 3','アーカイブ'][j]))).join(''),links[4])
+ // broadcast() renders the links and player only for visible rows.
+ const x=entry('program',db.programIds[i],name||'名称未登録',d,topics.join('、')||'未分類',showNames(people),people,'',links[4])
  x.programSeries=series||(topics.includes('周年')?'周年特番':topics[0]);x.stream=true;x.text+=norm(' 生配信 '+topics.map(t=>'#'+t).join(' '));x.resources=links.slice(0,4)
 }
+{
+const guests=new Map()
+for(const [name,id] of db.guests)bucket(guests,id,name)
 for(const [i,[id,d,title,type,unit,mc,guest,v]] of db.radio.entries()){
- const people=unique(db.guests.filter(r=>r[1]===id).map(r=>r[0]))
- const x=entry('radio',id,'第'+id+'回　'+title,d,type||'通常回',showNames(people),people,details(['ユニット',unit],['マンスリーMC',mc],['ゲスト',guest])+row('公式配信',ext(v,'配信ページ')),v,unit+' '+guest+' '+mc)
+ const people=unique(guests.get(id)||[])
+ const x=entry('radio',id,'第'+id+'回　'+title,d,type||'通常回',showNames(people),people,'',v,unit+' '+guest+' '+mc)
  const names=v=>parts((v||'').replaceAll('・','、'))
  const [later,absent,skip,reading]=db.roles[i]||[]
  const seen=new Set()
@@ -81,7 +111,7 @@ for(const [i,[id,d,title,type,unit,mc,guest,v]] of db.radio.entries()){
  const hosts=take(mc)
  Object.assign(x,{title,unit,mc:hosts,guest:take(guest),roles})
  x.text+=' '+norm('シャニラジ 第'+id+'回 '+id+'回')
-
+}
 }
 // Keep original row IDs for saved links. Count only the applicable cast for 三峰結華.
 const mitsumineCast=parts(db.people.find(r=>r[0]==='三峰結華')?.[1]||'')
@@ -104,14 +134,25 @@ for(const [show,order,title,singers] of db.live){
  }
 }
 const attendanceEntries=[...db.attendance.entries()].filter(([,r])=>!(r[4]==='対象外'&&mitsumineCast.includes(r[3])))
-for(const [i,[title,s,venue,c,status]] of attendanceEntries)
- entry('attendance',i,title,'',status,c+' ・ '+s+' ・ '+venue,[c],details([idolNames.has(c)?'アイドル':'キャスト',c],['日程',s],['会場',venue]))
+function indexAttendance(){
+ if(attendanceIndex.size)return
+ for(const [i,[title,s,venue,c,status]] of attendanceEntries){
+  const x=entry('attendance',i,title,'',status,c+' ・ '+s+' ・ '+venue,[c])
+  attendanceIndex.set(i,x)
+ }
+ addUnitKeywords(list.attendance)
+}
+function indexVideoLinks(){
+if(list.links.length)return
+const albums=db.discs.map(a=>[norm(a.shortTitle),a])
+const radios=new Map(list.radio.map(r=>[r.id,r]))
 for(const [i,[tag,n,v,kind='',day='']] of db.links.entries()){
- const album=tag==='アルバム試聴'&&db.discs.find(a=>norm(a.shortTitle)===norm(n)||norm(a.shortTitle).startsWith(norm(n))&&/\d{2}$/.test(n))
- const radio=tag==='ラジオ切り抜き'&&list.radio.find(x=>x.id===n)
+ const key=tag==='アルバム試聴'&&norm(n)
+ const album=tag==='アルバム試聴'&&albums.find(([t])=>t===key||t.startsWith(key)&&/\d{2}$/.test(n))?.[1]
+ const radio=tag==='ラジオ切り抜き'&&radios.get(n)
  const name=radio?'第'+n+'回　'+radio.title:album?album.shortTitle:n.replace(/^THE IDOLM@STER SHINY COLORS\s+/i,'').replaceAll(';',' ／ ')
  const note=unique([album?.artist,radio?.day?.slice(0,10),kind&&kind!=='試聴動画'?kind:'',day?day+' 公開':''].filter(Boolean)).join('　')
- const x=entry('links',i,name,'',tag,note,[],row('動画',player(v,'ページ内で再生')),v,n+' '+kind)
+ const x=entry('links',i,name,'',tag,note,[],'',v,n+' '+kind)
  x.videoNote=note
  x.videoColors=album?parts(album.artist):tag==='ユニットPV'?[n]:[]
 }
@@ -126,42 +167,54 @@ for(const group of digestGroups.values())if(group.length>1)group.forEach((x,i)=>
  x.videoNote=x.info=[x.videoNote,'動画 '+(i+1)+' / '+group.length].join(' ・ ')
  x.text+=' '+norm(x.videoNote)
 })
+}
 
 for(const [id,name,media,address,kind,year,verified,subjects] of db.articles){
  const x=entry('articles',id,name,year,kind==='アニメ制作'?'制作スタッフ':kind,media,[],outside(address,'掲載元で読む'),'',media+' '+kind+' '+subjects.join(' '))
  Object.assign(x,{address,verified,subjects})
 }
-const events=new Map(list.event.map(e=>[e.name,e]))
 for(const x of list.event)x.people=unique(x.rows.flatMap(r=>parts(r[3])))
-for(const [i,r] of db.live.entries()){
- const [e,order,n,s,c,u]=r, people=parts(s)
- const x=entry('live',i,n,events.get(e).day,events.get(e).tag,[showNames(people)||u,c,e].filter(Boolean).join(' ／ '),people,row('公演',link('event',e))+details(['曲順',order],['衣装',c],['ユニット',u])+row('楽曲',link('song',n)),'',u)
- x.source=r
- if(db.jointNames[i]){
- const credits=db.jointNames[i][0]
- x.text+=norm(credits);events.get(e).text+=norm(credits)
- x.body+=row('歌唱・出演（参考）',jointLine(i,s))
- }
-}
+for(const [i,r] of db.live.entries())if(db.jointNames[i])events.get(r[0]).text+=norm(db.jointNames[i][0])
 for(const x of list.song){
  x.category=db.categories.find(r=>r[0]===x.name)?.[1]||'未分類'
  x.text+=norm(x.category+x.rows.map(r=>db.jointNames[r[6]]?.[0]||"").join(" "))
  x.people=unique(x.rows.flatMap(r=>parts(r[3])))
 }
-function addHistory(k,n,tag,info,records,body=''){
- const x=entry(k,n,n,'',tag,info,[],body)
+function addHistory(k,n,tag,info,records){
+ const x=entry(k,n,n,'',tag,info)
  x.rows=records.sort((a,b)=>b.day.localeCompare(a.day))
  x.info+=(k==='costume'?' ・ 着用記録 ':' ・ 歌唱記録 ')+x.rows.length+'件'
  x.text+=norm(x.rows.map(r=>r.name).join(' '))
+ return x
 }
-for(const [n,series,unit,t] of db.clothes)
- addHistory('costume',n,t||'未分類',[series,unit].filter(Boolean).join(' ／ '),list.live.filter(x=>parts(x.source[4]).includes(n)))
-for(const [idol,c,u] of db.people){
- const count=k=>list[k].filter(x=>parts(c).some(n=>x.people.includes(n))).length
- const body=['program','radio','attendance'].map(k=>row(labels[k],'<a href="#'+k+'?cast='+encodeURIComponent(c)+'">'+count(k)+'件を見る →</a>')).join('')
- const appearances=list.live.filter(x=>!noVocal(x.name)&&parts(c).some(n=>x.people.includes(n)))
- addHistory('member',idol,u,c,appearances.filter(r=>!performanceCredit(r.source)),body)
- list.member.at(-1).castRecords=appearances.filter(r=>performanceCredit(r.source)).sort((a,b)=>b.day.localeCompare(a.day))
+// Live rows are shared by member and costume histories and the ranking filters.
+// Index each appearance once, in source order, including idols with multiple actors.
+function indexHistories(){
+ if(list.member.length)return
+ const worn=new Map(),sung=new Map()
+ for(const [i,r] of db.live.entries()){
+  const [show,,name,singers,costumes]=r
+  const x={id:String(i),name,day:events.get(show).day,people:parts(singers),source:r}
+  list.live.push(x)
+  for(const n of parts(costumes))bucket(worn,n,x)
+  if(!noVocal(name))for(const person of unique(x.people.map(n=>castPeople.get(n))))bucket(sung,person,x)
+ }
+ list.live.sort((a,b)=>b.day.localeCompare(a.day))
+ for(const [n,series,unit,t] of db.clothes){
+  const x=addHistory('costume',n,t||'未分類',[series,unit].filter(Boolean).join(' ／ '),worn.get(n)||[])
+  x.unit=unit||'未分類';x.line=series||'未分類'
+  const personal=x.line==='マイコレ'&&db.idolColors[x.unit]
+  x.unitStyle=personal?'--unit:'+personal+';--stripe:'+personal:unitStyle([x.unit])
+ }
+ for(const person of db.people){
+  const [idol,c,u]=person,appearances=sung.get(person)||[]
+  const x=addHistory('member',idol,u,c,appearances.filter(r=>!performanceCredit(r.source)))
+  x.castRecords=appearances.filter(r=>performanceCredit(r.source)).sort((a,b)=>b.day.localeCompare(a.day))
+  x.unitStyle=unitStyle([idol])
+  x.personKeys=unique([idol,...parts(c)].flatMap(n=>[kanaKey(n),nameReadings[n]]))
+  x.profileText=[...x.personKeys,x.tag].join(' ')
+  x.text+=' '+x.profileText
+ }
 }
 list.rank=list.song
 
@@ -455,7 +508,7 @@ for(const x of list.song){
  x.staff=roles.map(()=>[])
  x.singers=unique((s?.recordings||[]).flatMap(r=>r.singers))
  x.text+=norm([...(s?.aliases||[]),...x.singers,...[...(discsBySong.get(x.name)?.values()||[])].map(a=>a.name)].join(' '))
- for(const c of db.credits.filter(r=>r[0]===x.name)){
+ for(const c of creditsBySong.get(x.name)||[]){
  roles.forEach((role,i)=>{
  for(const name of model.creditNames(c[i+1])){
  if(/^(未登録|未確認|不明|[-―—])$/.test(name))continue
@@ -490,7 +543,6 @@ for(const [i,b] of products.entries()){
  const x=entry('video',i,b.title,b.date,b.status,b.main,[],details(['本編',b.main],['通常版',b.regular],['初回・特装版',b.edition])+b.bonus.map(r=>row(r.family?'ツアー共通特典':'特典収録',esc([r.event,r.scope,r.edition,r.content].join(' ／ ')))).join('')+videos(b.media),'',[b.regular,b.edition,...b.bonus.flatMap(v=>[v.event,v.content])].join(' '))
  x.media=b.media
 }
-for(const x of list.radio)x.clips=videos(db.links.filter(([t,n])=>t==='ラジオ切り抜き'&&n===x.id).map(([t,n,v])=>[t,v]))
 function songBody(x){
  const s=byTitle.get(x.name)
  const discs=[...(discsBySong.get(x.name)?.values()||[])]
@@ -545,7 +597,7 @@ function broadcast(k,x,detail=false){
  const [,absent,skip,reading]=x.roles||[]
  const special=unique([...(x.mc||[]),...(x.guest||[]),...parts(absent),...parts(skip),...parts(reading)])
  const person=n=>{
- const info=db.people.find(p=>parts(p[1]).includes(n)||p[0]===n)
+ const info=db.people[personOrder(n)]
  const label=esc(n)
  return x.people.includes(n)&&n!=='その他'?'<a class="airCast" style="'+unitStyle([info?.[0]||n])+'" href="'+esc(mediaFilterHref(k,'person',n))+'" title="'+(detail?'この人の全出演回':'この出演者で絞り込む')+'">'+label+'</a>':label
  }
@@ -563,8 +615,9 @@ function broadcast(k,x,detail=false){
  const names=credits
  if(detail){
  const items=list[k],pos=items.indexOf(x)
+ const clips=radio?videos(db.links.filter(([t,n])=>t==='ラジオ切り抜き'&&n===x.id).map(([t,n,v])=>[t,v])):''
  const nav=[[-1,'次の回'],[1,'前の回']].map(([d,t])=>items[pos+d]?'<a href="'+href(k,items[pos+d])+'">'+t+(radio?' ・ 第'+esc(items[pos+d].id)+'回':'')+'</a>':'').join('')
- return '<a href="#'+k+'">← '+(radio?'シャニラジ':'生配信')+'一覧</a><h1>'+esc(x.name)+'</h1><p>'+esc(x.day)+'</p><section class="airItem" style="'+theme+'">'+top+actions+names+(links.length?'<div class="quick">'+links.join('')+'</div>':'')+(x.clips||'')+'</section><nav class="quick">'+nav+'</nav>'
+ return '<a href="#'+k+'">← '+(radio?'シャニラジ':'生配信')+'一覧</a><h1>'+esc(x.name)+'</h1><p>'+esc(x.day)+'</p><section class="airItem" style="'+theme+'">'+top+actions+names+(links.length?'<div class="quick">'+links.join('')+'</div>':'')+clips+'</section><nav class="quick">'+nav+'</nav>'
  }
  if(radio){
  const link=href(k,x)
@@ -707,6 +760,7 @@ let lookupIndex
 function quickMatches(raw){
  const q=kanaKey(raw)
  if(!q)return []
+ indexHistories()
  // Only suggest direct matches. Submitting the form also searches related records.
  lookupIndex??=['member','song','venue','event','album','creator','costume','radio'].flatMap(k=>{
   const data=k==='song'?songCatalog:list[k]
@@ -798,11 +852,14 @@ function soundMark(){
  return '<svg class="soundMark" viewBox="0 0 470 170" aria-hidden="true"><defs><linearGradient id="soundInk"><stop stop-color="#61ebfc"/><stop offset=".35" stop-color="#71abff"/><stop offset=".6" stop-color="#b597ff"/><stop offset=".86" stop-color="#ff99c9"/><stop offset="1" stop-color="#ffd493"/></linearGradient></defs><path d="'+bars.join('')+'" stroke="url(#soundInk)" stroke-width="3.1" stroke-linecap="round" fill="none"/></svg>'
 }
 function home(){
+ // These three lists have a one-to-one source and need no history index here.
+ const totals={song:registeredSongCount,member:db.people.length,costume:db.clothes.length,links:db.links.length}
+ const count=k=>(totals[k]??list[k].length).toLocaleString()
  const sections=[['楽曲とライブ','creator prism venue costume'],['配信・番組と資料','program links video works articles']]
  main.innerHTML='<div class="homeTop"><div class="homeSearch">'+soundMark()+'<h1>SHINY COLORS <span>LIVE DATABASE</span></h1>'+searchForm('')+'</div>'+recentUpdates()+'</div>'+
- '<div class="homeCards">'+primaryPages.map(([k,d,unit,ink,bg])=>'<a href="#'+k+'" style="--tone:'+ink+';--wash:'+bg+'"><i>'+icon(k)+'</i><b>'+labels[k]+'</b><small>'+(k==='song'?registeredSongCount:list[k].length).toLocaleString()+unit+'</small><em>'+d+'</em>'+icon('next')+'</a>').join('')+'</div>'+
+ '<div class="homeCards">'+primaryPages.map(([k,d,unit,ink,bg])=>'<a href="#'+k+'" style="--tone:'+ink+';--wash:'+bg+'"><i>'+icon(k)+'</i><b>'+labels[k]+'</b><small>'+count(k)+unit+'</small><em>'+d+'</em>'+icon('next')+'</a>').join('')+'</div>'+
  '<div class="routes">'+[['attendance','参加履歴'],['covers','カバー・合同曲'],['rank','ランキング'],['radio','シャニラジ']].map(([k,t])=>navLink(k,t)).join('')+'</div>'+
- '<div class="homeSections">'+sections.map(([t,keys])=>'<section><h2>'+t+'</h2><div class="tiles">'+keys.split(' ').map(k=>'<a class="tile" href="#'+k+'" style="'+colors[k]+'"><i>'+icon(k)+'</i><div><b>'+labels[k]+'</b><small>'+hint[k]+'</small></div><em>'+list[k].length.toLocaleString()+({prism:'枠',creator:'人',venue:'会場'}[k]||'件')+'</em>'+icon('next')+'</a>').join('')+'</div></section>').join('')+'</div>'+
+ '<div class="homeSections">'+sections.map(([t,keys])=>'<section><h2>'+t+'</h2><div class="tiles">'+keys.split(' ').map(k=>'<a class="tile" href="#'+k+'" style="'+colors[k]+'"><i>'+icon(k)+'</i><div><b>'+labels[k]+'</b><small>'+hint[k]+'</small></div><em>'+count(k)+({prism:'枠',creator:'人',venue:'会場'}[k]||'件')+'</em>'+icon('next')+'</a>').join('')+'</div></section>').join('')+'</div>'+
  '<h2 class="programTitle">生配信の予定・記録<a href="#program">すべて見る '+icon('next')+'</a></h2><div class="airList">'+list.program.filter(x=>x.stream).slice(0,3).map(x=>broadcast('program',x)).join('')+'</div><p class="muted">更新日　'+esc(db.asOf.slice(0,10))+'</p>'
  if(matchMedia('(max-width:365px)').matches)$('.homeTop input').placeholder='楽曲・公演などを検索'
  const pages=recentPages()
@@ -822,7 +879,7 @@ function home(){
 const unitPalette={'イルミネーションスターズ':'#FFF68D','アンティーカ':'#853998','放課後クライマックスガールズ':'#FA8333','アルストロメリア':'#FF699E','ストレイライト':'#AF011C','ノクチル':'#384D98','シーズ':'#008E74','コメティック':'#333333','I’m a Cutie Finder':'#FFD4F5','Fumage':'#2A5D79','Sonic Heart (and Signal)':'#0068B7','Σ Desire':'#282928','ザ・ふたりトラベラー':'#FBC600','彼岸流':'#5AB5B2','No 1 feel alone':'#AFCBEB','シャイニーカラーズ':'#52BBED','Team.Stella':'#E7C65A','Team.Luna':'#7E8CCB','Team.Sol':'#EE8268'}
 Object.assign(unitPalette,db.teamColors)
 function unitStyle(singers){
- const shades=unique(singers.map(s=>db.idolColors[s]||db.idolColors[db.people.find(r=>parts(r[1]).includes(s))?.[0]]||unitPalette[s]))
+ const shades=unique(singers.map(s=>db.idolColors[s]||db.idolColors[castPeople.get(s)?.[0]]||unitPalette[s]))
  const base=shades.length===1?shades[0]:'#95A3C2'
  return '--unit:'+base+';--stripe:'+(shades.length>1?'linear-gradient(90deg,'+shades.join(',')+')':base)
 }
@@ -1076,7 +1133,6 @@ main.addEventListener('click',e=>{
  if(block.getBoundingClientRect().top<$('#setmode').offsetHeight||$('#setrows').getBoundingClientRect().top>innerHeight-200)block.scrollIntoView({block:'start'})
 })
 const rosters=new Map(),performers=new Map()
-const bucket=(map,key,item)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(item)}
 for(const [i,[name,slot,venue,person,status]] of attendanceEntries){
  const key=JSON.stringify([name,slot,venue])
  const r={name,slot,venue,person,status,key,i}
@@ -1085,11 +1141,11 @@ for(const [i,[name,slot,venue,person,status]] of attendanceEntries){
 const toCast=c=>c.includes(';')?'#attendance?q='+encodeURIComponent(personInfo(parts(c)[0])?.[0]||''):'#attendance?cast='+encodeURIComponent(c)
 const toShow=r=>'#attendance?show='+encodeURIComponent(r.key)
 const linkedShows=new Map()
-const attendanceIndex=new Map(list.attendance.map(x=>[Number(x.id),x]))
+const attendanceIndex=new Map()
 const statusOrder=['参加','一部楽曲参加','サプライズ披露','トークのみ参加','出演予定','欠席','急遽不参加','ユニット出演予定なし','対象外']
 const statuses=unique([...statusOrder,...db.attendance.map(r=>r[4])])
 const badge=s=>'<span class="state s'+statuses.indexOf(s)+'">'+esc(s)+'</span>'
-const personInfo=c=>db.people.find(r=>parts(r[1]).includes(c))
+const personInfo=c=>castPeople.get(c)
 const personLabel=c=>personInfo(c)?.[0]|| (idolNames.has(c)?db.people.find(p=>p[0]===c)[2]:'')
 const rosterLabel=r=>idolNames.has(r.person)?'アイドル':'キャスト'
 const showName=r=>esc(r.name.replace(/^THE IDOLM@STER SHINY COLORS\s*/i,''))+(r.slot&&!r.name.includes(r.slot)?'　'+esc(r.slot):'')
@@ -1326,7 +1382,7 @@ for(const x of list.song){
 for(const x of list.creator){
  const counts=new Map()
  for(const song of new Set(x.rows)){
-  const units=unique((song.primary||[]).map(n=>db.people.find(([idol,c,u])=>idol===n||parts(c).includes(n)||u===n)?.[2]).filter(Boolean))
+  const units=unique((song.primary||[]).map(n=>creditUnits.get(n)))
   for(const u of units)counts.set(u,(counts.get(u)||0)+1)
  }
  const max=Math.max(0,...counts.values()),top=[...counts.keys()].filter(u=>counts.get(u)===max)
@@ -1967,13 +2023,6 @@ function eventFilters(params,update,multi){
  paint()
  return {read(q){if(kind)q.set('tag',kind);for(const t of selected)q.append('topic',t)},accept(x){return (!kind||x.kinds.includes(kind))&&(!selected.size||x.topics.some(t=>selected.has(t)))}}
 }
-for(const x of list.costume){
- const data=db.clothes.find(r=>r[0]===x.name)
- x.unit=data?.[2]||'未分類';x.line=data?.[1]||'未分類'
- const personal=x.line==='マイコレ'&&db.idolColors[x.unit]
- x.unitStyle=personal?'--unit:'+personal+';--stripe:'+personal:unitStyle([x.unit])
-}
-for(const x of list.member)x.unitStyle=unitStyle([x.name])
 
 const shortDisc=s=>s.replace(/^THE IDOLM@STER SHINY COLORS\s+/i,'').replace(/^シャニマス初の対バンライブ 283PRODUCTION UNIT LIVE /,'')
 const concertKey=n=>norm(shortDisc(n)).replace(/(?:day[12]|昼公演|夜公演)$/,'').replace(/[!〜~]/g,'')
@@ -2110,7 +2159,8 @@ function detail(k,x){
  if(k==='member'||k==='costume')return profileView(k,x,html)
  if(k==='song')return songView(x)
 
- if(x.body)html+='<section class="panel">'+x.body+'</section>'
+ const body=k==='links'?row('動画',player(x.archive,'ページ内で再生')):x.body
+ if(body)html+='<section class="panel">'+body+'</section>'
  if(k==='album')html+=albumBody(x.disc)
  if(k==='creator'){
  html+='<div class="quick">'+['すべて',...x.roles].map(t=>'<button data-role="'+t+'">'+t+'</button>').join('')+'</div><div id="works"></div>'
@@ -2587,6 +2637,12 @@ function render(){
  return render()
  }
  const k=key||new URLSearchParams(location.search).get('page')||'home'
+ // Direct links and hash navigation use the same initialization path.
+ const searching=k==='search'&&params.get('q')
+ if(searching||k==='attendance')indexAttendance()
+ if(searching||k==='links')indexVideoLinks()
+ if(searching||['member','costume','rank'].includes(k)||id&&['song','event'].includes(k))indexHistories()
+ if(searching||['song','venue','scope','rank','covers','guestShow'].includes(k)||id&&['event','member','creator'].includes(k))covers??=coverArchive()
  dialog.close();document.querySelectorAll('nav a,footer a').forEach(a=>{
   const active=a.hash==='#'+k
   a.classList.toggle('active',active)
@@ -2899,12 +2955,6 @@ for(const [name,reading] of Object.entries(nameReadings)){
  const key=kanaKey(name)
  nicknames.set(reading,unique([key,...(nicknames.get(key)||[])]))
 }
-for(const x of list.member){
- const names=[x.name,...parts(db.people.find(row=>row[0]===x.name)?.[1])]
- x.personKeys=unique(names.flatMap(n=>[kanaKey(n),nameReadings[n]]))
- x.profileText=[...x.personKeys,x.tag].join(' ')
- x.text+=' '+x.profileText
-}
 const keywordCache=new Map()
 // Restrict anniversary aliases to title tokens, keeping 5th distinct from 5.5th.
 function anniversaryAliases(token){
@@ -2959,7 +3009,7 @@ function matchWords(x,q,k){
 function emptySearch(q){
  return '<section class="emptySearch"><h2>一致する記録がありません</h2><p>曲名の一部やキャスト名で探すか、絞り込みを減らしてください。</p><div class="quick">'+(q?'<a href="#search?q='+encodeURIComponent(q)+'">全体から探す</a>':'')+'<a href="#'+esc(main.dataset.page)+'">条件を解除</a><a href="#guidebook">検索のコツ</a></div></section>'
 }
-function jpDay(){return new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function jpDay(){return dayFormat.format(new Date())}
 function attendanceTotal(rows){
  if(attDay(rows[0])>jpDay()){
  const n=rows.filter(r=>['出演予定','参加','一部楽曲参加','サプライズ披露','トークのみ参加'].includes(r.status)).length
@@ -2972,19 +3022,21 @@ function compareNames(names,selected,mode){
  return !selected?.length||(mode==='全員'?selected.every(n=>names.includes(n)):selected.some(n=>names.includes(n)))
 }
 
-const covers=coverArchive()
+let covers
 buildVenues()
 const works=buildWorkIndex()
 const archive=installArchive()
 const todayJP=jpDay()
 function shownStatus(r){return attDay(r)>todayJP&&['参加','一部楽曲参加','トークのみ参加','サプライズ披露'].includes(r.status)?'出演予定':r.status}
 for(const rs of rosters.values())for(const r of rs)r.status=shownStatus(r)
-for(const k of ['radio','program','live','member','attendance']){
- for(const x of list[k]){
+function addUnitKeywords(items){
+ for(const x of items){
  const units=unique((x.people||[]).flatMap(n=>{const u=db.people[personOrder(n)]?.[2];return u?[u]:[]}))
  x.text+=norm(' '+units.join(' '))
  }
 }
+addUnitKeywords(list.radio)
+addUnitKeywords(list.program)
 const originalDecorate=archive.decorate
 archive.decorate=()=>{
  originalDecorate();addPersonalTools();mobileTools()
