@@ -32,7 +32,7 @@ const groups=[
  ['楽曲を調べる','#245d9c','#e4f2ff',{creator:['作家一覧','作詞・作曲・編曲から探す'],prism:['シャニソン実装一覧','実装日・MV・歌い分け']}],
  ['配信と番組','#006c75','#dcf7f3',{program:['生配信','放送日・出演者・告知'],radio:['シャニラジ','出演回・共演・公式配信'],links:['動画視聴','試聴・PV・ダイジェスト']}],
  ['出演と衣装','#aa365d','#ffebf0',{member:['メンバー','歌唱履歴・出演回'],attendance:['参加履歴','参加状況・日程・会場'],costume:['衣装','ライブ着用記録・シリーズ'],rank:['楽曲ランキング','披露回数・公演数']}],
- ['商品と収録情報','#905008','#fff0d8',{video:['Blu-ray・特典映像','公演から収録商品を探す'],articles:['インタビュー資料','キャスト・制作スタッフのWeb記事']}]
+ ['商品と収録情報','#905008','#fff0d8',{video:['Blu-ray・特典映像','公演から収録商品を探す'],works:['漫画・書籍・アニメ','単行本・各話・公式4コマ'],articles:['インタビュー資料','キャスト・制作スタッフのWeb記事']}]
 ]
 const colors={},hint={}
 for(const [,a,b,items] of groups)for(const [k,[label,h]] of Object.entries(items)){
@@ -46,6 +46,7 @@ const primaryPages=[
 ]
 for(const [k,,,ink,bg] of primaryPages)colors[k]='--a:'+ink+';--bg:'+bg
 colors.venue='--a:#116584;--bg:#def3fb'
+colors.works='--a:#3659a0;--bg:#e8f0ff'
 const parts=s=>unique((s||'').split(/[;；、,，\n]/).map(v=>v.trim()))
 const cast=db.people.flatMap(r=>r[1].split(';'))
 const row=(label,value)=>value?'<div class="row'+(/^\d+(回|件|曲|名|公演)$/.test(label)?' countRow':/^\d{4}[/-]/.test(label)?' datedRow':'')+'"><span>'+esc(label)+'</span><div>'+value+'</div></div>':''
@@ -586,6 +587,7 @@ function resultCard(k,x){
  return card(k,x)
 }
 const paths={
+ works:'M3 4h5c2 0 4 1 4 3v14c0-2-2-3-4-3H3zM21 4h-5c-2 0-4 1-4 3v14c0-2 2-3 4-3h5zM6 8h3M15 8h3M6 12h3M15 12h3',
  venue:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
  mine:'M12 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M4 21a8 6 0 0 1 16 0',
  guidebook:'M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16',
@@ -623,7 +625,7 @@ const navGroups=[
  ['', 'home search mine'],
  ['音楽','song album creator prism'],
  ['ライブ','event venue member attendance costume rank covers'],
- ['配信・資料','radio program links video articles'],
+ ['配信・資料','radio program links video works articles'],
  ['設定・ヘルプ','scope guidebook sources report']
 ]
 const directory=navGroups.map(([title,keys])=>'<div class="navBlock">'+(title?'<h3>'+title+'</h3>':'')+keys.split(' ').map(k=>navLink(k)).join('')+'</div>').join('')
@@ -777,7 +779,7 @@ function soundMark(){
  return '<svg class="soundMark" viewBox="0 0 470 170" aria-hidden="true"><defs><linearGradient id="soundInk"><stop stop-color="#61ebfc"/><stop offset=".35" stop-color="#71abff"/><stop offset=".6" stop-color="#b597ff"/><stop offset=".86" stop-color="#ff99c9"/><stop offset="1" stop-color="#ffd493"/></linearGradient></defs><path d="'+bars.join('')+'" stroke="url(#soundInk)" stroke-width="3.1" stroke-linecap="round" fill="none"/></svg>'
 }
 function home(){
- const sections=[['楽曲とライブ','creator prism venue costume'],['配信・番組と資料','program links video articles']]
+ const sections=[['楽曲とライブ','creator prism venue costume'],['配信・番組と資料','program links video works articles']]
  main.innerHTML='<div class="homeTop"><div class="homeSearch">'+soundMark()+'<h1>SHINY COLORS <span>LIVE DATABASE</span></h1>'+searchForm('')+'</div>'+recentUpdates()+'</div>'+
  '<div class="homeCards">'+primaryPages.map(([k,d,unit,ink,bg])=>'<a href="#'+k+'" style="--tone:'+ink+';--wash:'+bg+'"><i>'+icon(k)+'</i><b>'+labels[k]+'</b><small>'+(k==='song'?registeredSongCount:list[k].length).toLocaleString()+unit+'</small><em>'+d+'</em>'+icon('next')+'</a>').join('')+'</div>'+
  '<div class="routes">'+[['attendance','参加履歴'],['covers','カバー・合同曲'],['rank','ランキング'],['radio','シャニラジ']].map(([k,t])=>navLink(k,t)).join('')+'</div>'+
@@ -1434,7 +1436,7 @@ function search(q){
     if(n)links+='<a href="'+esc(dest+'&by='+by)+'">'+title+' '+n+'件</a>'
    }
   }
-  const cards=a.slice(0,k==='event'?6:3).map(x=>'<div class="searchHit"><small>'+esc(crossMatch(k,x,q))+'</small>'+card(k,x)+(k==='song'?matchingVersions(x,q):'')+'</div>').join('')
+  const cards=a.slice(0,k==='event'?6:3).map(x=>'<div class="searchHit"><small>'+esc(crossMatch(k,x,q))+'</small>'+(k==='works'?works.hit(x):card(k,x))+(k==='song'?matchingVersions(x,q):'')+'</div>').join('')
   const title=(k==='venue'?'会場':labels[k])+' '+a.length+'件'
   const body='<section class="searchGroup" id="hit-'+k+'"><h2 class="flatTitle" tabindex="-1">'+title+'</h2><div class="grid">'+cards+'</div><div class="searchMore">'+links+'</div></section>'
   const jump='<button data-hit="'+k+'">'+title+'</button>'
@@ -2576,6 +2578,7 @@ function render(){
  $('.coverScope').open=true;covers.bind();return
  }
  if(k==='mine')return account()
+ if(k==='works')return works.page(params)
  if(k==='guidebook')return guide()
  if(k==='sources')return provenance()
  if(k==='report')return feedback(params)
@@ -2731,7 +2734,7 @@ function provenance(){
  ['HISTORY OF IM@S WORLD','https://imas-history.com/','年表・活動記録']]
  main.innerHTML='<a href="#home">← ホーム</a><h1>サイト情報・出典</h1><section class="panel"><h2>SHINY COLORS LIVE DATABASE</h2><p>ファンが運営する非公式の記録サイトです。株式会社バンダイナムコエンターテインメントおよび関係各社とは関係ありません。</p><p>作品名・登場人物名・楽曲などの権利は各権利者に帰属します。動画は外部サイトへのリンクやYouTubeの埋め込みでご案内しています。</p><p>更新日　'+esc(db.asOf.slice(0,10))+'</p></section>'+
  '<section class="panel"><h2>参考にしているサイト</h2>'+refs.map(([name,url,t])=>'<p>'+outside(url,name)+'<br><small>'+t+'</small></p>').join('')+'<p>公演と楽曲の分類は当サイト独自のものです。掲載情報には未確認の項目もあります。内容に違いがある場合は公式発表をご確認ください。</p><a href="#guidebook">集計ルールと使い方 →</a></section>'+
- '<section class="panel"><h2>資料と出典の扱い</h2><p><a href="#articles">インタビュー資料</a>には掲載元と原文へのリンクを記載しています。見出しが確認できない記事には、内容が分かる仮の名称を付けています。</p><p>資料のCSVにも掲載元と原文URLを収録しています。記事やデータを再利用する際は、各掲載元の利用条件をご確認ください。</p>'+outside('https://info.imas-db.jp/about/reffer/','アイマスDBの引用・転載・転用について')+'</section>'+
+ '<section class="panel"><h2>資料と出典の扱い</h2><p><a href="#works">漫画・書籍・アニメ</a>では出版社の商品ページ、アニメの公式サイトや各話の告知、公式4コマの掲載元にリンクしています。公開範囲や販売状況は各掲載先でご確認ください。</p><p><a href="#articles">インタビュー資料</a>には掲載元と原文へのリンクを記載しています。見出しが確認できない記事には、内容が分かる仮の名称を付けています。</p><p>資料のCSVにも掲載元と原文URLを収録しています。記事やデータを再利用する際は、各掲載元の利用条件をご確認ください。</p>'+outside('https://info.imas-db.jp/about/reffer/','アイマスDBの引用・転載・転用について')+'</section>'+
  '<section class="panel"><h2>アクセス解析・保存データ</h2><p>公開版では、許可した場合のみGoogle Analyticsを使ってページの種類ごとの利用状況を集計します。GoogleがCookieや端末情報を処理します。広告目的には使用しません。サイト内検索語や選択した人物名は計測項目に含めません。</p><p>閲覧履歴と保存した検索条件はブラウザ内に保存され、マイページで管理できます。</p>'+outside('https://policies.google.com/technologies/partner-sites?hl=ja','Googleによるデータの使用')+'<p id="gaSettings"></p></section>'+
  '<section class="panel"><h2>お問い合わせ</h2><p><a href="#report">記録の誤りを報告する →</a></p><p>掲載内容や権利についてのご連絡は運営者までお願いします。</p>'+outside('https://x.com/seinarish','X　@seinarish')+'</section>'
 }
@@ -2907,9 +2910,15 @@ function compileQuery(q){
 }
 function matchWords(x,q,k){
  if(!q?.trim())return true
+ if(k==='works')q=q.normalize('NFKC').replace(/第?\d+[話巻期]/g,' $& ')
  const a=compileQuery(q)
  const text=kanaKey(x.text||'')
  return !a.length||a.some(group=>group.every(words=>words.some(w=>{
+  if(k==='works'&&/^(?:第?\d+[話巻期]|\d+)$/.test(w)){
+   const [,n,suffix]=w.match(/^第?(\d+)([話巻期]?)$/)
+   if(suffix)return x.indices[suffix]===Number(n)
+   if(n.length<4)return x.indices['話']===Number(n)||x.indices['巻']===Number(n)
+  }
   if(k==='radio'){
    const number=w.match(/^第?(\d{1,3})回?$/)
    if(number)return Number(number[1])===Number(x.id)
@@ -2941,6 +2950,7 @@ function compareNames(names,selected,mode){
 
 const covers=coverArchive()
 buildVenues()
+const works=buildWorkIndex()
 const archive=installArchive()
 const todayJP=jpDay()
 function shownStatus(r){return attDay(r)>todayJP&&['参加','一部楽曲参加','トークのみ参加','サプライズ披露'].includes(r.status)?'出演予定':r.status}
