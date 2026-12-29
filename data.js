@@ -614,23 +614,33 @@ function coverArchive(){
  function eventLink(e){return Object.hasOwn(db.guestShows,e)?'<a href="#guestShow?'+esc(new URLSearchParams({name:e}))+'">'+esc(e)+'</a>':link('event',e)}
  const external=db.covers.map(([e,num,s,p,ver,b,source])=>[e,num,s,p,'',b.join(' ／ '),ver,b,source])
  const titles=new Set(list.song.map(x=>x.name)),representative=new Map(),all=[],bySong=new Map(),byEvent=new Map()
+ // Group credits once, but always resolve date-dependent rosters per performance.
+ const songCredits=new Map(),lineups=new Map()
  for(const [i,r] of [...db.live,...external].entries()){
  const [e,num,title,p,,,ver,brands]=r
  if(noVocal(title))continue
- const [canonical,category]=catalog.get(performanceKey(title))||[baseName(title),canonicalSongs.get(performanceKey(title))?.category||'']
- if(!representative.has(performanceKey(title)))representative.set(performanceKey(title),canonicalSongs.get(performanceKey(title))?.name||(titles.has(canonical)?canonical:baseName(title)))
- const s=representative.get(performanceKey(title))
- const credit=original.get(key(s))||''
- const ids=rankNames(p).map(n=>people.get(norm(n))), known=unique(ids)
- const units=parts(credit),required=units.length&&units.every(n=>members.has(n))?unique(units.flatMap(n=>members.get(n))):[]
+ if(!songCredits.has(title)){
+  const id=performanceKey(title),song=canonicalSongs.get(id)
+  const [canonical,category]=catalog.get(id)||[baseName(title),song?.category||'']
+  if(!representative.has(id))representative.set(id,song?.name||(titles.has(canonical)?canonical:baseName(title)))
+  const s=representative.get(id),songKey=key(s),credit=original.get(songKey)||''
+  const units=parts(credit),required=units.length&&units.every(n=>members.has(n))?unique(units.flatMap(n=>members.get(n))):[]
+  songCredits.set(title,{s,songKey,credit,category,required})
+ }
+ if(!lineups.has(p)){
+  const ids=rankNames(p).map(n=>people.get(norm(n)))
+  lineups.set(p,{known:unique(ids),resolved:ids.every(Boolean),others:parts(p).includes('その他')})
+ }
+ const {s,songKey,credit,category,required}=songCredits.get(title)
+ const {known,resolved,others}=lineups.get(p)
  const expected=credit==='シャイニーカラーズ'?fullRoster(days.get(e),e,num):required
  const complete=expected.length>0&&expected.every(n=>known.includes(n))
  let kind=6
  if(category==='ブランド合同')kind=brands?8:7
  else if(brands)kind=3
  else if(category==='外部'&&known.length)kind=4
- else if(known.length&&(category==='ブランド合同'||parts(p).includes('その他')))kind=2
- else if(category==='オリジナル'&&known.length&&ids.every(Boolean)){
+ else if(known.length&&(category==='ブランド合同'||others))kind=2
+ else if(category==='オリジナル'&&known.length&&resolved){
  if(required.length)kind=known.some(n=>!required.includes(n))?1:complete?0:5
  else if(credit==='シャイニーカラーズ')kind=0
  }
@@ -639,7 +649,7 @@ function coverArchive(){
  const size=/メドレー|medley/i.test(spec)?2:/short|ショート/i.test(spec)?1:/\(full|フル尺/i.test(spec)?0:3
  const billing=performanceCredit(r)
  const x={r,e,num,s,p:ref?.[0]||p,source:ref?.[1]||r[8]||(brands?'https://music765plus.com/オープンデータ':''),order:ref?.[2]||num,day:days.get(e),type:types[kind],length:lengths[size],brands:brands||[],complete:!billing&&complete,credit,billing}
- all.push(x);bucket(bySong,key(s),x);bucket(byEvent,e,x)
+ all.push(x);bucket(bySong,songKey,x);bucket(byEvent,e,x)
  }
  all.sort((a,b)=>b.day.localeCompare(a.day))
  function scopeLabel(){

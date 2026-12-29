@@ -191,13 +191,20 @@ function addHistory(k,n,tag,info,records){
 // Index each appearance once, in source order, including idols with multiple actors.
 function indexHistories(){
  if(list.member.length)return
- const worn=new Map(),sung=new Map()
+ const worn=new Map(),sung=new Map(),billed=new Map(),lineups=new Map()
  for(const [i,r] of db.live.entries()){
   const [show,,name,singers,costumes]=r
-  const x={id:String(i),name,day:events.get(show).day,people:parts(singers),source:r}
+  if(!lineups.has(singers)){
+   const people=parts(singers)
+   lineups.set(singers,{people,cast:unique(people.map(n=>castPeople.get(n)))})
+  }
+  const {people,cast}=lineups.get(singers)
+  const x={id:String(i),name,day:events.get(show).day,people,source:r}
   list.live.push(x)
   for(const n of parts(costumes))bucket(worn,n,x)
-  if(!noVocal(name))for(const person of unique(x.people.map(n=>castPeople.get(n))))bucket(sung,person,x)
+  if(noVocal(name))continue
+  const history=performanceCredit(r)?billed:sung
+  for(const person of cast)bucket(history,person,x)
  }
  list.live.sort((a,b)=>b.day.localeCompare(a.day))
  for(const [n,series,unit,t] of db.clothes){
@@ -207,9 +214,9 @@ function indexHistories(){
   x.unitStyle=personal?'--unit:'+personal+';--stripe:'+personal:unitStyle([x.unit])
  }
  for(const person of db.people){
-  const [idol,c,u]=person,appearances=sung.get(person)||[]
-  const x=addHistory('member',idol,u,c,appearances.filter(r=>!performanceCredit(r.source)))
-  x.castRecords=appearances.filter(r=>performanceCredit(r.source)).sort((a,b)=>b.day.localeCompare(a.day))
+  const [idol,c,u]=person
+  const x=addHistory('member',idol,u,c,sung.get(person)||[])
+  x.castRecords=(billed.get(person)||[]).sort((a,b)=>b.day.localeCompare(a.day))
   x.unitStyle=unitStyle([idol])
   x.personKeys=unique([idol,...parts(c)].flatMap(n=>[kanaKey(n),nameReadings[n]]))
   x.profileText=[...x.personKeys,x.tag].join(' ')
@@ -2967,11 +2974,11 @@ function anniversaryAliases(token){
  return [num+'周年',ordinal+'live',ordinal+'unitlive',ordinal+'anniversary',ordinal+'らいぶ']
 }
 function compileQuery(q){
+ if(keywordCache.has(q))return keywordCache.get(q)
  const key=q.normalize('NFKC').trim()
   .replace(/(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})日?(?!\d)/g,(_,y,m,d)=>date(y+'/'+m+'/'+d))
   .replace(/(シャニラジ|しゃにらじ|シャイニーカラーズはばたきラジオステーション)\s*#?\s*第?\s*(\d{1,3})(?!\d)\s*回?/g,(_,title,id)=>title+' 第'+Number(id)+'回 ')
   .replace(/(^|\s)#/g,'$1').trim()
- if(keywordCache.has(key))return keywordCache.get(key)
  const terms=key.split(/\s+OR\s+|[|｜]/i).map(group=>{
  const phrase=kanaKey(group)
  const words=synonyms.some(a=>a.includes(phrase))||nicknames.has(phrase)?[phrase]:group.trim().split(/\s+/)
@@ -2980,7 +2987,7 @@ function compileQuery(q){
  return unique([token,...anniversaryAliases(token),...(nicknames.get(token)||[]),...(synonyms.find(a=>a.includes(token))||[])])
  })}).filter(a=>a.length)
  if(keywordCache.size>100)keywordCache.clear()
- keywordCache.set(key,terms);return terms
+ keywordCache.set(q,terms);return terms
 }
 function matchWords(x,q,k){
  if(!q?.trim())return true
