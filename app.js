@@ -159,7 +159,9 @@ for(const [n,series,unit,t] of db.clothes)
 for(const [idol,c,u] of db.people){
  const count=k=>list[k].filter(x=>parts(c).some(n=>x.people.includes(n))).length
  const body=['program','radio','attendance'].map(k=>row(labels[k],'<a href="#'+k+'?cast='+encodeURIComponent(c)+'">'+count(k)+'件を見る →</a>')).join('')
- addHistory('member',idol,u,c,list.live.filter(x=>!noVocal(x.name)&&parts(c).some(n=>x.people.includes(n))),body)
+ const appearances=list.live.filter(x=>!noVocal(x.name)&&parts(c).some(n=>x.people.includes(n)))
+ addHistory('member',idol,u,c,appearances.filter(r=>!performanceCredit(r.source)),body)
+ list.member.at(-1).castRecords=appearances.filter(r=>performanceCredit(r.source)).sort((a,b)=>b.day.localeCompare(a.day))
 }
 list.rank=list.song
 
@@ -1038,7 +1040,7 @@ function setCast(r){
  return names.map(n=>'<span class="setCastName">'+jointLine(i,n)+'</span>').join(' ')
 }
 function setlist(x){
- return '<div id="setrows" class="panel simple">'+x.rows.map(r=>'<div class="setrow" style="'+unitStyle(parts(r[5]))+'"><i>'+esc(r[1])+'</i><div>'+showTrack(r[2])+'<small>'+esc(r[5])+'</small><p class="people">'+(noVocal(r[2])?'出演：':'')+setCast(r)+'</p><p class="dress">'+(parts(r[4]).map(n=>list.costume.some(t=>t.name===n)?'<a href="'+url('costume',n)+'">'+esc(outfitLabel(r[0],n,r[3]))+'</a>':esc(n)).join(' ／ ')||'衣装未登録')+'</p></div></div>').join('')+'</div>'
+ return '<div id="setrows" class="panel simple">'+x.rows.map(r=>'<div class="setrow" style="'+unitStyle(parts(r[5]))+'"><i>'+esc(r[1])+'</i><div>'+showTrack(r[2])+covers.billingBadge(r)+'<small>'+esc(r[5])+'</small><p class="people">'+(noVocal(r[2])?'出演：':'')+setCast(r)+'</p><p class="dress">'+(parts(r[4]).map(n=>list.costume.some(t=>t.name===n)?'<a href="'+url('costume',n)+'">'+esc(outfitLabel(r[0],n,r[3]))+'</a>':esc(n)).join(' ／ ')||'衣装未登録')+'</p></div></div>').join('')+'</div>'
 }
 main.addEventListener('click',e=>{
  const control=e.target.closest('#setmode button')
@@ -1529,6 +1531,8 @@ function profileView(k,x,heading){
  const programs=member?['radio','program'].flatMap(t=>list[t].filter(v=>parts(c).some(n=>v.people.includes(n))).map(v=>({...v,kind:t}))).sort((a,b)=>b.day.localeCompare(a.day)):[]
  const crew=member?parts(c).flatMap(n=>performers.get(n)||[]):[]
  const units=member?['概要','歌唱楽曲','公演','番組']:['概要','着用者・楽曲','公演別','着用記録']
+ const castRecords=member&&x.castRecords.length?'<section class="panel castRecords"><h2>キャストの参考記録</h2><p class="muted">このアイドルの歌唱記録には含めていません。</p>'+
+ x.castRecords.map(r=>'<article class="historyItem"><time>'+esc(r.day)+'</time>'+covers.billingBadge(r.source)+'<div>'+showTrack(r.name)+' ・ '+esc(parts(c).filter(n=>r.people.includes(n)).join('、'))+'</div>'+showLink(r.source[0])+'</article>').join('')+'</section>':''
  if(member&&parts(c).length>1){
   const castBreakdown=parts(c).map(n=>{
    const rows=performers.get(n)||[]
@@ -1662,7 +1666,7 @@ function profileView(k,x,heading){
  }).join('')+'</div><p id="noShows" hidden>一致する公演がありません。</p>'
  }
  tabs(units,i=>{
- if(i===0)return '<div class="metrics">'+[[tracks.length,'楽曲'],[shows.length,member?'歌唱公演':'着用公演'],[live.length,member?'歌唱記録':'着用記録'],...(member?[[programs.length,'番組・ラジオ']]:[])].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+' </div><p class="muted">'+notes[k]+'</p>'+annual(live,member?'歌唱記録':'着用記録')+'<h2>よく披露された曲</h2>'+summaryBars(tracks.slice(0,5),'回')+'<h2>直近の歌唱記録</h2>'+live.slice(0,3).map(rec).join('')+(member?'<p><a href="'+toCast(c)+'">キャスト参加履歴 '+crew.length+'件 →</a></p>'+(performers.has(x.name)?'<p><a href="'+toCast(x.name)+'">アイドル名義の公演履歴 →</a></p>':''):'')
+ if(i===0)return '<div class="metrics">'+[[tracks.length,'楽曲'],[shows.length,member?'歌唱公演':'着用公演'],[live.length,member?'歌唱記録':'着用記録'],...(member?[[programs.length,'番組・ラジオ']]:[])].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+' </div><p class="muted">'+notes[k]+'</p>'+castRecords+annual(live,member?'歌唱記録':'着用記録')+'<h2>よく披露された曲</h2>'+summaryBars(tracks.slice(0,5),'回')+'<h2>直近の歌唱記録</h2>'+live.slice(0,3).map(rec).join('')+(member?'<p><a href="'+toCast(c)+'">キャスト参加履歴 '+crew.length+'件 →</a></p>'+(performers.has(x.name)?'<p><a href="'+toCast(x.name)+'">アイドル名義の公演履歴 →</a></p>':''):'')
  if(i===1)return songRows()
  if(!member)return i===2?byShow():wearRecords()
  if(i===2)return (performers.has(x.name)?'<a class="jumpEvent" href="'+toCast(x.name)+'">アイドル名義の公演履歴 →</a>':'')+'<a class="jumpEvent" href="'+toCast(c)+'">参加・欠席を含む履歴 '+crew.length+'件 →</a><h2>歌唱した公演</h2>'+byShow()
@@ -1841,7 +1845,9 @@ function showTopics(x){
  if(x.kind==='外部'){
  tags.push(...seriesMatches(n))
  add(/近藤玲奈|いそべかりん|希水しお/.test(n),'キャスト個人イベント')
- add(/Shanghai|Beijing|SEOUL/i.test(n),'海外公演')
+ add(x.rows.some(r=>performanceCredit(r)==='キャスト個人名義'),'キャスト個人名義')
+ add(/KENPROCK/.test(n),'事務所イベント')
+ add(/Shanghai|Beijing|SEOUL|ACG Matsuri/i.test(n),'海外公演')
  add(/公開録音|公開収録/.test(n),'公開収録')
  }
  if(x.kind==='合同'){
@@ -2720,6 +2726,7 @@ function guide(){
  ['キーワードと絞り込み','「せきねひとみ」「シャニラジ 414」「2026年12月20日」でも検索できます。空白で区切ると全語一致。いずれかの語で探す場合は OR を挟みます。例　放クラ OR アルスト。同じ分類内の複数選択は原則いずれかに一致。分類をまたぐとすべての条件に一致します。','search','横断検索'],
  ['登録数の違い','楽曲は登録曲が基本です。別尺をまとめ、ライブ限定曲は範囲を広げて探せます。実装表には別版や予定枠、ランキングには対象内で披露された曲を含みます。','prism','シャニソン実装'],
  ['披露回数と公演数','同じ公演で2回歌えば2回・1公演です。楽曲詳細には外部カバーを含む全履歴、順位には集計設定の対象だけを使用。トークのみは曲数に含めません。','rank','集計設定と順位'],
+ ['キャスト個人名義','本人名義での歌唱は初期集計から外し、楽曲の披露履歴とキャストの参考記録に残しています。役としての歌唱か不明な回は「名義未確認」と表示し、アイドルの歌唱記録から分けています。','scope','出演名義の設定'],
  ['会場から探す','公演一覧の実会場を旧称も含めてまとめています。昼夜やDAY別はそれぞれ1公演です。開催予定は開催回数に含めません。披露楽曲は共通の集計設定に従い、歌唱なし・トークのみを除きます。','venue','会場一覧'],
  ['歌唱区分','原曲メンバーのみは原曲メンバーの一部も含みます。合同歌唱は他ブランドなどとの共演、外部カバーは外部の出演者による歌唱です。判定保留は登録情報から確定できない記録です。','covers','カバー・合同歌唱'],
  ['続きから見る','一覧で検索条件を保存できます。並び順はページごとに記憶します。','mine','マイページ']

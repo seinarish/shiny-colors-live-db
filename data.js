@@ -551,7 +551,23 @@
   else root.ShinySongLibrary=api;
 })(typeof window==='object'?window:globalThis);
 
-;function creditLine(raw,source,num=''){
+;// Tag the individual performance, not every song at a festival. Cast names
+// are also used for in-character sets, so they cannot identify these rows.
+const performanceCredits=new Map([
+ ['近藤玲奈 誕生祭 Last Teen Live〜れいれいワールド〜 昼の部','Spread the Wings!!'],
+ ['近藤玲奈 誕生祭 Last Teen Live〜れいれいワールド〜 夜の部','Spread the Wings!!'],
+ ['近藤玲奈 ファンミーティング2023『Revolution〜れいれいが生まれた日〜』 夜の部','Dye the sky.'],
+ ['いそべかりんのぽかぽかおたんじょう日和2024 第2部','Hide & Attack'],
+ ['希水しお 1st LIVE「Prologue With You」 昼の部','Poison Berry Daughters'],
+ ['希水しお 1st LIVE「Prologue With You」 夜の部','Poison Berry Daughters'],
+ ['ACG Matsuri 2025 SE','星の声'],
+ ['KENPROCK Festival 2024 DAY2','シャイノグラフィ'],
+ ['THE IDOLM@STER MUSIC ON THE RADIO 公開録音 ＃1','メリー','名義未確認']
+].map(([show,title,label])=>[show+'\n'+title,label||'キャスト個人名義']))
+function performanceCredit([show,,title]){
+ return performanceCredits.get(show+'\n'+title)||''
+}
+function creditLine(raw,source,num=''){
  const title=source.includes('imas-db.jp')?'アイマスDB':source.includes('anisama.tv')?'アニサマ公式':source.includes('pylonport.')?'PYLON PORT':'アイドルマスター楽曲メモ'
  const tokens=raw.split(/(［|］|\[|\]|、|＋|／|シャニマス側の登録名：|[（(][^）)]*[）)])/)
  const text=tokens.map((s,i)=>{
@@ -570,6 +586,7 @@ function coverArchive(){
  const lengths=['フル','ショート','メドレー','尺未確認']
  types.push('ブランド合同曲・シャニマス参加','ブランド合同曲・他ブランドのみ')
  const defaults=types.filter(t=>t!==types[3]&&t!==types[8]).concat(lengths)
+ const castLabel='キャスト個人名義',castOption=castLabel+'の歌唱を含める'
  const storage='shiny.cover.scope.1'
  const kinds=['キャストライブ','XR','合同','外部','発売記念イベント','単独']
  const showKinds=e=>events.get(e)?.kinds||['外部']
@@ -620,16 +637,24 @@ function coverArchive(){
  const ref=db.jointNames[i]
  const spec=title+' '+(ver||ref?.[3]||'')
  const size=/メドレー|medley/i.test(spec)?2:/short|ショート/i.test(spec)?1:/\(full|フル尺/i.test(spec)?0:3
- const x={r,e,num,s,p:ref?.[0]||p,source:ref?.[1]||r[8]||(brands?'https://music765plus.com/オープンデータ':''),order:ref?.[2]||num,day:days.get(e),type:types[kind],length:lengths[size],brands:brands||[],complete,credit}
+ const billing=performanceCredit(r)
+ const x={r,e,num,s,p:ref?.[0]||p,source:ref?.[1]||r[8]||(brands?'https://music765plus.com/オープンデータ':''),order:ref?.[2]||num,day:days.get(e),type:types[kind],length:lengths[size],brands:brands||[],complete:!billing&&complete,credit,billing}
  all.push(x);bucket(bySong,key(s),x);bucket(byEvent,e,x)
  }
  all.sort((a,b)=>b.day.localeCompare(a.day))
  function scopeLabel(){
  const excluded=kinds.filter(t=>!enabled.includes(t))
  const custom=types.concat(lengths).filter(t=>active.includes(t)!==defaults.includes(t)).map(t=>t+(active.includes(t)?'を追加':'を除外'))
- return [excluded.length?excluded.join('・')+'を除外中':'',custom.length>3?'歌唱形態・尺を変更中':custom.join('・')].filter(Boolean).join(' ／ ')
+ return [excluded.length?excluded.join('・')+'を除外中':'',active.includes(castOption)?'キャスト個人名義を含む':'',custom.length>3?'歌唱形態・尺を変更中':custom.join('・')].filter(Boolean).join(' ／ ')
  }
- function included(x){return !showKinds(x.e).some(k=>kinds.includes(k)&&!enabled.includes(k))&&active.includes(x.type)&&active.includes(x.length)}
+ const billingAllowed=x=>x.billing!==castLabel||active.includes(castOption)
+ function included(x){return billingAllowed(x)&&!showKinds(x.e).some(k=>kinds.includes(k)&&!enabled.includes(k))&&active.includes(x.type)&&active.includes(x.length)}
+ function billingBadge(r){
+ const label=performanceCredit(r)
+ if(!label)return ''
+ const item=byEvent.get(r[0])?.find(x=>x.r===r)
+ return '<span class="billingBadge">'+label+(item&&!included(item)?' ・ 集計外':'')+'</span>'
+ }
  // Use the same normalized performance history as the count on each card.
  function refreshSongTags(){
  for(const x of list.song){
@@ -650,16 +675,17 @@ function coverArchive(){
  if(f.rankSongs==='ブランド合同曲のみ'&&!active.includes(types[7])&&!active.includes(types[8]))issues.push({field:'rankSongs',blocked:[types[7],types[8]]})
  return issues
  }
- const isOriginal=x=>x.type===types[0]||x.type===types[5]
+ const isOriginal=x=>!x.billing&&(x.type===types[0]||x.type===types[5])
  const originalCredit=name=>original.get(key(name))
  function scope(){
  const opts=(items,title)=>'<fieldset><legend>'+title+'</legend>'+items.map(t=>{
- const count=all.filter(x=>x.s!=='トークのみ'&&(x.type===t||x.length===t||showKinds(x.e).includes(t))).length
+ const count=all.filter(x=>x.s!=='トークのみ'&&(t===castOption?x.billing===castLabel:x.type===t||x.length===t||showKinds(x.e).includes(t))).length
  return '<label><input type="checkbox" value="'+t+'" '+((kinds.includes(t)?enabled:active).includes(t)?'checked':'')+'><span>'+t+'</span><small>'+count+'</small></label>'
  }).join('')+'</fieldset>'
  const total=all.filter(x=>x.s!=='トークのみ'&&included(x)).length.toLocaleString('ja-JP')
  const caption='<summary>共通の集計設定　'+esc(scopeLabel()||'標準')+'</summary><small>適用中の設定で全楽曲・全期間を集計すると '+total+'件です。</small>'
- return '<details class="panel coverScope">'+caption+'<form><div class="scopeActions"><button type="button" data-own>原曲メンバーだけ</button><button type="button" data-default>初期設定</button><button type="submit">適用</button></div>'+opts(kinds,'集計する公演')+'<small>チェックを外した分類を除外します。複数分類に該当する場合は除外を優先します。公演詳細・全披露履歴には全件を残します。</small>'+opts(types,'歌唱形態')+'<details><summary>演奏尺を選ぶ</summary>'+opts(lengths,'演奏尺')+'</details><small>ランキング・披露回数に共通。原曲メンバーだけには一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱で判定します。</small><button type="submit">この端末に保存して適用</button></form></details>'
+ const billingField=opts([castOption],'出演名義')+'<small>個人ライブや事務所イベントなどで、キャスト本人の名義で歌った回が対象です。公演の種類・歌唱形態・演奏尺の条件も適用します。アイドルの歌唱履歴には含めません。</small>'
+ return '<details class="panel coverScope">'+caption+'<form><div class="scopeActions"><button type="button" data-own>原曲メンバーだけ</button><button type="button" data-default>初期設定</button><button type="submit">適用</button></div>'+billingField+opts(kinds,'集計する公演')+'<small>チェックを外した分類を除外します。複数分類に該当する場合は除外を優先します。公演詳細・全披露履歴には全件を残します。</small>'+opts(types,'歌唱形態')+'<details><summary>演奏尺を選ぶ</summary>'+opts(lengths,'演奏尺')+'</details><small>ランキング・披露回数に共通。原曲メンバーだけには一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱で判定します。</small><button type="submit">この端末に保存して適用</button></form></details>'
  }
  function bind(){
  const form=$('.coverScope form')
@@ -669,7 +695,7 @@ function coverArchive(){
  form.querySelector('.scopeActions').after(changed)
  const pending=()=>{changed.textContent='変更を反映するには「適用」を押してください。'}
  form.onchange=pending
- form.querySelector('[data-own]').onclick=()=>{for(const c of form.querySelectorAll('input'))if(types.includes(c.value))c.checked=[types[0],types[5]].includes(c.value);pending()}
+ form.querySelector('[data-own]').onclick=()=>{for(const c of form.querySelectorAll('input'))if(types.includes(c.value)||c.value===castOption)c.checked=[types[0],types[5]].includes(c.value);pending()}
  form.querySelector('[data-default]').onclick=()=>{for(const c of form.querySelectorAll('input'))c.checked=kinds.includes(c.value)||defaults.includes(c.value);pending()}
  form.onsubmit=e=>{
  e.preventDefault();const values=[...form.querySelectorAll('input:checked')].map(c=>c.value)
@@ -684,7 +710,7 @@ function coverArchive(){
  function record(x,mode){
  const names=x.source?creditLine(x.p,x.source,x.order):esc(x.p.replaceAll('その他','ほか（氏名未確認）')||'歌唱者未登録')
  const where=mode==='event'?'':mode==='song'?eventLink(x.e):Object.hasOwn(db.guestShows,x.e)?eventLink(x.e):showLink(x.e)
- return '<article class="songShow"><small>'+esc(x.day)+'　'+esc(x.type)+(x.length==='尺未確認'?'':' ・ '+x.length)+'　'+esc(x.num)+'</small><h3>'+(mode==='song'?where:link('song',x.s))+'</h3>'+(mode==='song'?'':where)+'<div class="creditsBox">'+foldText(names,'歌唱・出演者を見る',x.p.length>36)+'</div>'+(x.brands.length?'<small>'+esc(x.brands.join(' ／ '))+' ・ 参考記録（公式照合前）</small>':'')+'</article>'
+ return '<article class="songShow"><small>'+esc(x.day)+'　'+(x.billing?billingBadge(x.r):esc(x.type))+(x.length==='尺未確認'?'':' ・ '+x.length)+'　'+esc(x.num)+'</small><h3>'+(mode==='song'?where:link('song',x.s))+'</h3>'+(mode==='song'?'':where)+'<div class="creditsBox">'+foldText(names,'歌唱・出演者を見る',x.p.length>36)+'</div>'+(x.brands.length?'<small>'+esc(x.brands.join(' ／ '))+' ・ 参考記録（公式照合前）</small>':'')+'</article>'
  }
  const note='<p>一部の公演・曲順・歌唱者は、'+outside('https://music765plus.com/オープンデータ','アイドルマスター楽曲メモのオープンデータ')+' と '+outside('https://imas-db.jp/','アイマスDB')+' を参考に、当サイトの分類に合わせて整理しています。</p>'+
  '<p class="muted">外部カバーと他ブランドだけの合同曲は参考記録で、初期集計から除外。名前を押すと他の出演記録も探せます。出典の表記には歌唱以外の出演も含みます。M番号は公演全体の曲順です。</p>'
@@ -704,12 +730,12 @@ function coverArchive(){
  if(f.elements.brand.parentElement.hidden&&brand){f.elements.brand.value='';return draw()}
  f.querySelector('summary').textContent=brand||(![types[3],types[1],types[4],'joint',''].includes(kind)?kind:'絞り込み')
  rememberQuery(params)
- const rr=all.filter(x=>(!kind||x.type===kind||(kind==='joint'&&[types[7],types[8]].includes(x.type)))&&(!brand||x.brands.includes(brand))&&norm([x.s,x.e,x.p,x.r[3],x.day].join(' ')).includes(q))
+ const rr=all.filter(x=>(!kind||x.type===kind||(kind==='joint'&&[types[7],types[8]].includes(x.type)))&&(!brand||x.brands.includes(brand))&&norm([x.s,x.e,x.p,x.r[3],x.day,x.billing].join(' ')).includes(q))
  const split=kind==='joint'?'<section class="panel"><b>ブランド合同曲 ・ '+unique(rr.map(x=>x.s)).length+'曲</b>'+row('シャニマス参加',rr.filter(x=>x.type===types[7]).length+'回')+row('他ブランドのみ',rr.filter(x=>x.type===types[8]).length+'回')+'<small>原曲がブランド合同の曲を対象にしています。シャニマス単独で歌った回も「シャニマス参加」に含みます。</small></section>':''
  $('#coverResults').innerHTML='<div class="coverCounts"><b>'+rr.length+'件 ・ '+unique(rr.map(x=>x.s)).length+'曲</b><button id="coverCSV">CSV保存</button></div>'+split+
- '<section class="panel"><div class="flatTitle">曲別ランキング</div>'+summaryBars(tally(rr.map(x=>x.s)).slice(0,10),'回')+'</section>'+scope()+'<small>一覧には集計対象外の記録も表示します。</small><section class="coverList">'+compactList(rr,x=>record(x))+'</section>'
+ '<section class="panel"><div class="flatTitle">曲別ランキング</div>'+summaryBars(tally(rr.filter(billingAllowed).map(x=>x.s)).slice(0,10),'回')+'</section>'+scope()+'<small>一覧には集計対象外の記録も表示します。</small><section class="coverList">'+compactList(rr,x=>record(x))+'</section>'
  bind()
- $('#coverCSV').onclick=()=>archive.csv([['日付','公演','曲順','曲名','歌唱形態','歌唱者','ブランド','尺','記録','出典'],...rr.map(x=>[x.day,x.e,x.num,x.s,x.type,x.p,x.brands.join(' ／ '),x.length,x.source?'参考・公式照合前':'登録',x.source])],'カバー検索')
+ $('#coverCSV').onclick=()=>archive.csv([['日付','公演','曲順','曲名','歌唱形態','歌唱者','ブランド','尺','記録','出典','出演名義','共通集計'],...rr.map(x=>[x.day,x.e,x.num,x.s,x.type,x.p,x.brands.join(' ／ '),x.length,x.source?'参考・公式照合前':'登録',x.source,x.billing,included(x)?'対象':'対象外'])],'カバー検索')
  }
  $('#coverTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;f.elements.kind.value=b.dataset.kind;f.elements.brand.value='';draw()}
  $('#coverClear').onclick=()=>{f.elements.q.value='';f.elements.brand.value='';f.elements.kind.value='';draw()}
@@ -745,17 +771,17 @@ function coverArchive(){
  const singers=parts(x.p)
  const credits=x.source?creditLine(x.p,x.source,x.order):esc(singers.join('、').replaceAll('その他','ほか（氏名未確認）'))
  const body=(x.r[2]!==baseName(x.r[2])?'<p class="versionNote">'+esc(x.r[2])+'</p>':'')+credits
- return '<article class="songShow"><small>'+esc(x.day)+'　'+esc(x.type)+(x.length==='尺未確認'?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+outfits+'</article>'
+ return '<article class="songShow"><small>'+esc(x.day)+'　'+(x.billing?billingBadge(x.r):esc(x.type))+(x.length==='尺未確認'?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+outfits+'</article>'
  }
  function historyView(name,mode){
- const allRows=historyFor(name),own=allRows.filter(isOriginal)
+ const allRows=historyFor(name),own=allRows.filter(isOriginal),personal=allRows.filter(x=>x.billing===castLabel)
  mode=mode||'all'
- const rr=mode==='own'?own:allRows
- return '<div class="quick vocalChoice"><button data-vocal="all" aria-pressed="'+(mode==='all')+'">すべて '+allRows.length+'</button><button data-vocal="own" aria-pressed="'+(mode==='own')+'">原曲メンバーだけ '+own.length+'</button></div>'+
+ const rr=mode==='own'?own:mode==='personal'?personal:allRows
+ return '<div class="quick vocalChoice"><button data-vocal="all" aria-pressed="'+(mode==='all')+'">すべて '+allRows.length+'</button><button data-vocal="own" aria-pressed="'+(mode==='own')+'">原曲メンバーだけ '+own.length+'</button>'+(personal.length?'<button data-vocal="personal" aria-pressed="'+(mode==='personal')+'">キャスト個人名義 '+personal.length+'</button>':'')+'</div>'+ 
  (mode==='own'?'<p class="muted">一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱です。</p>':'')+
- annual(rr.map(x=>({day:x.day})),'披露回数')+compactList(rr,historyEntry)
+ annual(rr.map(x=>({day:x.day})),'表示中の履歴')+compactList(rr,historyEntry)
  }
- return {page,scope,scopeLabel,sizeCounts,conflicts,included,bind,isOriginal,originalCredit,event,rows,ranking,count,historyView,historyFor,guestShow,eventLink,analysisSets}
+ return {page,scope,scopeLabel,sizeCounts,conflicts,included,billingBadge,bind,isOriginal,originalCredit,event,rows,ranking,count,historyView,historyFor,guestShow,eventLink,analysisSets}
 }
 
 ;// Keep publication order independent of the date sort used by performance pages.
