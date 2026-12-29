@@ -415,10 +415,9 @@ main .unitShortcuts button{font-size:12px;padding:6px 2px;min-height:40px}
 <style>
 .coverScope{margin:14px 0;padding:14px;border-left:4px solid #5544bc}
 .coverScope summary{cursor:pointer;font-weight:bold;color:#403292}
-.coverScope fieldset{border:0;padding:8px 0;min-width:0}
-.coverScope label{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;margin:3px;background:#eef0fd;border-radius:9px;font-size:14px}
-.coverScope input[type=checkbox]{width:17px;height:17px;accent-color:#5544bc}
-.coverScope button{padding:10px;border:0;border-radius:9px;background:#5141ac;color:white}
+main .coverScope form{display:block;margin:0}
+main .coverScope input[type=checkbox]{width:18px;height:18px;accent-color:#5141ac;padding:0;margin:0;scroll-margin-block:105px}
+main .coverScope button{font-weight:650;font-size:14px;line-height:1.45;min-height:43px;background:#eeecff;color:#403292;padding:8px 11px;border:0;border-radius:9px}
 </style>
 <style>
 #toolSearch{width:100%;padding:14px 16px;border:1px solid #cad4e6;background:white;border-radius:12px;font:inherit}
@@ -455,18 +454,41 @@ main[data-page=song] #tabMenu button{padding:12px 3px}
 .songShow h3{font-size:16px;margin:6px 0;line-height:1.5}
 .songShow summary,.songShow small{font-size:14px;color:#46546c}
 .songShow summary{cursor:pointer;padding:6px 0}
-.coverScope form fieldset{display:grid;gap:0}
-.coverScope form fieldset label{display:grid;grid-template-columns:22px 1fr auto;align-items:center;margin:0;padding:11px 3px;background:transparent;border-bottom:1px solid #edf0f6;border-radius:0}
-.coverScope form label small{color:#526079;font-variant-numeric:tabular-nums}
+main .coverScope fieldset{padding:0;margin:18px 0 0;min-width:0;border:0}
+main .coverScope fieldset legend{font-weight:700;font-size:16px;padding:0 0 6px}
+.scopeOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,144px),1fr));gap:6px}
+.scopeOptions.scopeWide{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+main .coverScope .scopeOptions label{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:7px;align-items:center;cursor:pointer;margin:0;padding:8px 9px;min-height:45px;border:1px solid #d6dfeb;border-radius:9px;font-size:14px;line-height:1.4;color:#233951}
+main .scopeOptions label:has(input:checked){background:#f3f5fd;border-color:#cdd6ec}
+main .scopeOptions label:has(input:focus-visible){outline:2px solid #433597;outline-offset:1px}
+main .coverScope form>small,main .coverScope fieldset>small{display:block;font-size:13px;line-height:1.6;color:#53627b;margin-top:6px}
+.coverScope form label small{color:#526079;font-size:13px;font-variant-numeric:tabular-nums}
 .billingBadge{display:inline-block;padding:2px 8px;border-radius:6px;background:#e9f3fb;color:#204d75;font-size:.8rem;line-height:1.65;font-weight:600}
 .castRecords h2{margin-top:0}
 .castRecords .historyItem{display:block;margin:0;padding:10px 0;overflow-wrap:anywhere}
 .castRecords time{margin-right:8px}
 .castRecords .billingBadge{margin-bottom:4px}
-.scopeActions{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
-.scopeActions button{font-size:13px;padding:10px 8px}
-.scopeActions button[type=button]{background:#eeecff;color:#483593}
-.coverScope form details{margin:8px 0}
+main details.panel.coverScope[open]{overflow:visible}
+.coverScope input,.coverScope .scopeShortcuts button{scroll-margin-top:110px}
+.scopeActions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:3;background:white;margin:5px 0 10px;padding:8px 0;border-bottom:1px solid #dce2ef}
+.scopeActions output{display:grid;line-height:1.4;color:#322875;font-variant-numeric:tabular-nums;flex:1 0 max-content}
+.scopeActions output small{font-size:13px;color:#435774}
+.scopeActions output b{font-size:16px}
+main .scopeActions button[type=submit]{background:#4939a4;color:white}
+main .scopeActions button:disabled{display:none}
+.scopeChanges:not(:empty){margin-bottom:10px;white-space:pre-line;font-size:14px;line-height:1.6;color:#724409;background:#fff6e1;padding:8px;border-radius:8px;overflow-wrap:anywhere}
+.scopePending{font-size:13px;background:#fff2d4;color:#724409;margin-left:8px;padding:3px 6px;border-radius:6px}
+.coverScope[open] .scopePending{display:none}
+.scopeShortcuts{display:flex;gap:5px;flex-wrap:wrap}
+main .scopeShortcuts button{font-size:13px;padding:8px}
+.scopeSaved{padding:9px 12px;color:#025652;background:#dcf5ed;font-weight:650;border-radius:8px;font-size:14px}
+@media(max-width:540px){
+ main .scopeShortcuts button{padding:8px 5px}
+ main .scopeActions button{padding:8px 7px;font-size:13px}
+ main .scopeActions output b{font-size:14px}
+ main .coverScope .scopeOptions label{gap:5px;padding:7px;font-size:13.5px}
+}
+@media(max-height:410px){.scopeActions{position:static}}
 </style>
 <style>
 .brand,.brand:hover{text-decoration:none;letter-spacing:.01em}
@@ -1331,7 +1353,6 @@ main .detailHead .rankingOrigin{margin:12px 0;padding:10px 14px;border-left:4px 
 main #rankWarnings>div{padding:12px 14px;border:1px solid #e8cc94;border-radius:12px;background:#fff9ec;color:#58451b;margin:8px 0}
 #rankWarnings p{margin:0 0 8px;line-height:1.6}
 main #rankWarnings button{padding:8px 12px;border-radius:8px;color:#213e72;background:white;border:1px solid #bbcade;font-weight:600}
-main .coverScope [role=status]:not(:empty){display:block;padding:6px;color:#633d08;background:#fff9ec}
 
 
 main .searchJumps select{display:none}
@@ -1648,7 +1669,7 @@ main .venueList>a:hover,.venueTrack:not(.venueLabels):hover,.venueHit:hover{back
  .workNumber{font-size:13px}
 }
 </style><main id="main"></main>
-<script src="data.js?v=bcd23e2da5"></script><script src="app.js?v=a7b5e1bd0a"></script></html>
+<script src="data.js?v=e831fc16e7"></script><script src="app.js?v=a7b5e1bd0a"></script></html>
 
 
 
