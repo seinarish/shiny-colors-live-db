@@ -657,7 +657,9 @@ function coverArchive(){
  const count=all.filter(x=>x.s!=='トークのみ'&&(x.type===t||x.length===t||showKinds(x.e).includes(t))).length
  return '<label><input type="checkbox" value="'+t+'" '+((kinds.includes(t)?enabled:active).includes(t)?'checked':'')+'><span>'+t+'</span><small>'+count+'</small></label>'
  }).join('')+'</fieldset>'
- return '<details class="panel coverScope"><summary>共通の集計設定　'+esc(scopeLabel()||'標準')+' ・ 全楽曲・全期間 '+all.filter(x=>x.s!=='トークのみ'&&included(x)).length.toLocaleString()+'件</summary><form><div class="scopeActions"><button type="button" data-own>原曲メンバーだけ</button><button type="button" data-default>初期設定</button><button type="submit">適用</button></div>'+opts(kinds,'集計する公演')+'<small>チェックを外した分類を除外します。複数分類に該当する場合は除外を優先します。公演詳細・全披露履歴には全件を残します。</small>'+opts(types,'歌唱形態')+'<details><summary>演奏尺を選ぶ</summary>'+opts(lengths,'演奏尺')+'</details><small>ランキング・披露回数に共通。原曲メンバーだけには一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱で判定します。</small><button type="submit">この端末に保存して適用</button></form></details>'
+ const total=all.filter(x=>x.s!=='トークのみ'&&included(x)).length.toLocaleString('ja-JP')
+ const caption='<summary>共通の集計設定　'+esc(scopeLabel()||'標準')+'</summary><small>適用中の設定で全楽曲・全期間を集計すると '+total+'件です。</small>'
+ return '<details class="panel coverScope">'+caption+'<form><div class="scopeActions"><button type="button" data-own>原曲メンバーだけ</button><button type="button" data-default>初期設定</button><button type="submit">適用</button></div>'+opts(kinds,'集計する公演')+'<small>チェックを外した分類を除外します。複数分類に該当する場合は除外を優先します。公演詳細・全披露履歴には全件を残します。</small>'+opts(types,'歌唱形態')+'<details><summary>演奏尺を選ぶ</summary>'+opts(lengths,'演奏尺')+'</details><small>ランキング・披露回数に共通。原曲メンバーだけには一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱で判定します。</small><button type="submit">この端末に保存して適用</button></form></details>'
  }
  function bind(){
  const form=$('.coverScope form')
@@ -893,8 +895,10 @@ function singerLinks(names){
 function creditsFor(x){
  const main=parts(covers.originalCredit(x.name)||'')
  const rest=x.singers.filter(n=>!main.includes(n))
- return '<p class="originalName"><span>原曲歌唱</span><strong>'+ (singerLinks(main)||'名義未登録')+'</strong></p>'+
- (rest.length?'<section class="moreText"><div class="flatTitle">別音源の歌唱者 '+rest.length+'名義</div>'+singerLinks(rest)+'</section>':'')
+ return {
+  original:'<p class="originalName"><span>原曲歌唱</span><strong>'+(singerLinks(main)||'名義未登録')+'</strong></p>',
+  other:rest.length?'<section class="otherVocals"><h2>別音源の歌唱者 <small>'+rest.length+'名義</small></h2>'+singerLinks(rest)+'</section>':''
+ }
 }
 function gameInfo(x){
  const s=byTitle.get(x.name)
@@ -938,15 +942,20 @@ function attendanceTable(rows,byEvent,target,key,idolMode,status){
  const off=['ユニット出演予定なし','対象外']
  const counts=[['参加',['参加']],['出演予定',['出演予定']],['一部参加等',['一部楽曲参加','トークのみ参加','サプライズ披露']],['欠席・急遽不参加',['欠席','急遽不参加']],['出演予定なし・対象外',off]]
  const applicable=rows.filter(r=>!off.includes(r.status)).length
- return '<p>表示中の記録 '+rows.length+'件　うち出演対象 '+applicable+'件</p><div class="songMetrics attMetrics">'+counts.map(([title,states])=>'<div><small>'+title+'</small><b>'+rows.filter(r=>states.includes(r.status)).length+'回</b></div>').join('')+'</div>'+
- archiveTable(['開催日','公演名','日程','公演時の所属','参加状況','会場','公演詳細'],timed.map(([r,n])=>tdRow([esc(attDay(r)||'未照合'),'<a href="'+toShow(r)+'">'+esc(r.name.replace(/^THE IDOLM@STER SHINY COLORS /i,''))+'</a>',esc(r.slot),esc(eventTeam(r)),badge(r.status),esc(r.venue),n?'<a href="'+url('event',n)+'">公演へ →</a>':''])).join(''),'showGrid')
+ return '<div class="songMetrics attMetrics"><div><small>出演対象</small><b>'+applicable+'件</b></div>'+counts.map(([title,states])=>'<div><small>'+title+'</small><b>'+rows.filter(r=>states.includes(r.status)).length+'回</b></div>').join('')+'</div>'+
+ archiveTable(['開催日','公演名・日程','公演時の所属','参加状況','会場','名簿'],timed.map(([r,n])=>{
+  const name=esc(r.name.replace(/^THE IDOLM@STER SHINY COLORS /i,''))
+  const slot=r.slot&&!norm(r.name).includes(norm(r.slot))?'<small class="attSlot">'+esc(r.slot)+'</small>':''
+  const title=n?'<a href="'+url('event',n)+'">'+name+slot+'</a>':name+slot
+  return tdRow([esc(attDay(r)||'未照合'),title,esc(eventTeam(r)),badge(r.status),esc(r.venue),'<a href="'+toShow(r)+'">出演名簿</a>'])
+ }).join(''),'showGrid castHistory')
  }
  const totals=new Map()
  if(!target)for(const [r] of timed)bucket(totals,byEvent?r.key:r.person,r)
  if(!target&&!byEvent){
   const headers=status?['キャスト・担当アイドル',status]:['キャスト・担当アイドル','参加','一部参加等','欠席等','出演予定','対象外等','登録枠']
   return archiveTable(headers,[...totals].sort(([a],[b])=>personOrder(a)-personOrder(b)).map(([n,rs])=>{
-   const name='<a href="'+toCast(n)+'">'+esc(n)+'</a><small>'+esc(personLabel(n))+'</small>'
+   const name='<a href="'+toCast(n)+'">'+esc(n)+'<small>'+esc(personLabel(n))+'</small></a>'
    if(status)return tdRow([name,rs.length])
    const count=(...s)=>rs.filter(r=>s.includes(r.status)).length
    return tdRow([name,count('参加'),count('一部楽曲参加','トークのみ参加','サプライズ披露'),count('欠席','急遽不参加'),count('出演予定'),count('対象外','ユニット出演予定なし'),rs.length])
