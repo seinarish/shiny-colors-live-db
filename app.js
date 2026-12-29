@@ -1406,12 +1406,24 @@ function eventTeam(r){
  return unit
 }
 function attDay(r){return events.get(archive.links.get(r.key))?.day||''}
-function attendance(params){
- const legacy=list.attendance.find(x=>x.id===location.hash.split('/')[1])
- const selected=params.get('cast')||legacy?.people[0]
- const key=archive.rosterAliases.get(params.get('show'))||params.get('show')
- const byEvent=!!key||params.get('by')==='event'
+function attendance(params,oldId){
+ const legacy=oldId?list.attendance.find(x=>x.id===oldId):null
+ const requested=params.get('show')
+ const key=archive.rosterAliases.get(requested)||requested
+ let selected=!key&&(params.get('cast')||legacy?.people[0])
+ if(selected&&!performers.has(selected)){
+  const reading=kanaKey(selected)
+  const names=[...performers.keys()].filter(n=>reading&&(kanaKey(n)===reading||nameReadings[n]&&kanaKey(nameReadings[n])===reading))
+  if(names.length===1)selected=names[0]
+ }
+ const byEvent=!!key||(!selected&&params.get('by')==='event')
  const target=key?rosters.get(key):selected?performers.get(selected):null
+ if(!target&&(key||selected||oldId))return missingItem('attendance',key?'':selected||'')
+ if(target&&(oldId||key!==requested||selected&&selected!==params.get('cast')||key&&params.has('cast'))){
+  if(key){params.set('show',key);params.delete('cast')}
+  else params.set('cast',selected)
+  window.history.replaceState(window.history.state,'','#attendance?'+params)
+ }
  const idolMode=!!(target?idolNames.has(target[0].person):!byEvent&&params.get('by')==='idol')
  const combined=params.has('global')&&!params.get('by')&&!target
  const pool=[...rosters.values()].flat().filter(r=>combined||byEvent||idolNames.has(r.person)===idolMode)
@@ -3058,24 +3070,50 @@ function browse(k,params){
  }
  update()
 }
+// Resolve an old bookmark only if the catalog yields a single destination.
+// A size annotation doesn't identify a new recording. Keep names like
+// Migratory Echoes (アンティーカ Ver.) intact when removing it.
+function oldItem(k,id){
+ if(k==='song'){
+  const key=norm(id).replace(/\(歌唱(?:無し|なし)\)$/,'')
+   .replace(/\((?:short|full|ショート|フル|medley|メドレー)(?:size|サイズ)?(?:ver\.?)?\)$/,'')
+  const alias=songAliases.get(id)
+  return (alias&&songMap.get(alias))||canonicalSongs.get(key)
+ }
+ const name=kanaKey(id)
+ if(!name)return
+ if(k==='radio'){
+  const number=name.match(/^#?第?(\d{1,5})回?$/)
+  if(number)return list.radio.find(x=>Number(x.id)===Number(number[1]))
+ }
+ if(k==='creator')return list.creator.find(x=>x.id===model.creatorKey(id))
+ const results=list[k].filter(x=>kanaKey(x.name)===name||
+  k==='album'&&albumExact(x,name)||
+  k==='member'&&x.personKeys.includes(name)||
+  k==='venue'&&x.aliases.some(n=>kanaKey(n)===name))
+ if(results.length===1)return results[0]
+}
+function missingItem(k,id){
+ const label=labels[k]||'項目'
+ const term=Array.from(id).slice(0,100).join('')
+ const lookup=term&&!/^[\da-f]{18,}$/i.test(term)?'?q='+encodeURIComponent(term):''
+ main.innerHTML='<a href="#'+k+'">← '+esc(label)+'へ</a><section class="panel missingItem">'+
+  '<h1>この項目は見つかりません</h1><p>名前が変わったか、掲載が終了した可能性があります。</p>'+
+  '<div class="quick"><a href="#search'+lookup+'">'+(lookup?'この名前で再検索':'横断検索を開く')+'</a></div></section>'
+}
 function render(){
  main.classList.remove('airCompact')
  const [path,args]=location.hash.slice(1).split('?')
  const [key,...segments]=path.split('/')
  const id=segments.join('/')
- let canonicalPath=path
- if(id)try{canonicalPath=key+'/'+encodeURIComponent(decodeURIComponent(id))}catch{}
+ let canonicalPath=path,decoded=id
+ if(id)try{decoded=decodeURIComponent(id);canonicalPath=key+'/'+encodeURIComponent(decoded)}catch{}
  const params=new URLSearchParams(args)
  if(key==='song'&&id){
   // Old bookmarks still contain the setlist spelling.
-  let title
-  try{title=decodeURIComponent(id)}catch{}
+  const title=decoded
   if(isTalk(title)){
    window.history.replaceState(window.history.state,'','#event?'+new URLSearchParams({q:title}))
-   return render()
-  }
-  if(songAliases.has(title)){
-   window.history.replaceState(window.history.state,'',url('song',title)+(args?'?'+args:''))
    return render()
   }
  }
@@ -3113,13 +3151,18 @@ function render(){
  if(k==='sources')return provenance()
  if(k==='report')return feedback(params)
  if(archive.view(k,params))return
- if(k==='attendance')return attendance(params)
+ if(k==='attendance')return attendance(params,decoded)
  if(k==='search')return search(params.get('q')||'')
  if(!Object.hasOwn(labels,k))return home()
- const x=id&&list[k].find(v=>href(k,v)==='#'+canonicalPath)
+ let x=id&&list[k].find(v=>href(k,v)==='#'+canonicalPath)
+ if(id&&['song','event','album','member','creator','costume','venue','program','radio','links','video'].includes(k)){
+  if(!x)x=oldItem(k,decoded)
+  if(!x)return missingItem(k,decoded)
+  const resolved=href(k,x)
+  if(resolved!=='#'+path)window.history.replaceState(window.history.state,'',resolved+(args?'?'+args:''))
+ }
  if(k==='venue'){
   if(x){venueDetail(x,params);setupBack()}
-  else if(id)main.innerHTML='<a href="#venue">← 会場一覧</a><h1>会場が見つかりません</h1>'
   else venueIndex(params)
   return
  }
@@ -3200,11 +3243,21 @@ window.addEventListener('scroll',()=>{backTop.hidden=scrollY<innerHeight*1.25},{
 // Personal preferences never leave this browser.
 const localKey='shiny-colors-live-db.preferences.v1'
 let personal={}
-try{personal=JSON.parse(localStorage.getItem(localKey)||'{}')||{}}catch{}
+try{
+ const saved=JSON.parse(localStorage.getItem(localKey))
+ if(saved&&typeof saved==='object'&&!Array.isArray(saved)){
+  personal=saved
+  // A stale item must not prevent the other saved conditions from opening.
+  for(const k of ['filters','recent','queries']){
+   if(Array.isArray(saved[k]))personal[k]=saved[k].filter(x=>typeof x?.name==='string'&&typeof x.path==='string'&&x.path.startsWith('#'))
+  }
+  if(!personal.sort||typeof personal.sort!=='object'||Array.isArray(personal.sort))delete personal.sort
+ }
+}catch{}
 const savedList=k=>Array.isArray(personal[k])?personal[k]:[]
-function persist(){
+function persist(quiet=false){
  try{localStorage.setItem(localKey,JSON.stringify(personal));return true}
- catch{flash('この端末に保存できないため、今回だけ反映します');return false}
+ catch{if(!quiet)flash('この端末に保存できないため、今回だけ反映します');return false}
 }
 function flash(text){
  let box=$('#notice')
@@ -3213,7 +3266,8 @@ function flash(text){
 }
 function collect(k,name,path,cap=60){
  if(!path?.startsWith('#')||!name)return
- personal[k]=[{name,path},...savedList(k).filter(x=>x.path!==path)].slice(0,cap);persist()
+ personal[k]=[{name,path},...savedList(k).filter(x=>x.path!==path)].slice(0,cap)
+ return persist(k!=='filters')
 }
 function noteSearch(term){
  if(personal.private||!term?.trim())return
@@ -3238,7 +3292,7 @@ function account(){
 
  $('#noHistory').onchange=e=>{personal.private=e.target.checked;persist()}
  $('#eraseHistory').onclick=()=>{personal.queries=[];personal.recent=[];try{sessionStorage.removeItem('preview-recent')}catch{}persist();account()}
- $('#resetSort').onclick=()=>{personal.sort={};persist();flash('並び順を初期化しました')}
+ $('#resetSort').onclick=()=>{personal.sort={};if(persist())flash('並び順を初期化しました')}
  main.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{savedList(b.dataset.remove).splice(+b.dataset.index,1);persist();account()})
 }
 function guide(){
@@ -3350,12 +3404,12 @@ function mobileTools(){
 function addPersonalTools(){
  const k=main.dataset.page
  const path=location.hash.split('?')[0]||'#home'
- const title=main.querySelector('h1')?.textContent.trim()||'ホーム'
- if(k==='attendance'&&location.hash.includes('?')&&!personal.private){
- const choice=new URLSearchParams(location.hash.split('?')[1])
- if(choice.has('cast')||choice.has('show'))collect('recent','参加履歴　'+(main.querySelector('h2')?.textContent||''),location.hash,20)
+ let title=main.querySelector('h1')?.textContent.trim()||'ホーム'
+ if(k==='attendance'&&main.querySelector(':scope > h2')&&!$('.missingItem')){
+  title+='　'+main.querySelector(':scope > h2').textContent
+  if(!personal.private)collect('recent',title,location.hash,20)
  }
- if(path.includes('/')&&Object.hasOwn(list,k)){
+ if(path.includes('/')&&Object.hasOwn(list,k)&&!$('.missingItem')){
  if(!personal.private)collect('recent',title,path,20)
 
  }
@@ -3370,8 +3424,7 @@ function addPersonalTools(){
  const desc=[...p.values()].filter(Boolean).join('・')
  const name=prompt('保存名',title+(desc?'　'+desc:''))
  if(!name?.trim())return
- collect('filters',name.trim(),location.hash)
- flash('マイページに保存しました')
+ if(collect('filters',name.trim(),location.hash))flash('マイページに保存しました')
  }
  tools.querySelectorAll('button')[1].onclick=async()=>{try{await navigator.clipboard.writeText(location.href);flash('リンクをコピーしました')}catch{prompt('リンクをコピー',location.href)}}
  }
