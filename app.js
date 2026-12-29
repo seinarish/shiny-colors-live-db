@@ -209,7 +209,24 @@ main.addEventListener('click',e=>{
 })
 const stateNames={implemented:'実装済',scheduled:'実装予定',unimplemented:'未実装',unknown:'未確認'}
 const formats=p=>model.prismFormats.filter(([key])=>p.details[key]).map(r=>r[1])
-const prismRows=separate=>model.resultRows(db.library,{view:'prism','prism-layout':'list','prism-versions':separate?'separate':'combined'},db.people.map(r=>r[0]))
+function prismRows(separate){
+ const rows=model.resultRows(db.library,{view:'prism','prism-layout':'list','prism-versions':separate?'separate':'combined'},db.people.map(r=>r[0]))
+ for(const r of rows){
+  const v=r.prism.vocals
+  if(v.status!=='implemented'||!r.song)continue
+  // A catalog date gives the day, not permission to copy the feature onto another version.
+  const linked=(r.song.prism?.features||[]).filter(f=>f['状態']==='実装済'&&
+   (f['対象バージョンID']||'')===r.versionId&&['歌い分け','ユニット限定歌い分け'].includes(f['機能']))
+  if(!linked.length)continue
+  v.limited=linked.every(f=>f['機能']==='ユニット限定歌い分け')
+  if(!v.date&&r.version?.['バージョン分類']==='通常'){
+   const dates=unique(r.song.recordings.filter(t=>!t.catalogSupplement).map(t=>t.metadata?.['歌い分け']).filter(d=>/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(d)).map(date))
+   if(dates.length===1)v.date=dates[0]
+  }
+ }
+ return rows
+}
+const prismVocalLabel=v=>v.limited?'ユニット限定歌い分け':'歌い分け'
 const couplingOrder=['BRILLI@NT WING','FR@GMENT WING','GR@DATE WING','L@YERED WING','PANOR@MA WING','“CANVAS”','ECHOES']
 const prismDefault=prismRows(false)
 function prismData(separate){
@@ -219,7 +236,7 @@ function prismData(separate){
  const types=formats(r.prism)
  const vocals=r.prism.vocals.status==='implemented'
  const displaySeries=mvSeries(couplingDisc(r)||(/既存楽曲2DMV/.test(r.prismSeries)?r.recordings?.[0]?.album||'シリーズ別 2DMV':r.prismSeries))
- const info=[displaySeries,...singers,...types,vocals?'歌い分け':''].filter(Boolean).join(' ・ ')
+ const info=[displaySeries,...singers,...types,vocals?prismVocalLabel(r.prism.vocals):''].filter(Boolean).join(' ・ ')
  const x=entry('prism',i,r.title,r.implementation.date||'',stateNames[r.implementation.status],info,singers)
  x.text+=norm(' '+(r.song?.aliases||[]).join(' '))
  Object.assign(x,{sourceRow:r,song:r.song?.title,series:displaySeries,types,vocals})
@@ -300,7 +317,7 @@ function matrix(items,prismSeries,selected,blanks){
  }
  const tags=model.prismFormats.filter(([k])=>r.prism.details[k]).map(([k,t])=>pill(k,short[k]||t))
  if(!tags.length||r.scheduleWindow||status!=='implemented')tags.push(pill('state',r.scheduleWindow||stateNames[status]))
- if(r.prism.vocals.status==='implemented')tags.push(pill('vocals','歌い分け'))
+ if(r.prism.vocals.status==='implemented')tags.push(pill('vocals',prismVocalLabel(r.prism.vocals)).replace('ユニット限定歌い分け','ユニット限定<wbr>歌い分け'))
  const disc=couplingDisc(r)
  const content=(disc&&prismSeries?'<small class="discArtist">'+esc((r.singers.length?r.singers:r.recordings.find(t=>t.album===disc)?.singers||[]).join('、'))+'</small>':'')+esc(r.title)+'<div>'+tags.join('')+'</div>'
  return '<td class="'+status+'">'+(r.song?'<a title="'+esc([r.title,r.implementation.date,...formats(r.prism)].filter(Boolean).join(' ・ '))+'" href="'+url('song',r.song.title)+'">'+content+'</a>':'<div>'+content+'</div>')+'</td>'
@@ -336,7 +353,7 @@ function matrix(items,prismSeries,selected,blanks){
  const miss=selected&&!counted.size?'<div class="columnMiss" role="status">'+esc(selected)+'列に該当する曲はありません。<div class="quick">'+[...matching].slice(0,3).map(n=>'<button data-unit-col="'+esc(n)+'">'+esc(n)+'列を表示</button>').join('')+'<button data-unit-col="">全列で表示</button></div></div>':''
  const mv=sections.findIndex(s=>s.id==='2d')
  const jump='<div class="matrixNav"><select aria-label="表を選んで移動"><option value="">表へ移動</option>'+sections.map((s,i)=>'<option value="'+i+'">'+esc(s.title)+'</option>').join('')+'</select>'+(mv<0?'':'<button type="button" data-jump="'+mv+'">シリーズ別 2DMV ↓</button>')+'</div>'
- const legend='<div class="pfLegend">— 対象曲なし　未実装＝実装前　未確認＝情報不足<details><summary>表の記号</summary>'+model.prismFormats.slice(0,3).map(([k,t])=>pill(k,t)).join('')+pill('vocals','歌い分け実装済み')+'　譜面＝リズムゲーム　視聴＝MV視聴専用</details></div>'
+ const legend='<div class="pfLegend">— 対象曲なし　未実装＝実装前　未確認＝情報不足<details><summary>表の記号</summary>'+model.prismFormats.slice(0,3).map(([k,t])=>pill(k,t)).join('')+pill('vocals','歌い分け実装済み')+'　譜面＝リズムゲーム　視聴＝MV視聴専用<br>ユニット限定歌い分けは、原曲メンバーの配置に応じて歌唱パートが変わります。</details></div>'
  return controls+miss+(sections.length?jump+legend:'')+
  sections.map((s,i)=>'<h2 id="section'+i+'" style="scroll-margin-top:85px">'+esc(s.title)+'</h2><div class="prismCross'+(selected?' oneUnit':'')+'" tabindex="0" aria-labelledby="section'+i+'"><table style="--cols:'+s.columns.length+'"><thead><tr><th>'+(['existing','new'].includes(s.id)?'周回':'シリーズ')+'</th>'+s.columns.map(prismHeader).join('')+'</tr></thead>'+s.rows.map((g,j)=>'<tbody>'+(g.disc&&g.series.slice(0,-3)!==s.rows[j-1]?.series.slice(0,-3)?'<tr class="discBreak"><th colspan="'+(s.columns.length+1)+'"><span>'+esc(g.series.slice(0,-3))+'　／　B面・C面</span></th></tr>':'')+g.bands.map((cells,i)=>'<tr>'+(i?'':'<th scope="rowgroup" rowspan="'+g.bands.length+'">'+(g.disc?'<span class="discSeries">'+esc(g.series.replace(/ [0-9]+$/,''))+'</span><b class="discNo">'+esc(g.series.match(/[0-9]+$/)?.[0])+'</b>':esc(g.series))+'</th>')+cells.map(cell).join('')+'</tr>').join('')+'</tbody>').join('')+'</table></div>').join('')
 }
