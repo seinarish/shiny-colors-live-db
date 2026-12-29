@@ -1706,7 +1706,8 @@ function showTrack(title,source){
  if(isExercise(source))return link('song',title)+'<span class="noVoice">準備運動</span>'
  if(source&&!noVocal(title)){
   const size=covers.lengthOf(source)
-  if(size!==performanceLength(title))return link('song',title)+'<span class="noVoice">'+esc(size)+'</span>'
+  const notes=[size!==performanceLength(title)?size:'',covers.introOf(source)].filter(Boolean)
+  if(notes.length)return link('song',title)+'<span class="noVoice">'+esc(notes.join(' ・ '))+'</span>'
  }
  return noVocal(title)?link('song',vocalTitle(title))+'<span class="noVoice">ショート・歌唱なし</span>':link('song',title)
 }
@@ -2044,7 +2045,7 @@ function profileView(k,x,heading){
    return '準備運動'+(lead?' ・ 先導 '+lead:'')
   }
   const length=covers.lengthOf(r.source)
-  return length==='尺未確認'?'':length
+  return [length==='尺未確認'?'':length,covers.introOf(r.source)].filter(Boolean).join(' ・ ')
  }
  const showTitle=r=>[renditionBase(vocalTitle(r.name)),performanceNote(r)].filter(Boolean).join(' ・ ')
  const live=x.rows,shows=unique(live.map(r=>r.source[0])),tracks=tally(live.filter(r=>!isTalk(r.name)).map(trackName))
