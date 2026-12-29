@@ -1445,8 +1445,116 @@ main[data-page=search] .saveTools summary{font-size:14px}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
  .homeCards a,.tile,.navBlock a,.unitLinks a{transition:background-color .15s,border-color .15s}
 }
+/* Venue directory and links from shows */
+main[data-page=event]>.latest{gap:18px}
+.latest a,.eventHeading .atVenue,.venueHit,.venueTrack a:last-child{display:inline-flex;align-items:center;gap:5px}
+.latest a{min-height:40px}
+.latest svg,.atVenue svg{width:17px;height:17px}
+main .eventHeading p:has(.atVenue){display:flex;flex-wrap:wrap;align-items:center;gap:5px;overflow:visible}
+.atVenue{max-width:100%;min-height:34px}
+.atVenue span{text-wrap:balance;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8bb9d5}
+main .venueHit{width:100%;padding:6px 4px 12px;justify-content:space-between}
+.venueHit b,.venueHit span,.venueHit small{display:block}
+.venueHit span,.venueHit small{font-size:14px;color:#425976;font-weight:500}
+.venueSummary,.venueCheck,.venueTrackInfo,.venueSelection{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.venueSummary{font-size:14px;margin:6px 0;color:#41556d;gap:4px 14px}
+.venueSummary b{color:var(--a);font-size:16px}
+main .venueTools.tools{display:flex;align-items:center;gap:10px}
+main .venueTools .field{flex:1;border:1px solid #cdd6e5;display:flex;align-items:center;min-width:0}
+main .venueTools :is(input[type=search],select){height:44px;padding:8px 10px}
+.venueCheck{color:#2c4564;gap:6px;font-weight:600;padding:0 6px;min-height:44px;cursor:pointer}
+.venueCheck input{margin:0;width:18px;height:18px;accent-color:var(--a)}
+main .venueScope,.venueTrackInfo,.venueNote{font-size:13px;color:#48617b}
+main .venueScope{display:inline-block;color:var(--a);padding:6px 0}
+main[data-page=venue] .listHeader{margin:6px 0 10px}
+main[data-page=venue] .listHeader #status{flex:1;min-width:0}
+.venueList,.venueHead,.venueEmpty{background:white;border:1px solid #dbe3ee;box-shadow:0 3px 12px #16325105;border-radius:14px;font-variant-numeric:tabular-nums}
+.venueLine,.venueTrack,.venueShow{display:grid;align-items:center;gap:12px;padding:12px 18px;color:#263a56;line-height:1.5}
+.venueLine{grid-template-columns:minmax(0,1fr) 100px 100px 144px 18px}
+.venueLine>:not(:first-child),.venueTrack>:not(:first-child){text-align:right;white-space:nowrap}
+.venueList>*+*{border-top:1px solid #e2e8f0}
+.venueList>:first-child{border-radius:13px 13px 0 0}
+.venueList>:last-child{border-radius:0 0 13px 13px}
+.venueList>:only-child{border-radius:13px}
+.venueList a:focus-visible{outline-offset:-3px}
+main .venueList>a:hover,.venueTrack:not(.venueLabels):hover,.venueHit:hover{background:#f2f9ff;text-decoration:none}
+.venueList b,.venueTrack a:first-child,.venueHit b{font-size:16px;color:#172d4b;font-weight:650;text-wrap:pretty}
+.venueLine b,.venueLine small,.venueHead h1,.venueHead h1 small{display:block;text-wrap:balance}
+.venueList small,.venueNext,.venueDate{font-size:13px;font-weight:500;color:#50647c}
+.venueList small,.venueNext{display:block;margin-top:3px}
+.venueNext{color:#006859;font-weight:600}
+.venueList strong,.venueList svg{color:var(--a)}
+.venueList svg{width:17px;height:17px}
+.venueList .venueLabels{position:sticky;top:0;z-index:1;font-size:13px;font-weight:650;padding-block:9px;background:#eaf2f8;color:#3d536e}
+.venueList a{scroll-margin-top:44px}
+.venueHead{margin:12px 0 16px;padding:18px 22px;border-top:4px solid #1b88b1}
+.venueHead h1{display:block;font-size:23px;line-height:1.4}
+.venueHead h1 small{display:block;font-size:14px;margin-top:4px;color:#4a5d76;font-weight:500}
+.venueHead dl{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 0;padding-top:12px;text-align:center}
+.venueHead dl div+div{border-left:1px solid var(--line)}
+.venueHead dt{font-size:13px;color:#425874}
+.venueHead dd{font-size:23px;font-weight:700;color:var(--a);margin:0;line-height:1.45}
+.venueHead dd small{font-size:13px;margin-left:3px}
+.venueSwitch{display:flex;gap:6px}
+.venueSwitch button{flex:1;min-height:44px}
+.venueSwitch button[aria-pressed=false]{background:#e5edf6;color:#32465f}
+#venueBody h2{display:flex;align-items:baseline;font-size:17px;gap:10px;margin:18px 0 8px}
+#venueBody h2 small{color:var(--a);font-size:14px}
+.venueShow{grid-template-columns:144px minmax(0,1fr) 18px}
+.venueShow time{color:#263e5f;font-weight:650}
+.venueShow span{display:flex;align-items:center;gap:6px;font-size:13px;color:#51627b}
+.venueShow span:before{content:"";width:9px;height:9px;background:var(--stripe);border-radius:50%}
+.venueTrackInfo,.venueSelection{justify-content:space-between;margin:8px 0}
+.venueSelection{background:#e1f2f8;padding:8px 12px;border-radius:10px}
+.venueSelection button{padding:8px 10px;font-size:13px}
+.venueTrack{grid-template-columns:minmax(0,1fr) 88px 108px;padding-block:0}
+.venueTrack a{padding:10px 0}
+.venueTrack a:first-child{color:#1f4472}
+.venueTrack a:last-child{justify-content:flex-end;min-height:44px;gap:1px;font-size:14px}
+.venueTrack.venueLabels span:last-child{padding-right:14px}
+.venueEmpty{padding:22px 16px;text-align:center}
+@media(max-width:760px){
+ main .venueTools.tools{flex-wrap:wrap;gap:6px;justify-content:space-between}
+ main .venueTools .field{flex-basis:100%}
+ main .venueTools input[type=search]{font-size:16px;width:100%}
+ main .venueTools select{flex:1;font-size:14px}
+ main .venueCheck{font-size:14px;padding:0 4px}
+ .venueLine{grid-template-columns:minmax(0,1fr) 65px 60px 14px}
+ .venueLine .venueDate{display:none}
+ .venueLine,.venueTrack,.venueShow{gap:6px;padding-inline:11px;font-size:14px}
+ .venueList b,.venueTrack a:first-child{font-size:15px}
+ .venueHead{padding:12px 10px;margin:8px 0 12px}
+ .venueHead h1{font-size:19px}
+ .venueHead dl{margin-top:10px;padding-top:9px}
+ .venueHead dd{font-size:20px}
+ .venueHead dt,.venueHead dd small{font-size:12px}
+ .venueShow{grid-template-columns:minmax(0,1fr) 16px;gap:4px}
+ .venueShow>div:first-child{display:flex;align-items:center;gap:12px;font-size:13px}
+ .venueShow svg{grid-column:2;grid-row:1/3}
+ .venueTrack{grid-template-columns:minmax(0,1fr) 60px 72px}
+ main[data-page=event]>.latest{gap:14px}
+ .latest a span{display:none}
+}
+@media(max-width:480px){
+ .venueSummary{font-size:13px;gap:4px 10px}
+ .venueSummary b{font-size:14px}
+ .venueLine{grid-template-columns:minmax(0,1fr) 55px 53px 12px}
+ .venueList .venueLabels{font-size:12px}
+ .venueTrack{grid-template-columns:minmax(0,1fr) 53px 67px}
+ main .venueList .venueTrack a:last-child{font-size:13px}
+ .venueList .venueNext{font-size:12px}
+ .venueSwitch button{font-size:14px;padding:8px}
+ .venueTrackInfo{gap:4px;margin:4px 0}
+ .venueList .venueDate{display:none}
+}
+@media(max-width:350px){
+ main[data-page=event]>.latest{gap:9px;font-size:12px}
+ .latest svg{display:none}
+ .venueLine,.venueTrack,.venueShow{padding-inline:8px;gap:4px}
+ .venueHead dd{font-size:17px}
+}
 </style><main id="main"></main>
-<script src="data.js?v=560dd289b4"></script><script src="app.js?v=510f2ae172"></script></html>
+<script src="data.js?v=e25a5f073f"></script><script src="app.js?v=d91c1f425a"></script></html>
 
 
 
