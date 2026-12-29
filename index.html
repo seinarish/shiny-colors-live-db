@@ -1042,7 +1042,7 @@ main .tools:has(.airTools){padding:8px}
 main .airTools{margin-top:6px}
 main .airTools:has([data-field=radioUnit]){display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 main .airTools .pickMany[data-field=radioUnit] .pickList>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:0 12px}
-main [data-field=radioUnit] label i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--unit);border:1px solid #0002}
+main :is([data-field=radioUnit],[data-field=singer],[data-field=rankUnit]) label i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--unit);border:1px solid #0002}
 main .airTools .pickMany[open]{grid-column:1/-1}
 main .airTools .pickMany{min-width:0}
 main .airTools .pickMany summary{padding-inline:8px}
@@ -1751,8 +1751,61 @@ main .workPart .workPast{display:flex;align-items:center;justify-content:flex-en
  .workPart>:last-child{grid-column:2;grid-row:1/3}
  .workNumber{font-size:13px}
 }
+/* Track titles retain the printed version. The number and voice stay separate. */
+.discCount{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;color:var(--sub);font-size:14px}
+.discCount button{font-size:14px;min-height:40px;color:var(--ink);background:#e9f0f9}
+#discTracks{margin-top:0;padding-block:0;overflow:hidden}
+main #discTracks .discTrack.row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px;padding:15px 0}
+.discTrackNo{display:grid;justify-items:center;gap:4px;min-width:2.2rem;font-variant-numeric:tabular-nums}
+.discTrackNo small{white-space:nowrap;font-size:12px;color:#475b7c}
+.discTrackNo b{border-radius:7px;background:#edf2fa;min-width:2.2rem;padding:4px;font-size:15px;line-height:1.45;text-align:center;color:#354968}
+.discTrack .discName{font-size:16px;line-height:1.5;font-weight:650;overflow-wrap:anywhere}
+main #discTracks a.discName{display:block;padding:4px 0;color:#193d81}
+.discCredit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;color:#455976;font-size:14px;margin-top:5px}
+.discCredit small{background:#f0f3f9;color:#3f526f;padding:2px 7px;border-radius:5px;line-height:1.55;font-weight:600;font-size:13px}
+.discCredit>div{display:flex;flex-wrap:wrap;gap:2px 10px;min-width:0;flex:1 1 14rem}
+.discCredit>div>span{overflow-wrap:anywhere;max-width:100%}
+main .dataScroll.creatorWorks{max-height:none}
+.creatorWorks td:nth-child(1){width:33%;line-height:1.55}
+.creatorWorks td:nth-child(3){min-width:7em}
+.creatorWorks td:nth-child(n+4){font-variant-numeric:tabular-nums;white-space:nowrap}
+.creatorWorks :is(th,td):last-child{text-align:right}
+.creatorWorks a.singerRef{max-width:100%;line-height:1.55}
+@media(max-width:760px){
+ main .dataScroll.creatorWorks{overflow:visible;background:white}
+ .creatorWorks :is(table,tbody){display:block}
+ .creatorWorks thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .creatorWorks tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:12px 13px}
+ .creatorWorks tr+tr{border-top:1px solid #dfe6f2}
+ main .dataScroll.creatorWorks tr>td:nth-child(n){display:block;position:static;min-width:0;width:auto;max-width:none;box-shadow:none;border:0;padding:0;font-size:14px;background:transparent;line-height:1.55;color:#485d7c}
+ main .dataScroll.creatorWorks tr>td:first-child{grid-column:1/-1;grid-row:1;font-size:16px}
+ .creatorWorks td:nth-child(1)>a{display:block;padding:2px 0;color:#152f62}
+ .creatorWorks td:nth-child(2){grid-column:1/-1;grid-row:2}
+ .creatorWorks td:nth-child(3){grid-column:1/-1;grid-row:3}
+ .creatorWorks td:nth-child(3)::before{content:"担当　";color:#586982;font-size:13px}
+ .creatorWorks td:nth-child(4)::before{content:"発売　";color:#586982;font-size:13px}
+ .creatorWorks td:nth-child(5)::before{content:"披露 ";color:#586982;font-size:13px}
+ main .creatorWorks a.singerRef{padding:6px 9px;font-size:14px}
+ .discCredit>div{flex:auto}
+}
+.moreSongs{display:inline-flex;align-items:center;max-width:100%;min-height:44px;padding:8px 14px;border-radius:10px;color:#403199;background:#eae8fc;line-height:1.6;font-weight:600}
+.discCount[hidden],#trackKind[hidden]{display:none}
+.creatorWorks .vocalRole{display:block;font-size:13px;color:#485b78;padding-top:4px}
+main a.singerRef{border-inline-start:3px solid var(--unit,#95a3c2);color:#203b75;text-decoration:none;background:#f1f5fc}
+main a.singerRef:hover,main a.singerRef:focus-visible{text-decoration:underline;background:#e2eafb}
+main[data-page=song] #results.grid>a.card:only-child{grid-column:1/-1}
+.musicCard small em{font-style:normal;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.55}
+main .blocks .musicCard small{align-items:flex-start;gap:4px 9px}
+main .musicCard small{flex-wrap:wrap}
+main .blocks .musicCard small em{display:block}
+main .musicCard .pill{white-space:nowrap}
+@media(max-width:580px){
+ .detailHead .originalName{display:block}
+ .detailHead .originalName>span{display:block;margin-bottom:3px}
+ .detailHead .originalName strong{font-size:15px;overflow-wrap:anywhere}
+}
 </style><main id="main"></main>
-<script src="data.js?v=38eb0f83e6"></script><script src="app.js?v=a14a1f160e"></script></html>
+<script src="data.js?v=ec31629abb"></script><script src="app.js?v=39ed7dcea9"></script></html>
 
 
 
