@@ -843,11 +843,10 @@ function decorate(){
  const [k,id]=location.hash.slice(1).split('?')[0].split('/')
  const x=id&&list[k]?.find(x=>href(k,x)==='#'+k+'/'+id)
  if(k==='rank'){$('main h1').insertAdjacentHTML('afterend',covers.scope());covers.bind()}
- if(k==='event'&&x)$('main h1').insertAdjacentHTML('afterend',covers.event(x.name))
  if(k==='event'&&x&&$('#setmode')){
  const sec=$('#setrows'),entries=db.interludes[x.name]||[]
  if(entries.length){
- const b=document.createElement('button');b.textContent='MC・演出 '+entries.length+'件';$('#setmode').after(b)
+ const b=document.createElement('button');b.textContent='MC・演出 '+entries.length+'件';$('.setTitle').append(b)
  b.onclick=()=>{
  if(sec.querySelector('.interlude')){sec.querySelectorAll('.interlude').forEach(n=>n.remove());b.textContent='MC・演出 '+entries.length+'件';return}
  b.textContent='MC・演出を隠す'

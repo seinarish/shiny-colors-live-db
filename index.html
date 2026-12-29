@@ -1199,8 +1199,46 @@ main #results .nextEvent svg{position:absolute;right:8px;top:calc(50% - 10px)}
  main[data-page=prism] #results h2[id^=section]{margin:4px 0}
 }
 
+
+/* Concert detail: keep navigation reachable above both the setlist and sources. */
+main[data-page=event] #setmode{position:sticky;top:0;z-index:6;display:flex;gap:4px;margin:8px 0 0;padding:5px 0;background:var(--bg,#f5f7fc)}
+main #setmode button{min-width:0;min-height:44px;flex:1;padding:7px 4px;border-radius:9px;background:white;border:1px solid #d3deed;color:#274567;font-size:15px;font-weight:600;line-height:1.35}
+main #setmode button[aria-pressed=true]{color:white;background:#234770;border-color:#234770}
+main #setmode button:hover{border-color:#315c9a}
+main #setmode #jumpMedia{flex:1.3}
+main #eventSongs,main #eventMedia{scroll-margin-top:60px}
+main .setCaption{padding:5px 0 7px;border-bottom:1px solid var(--rule);line-height:1.5;overflow-wrap:anywhere}
+main .setCaption time{display:block;font-size:13px;color:#465c75}
+main .setCaption strong{font-size:16px}
+main #eventMedia{display:flow-root;outline-offset:3px}
+main .setTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:9px 0}
+main .setTitle h2{font-size:17px;margin:0}
+main .setTitle button{border:1px solid #cfdbec;border-radius:8px;padding:8px 10px;font-size:14px;background:white;color:#264e74;min-height:40px}
+main .eventRoster{margin:5px 0}
+main .eventRoster a{display:inline-flex;align-items:center;min-height:40px;background:#e9f1fb;color:#244d77}
+main #eventSongs #setrows{margin-top:0}
+main #eventSongs .setrow:first-child{padding-top:0}
+main #eventSongs .setrow a{scroll-margin-top:68px}
+@media(max-width:480px){
+ main #setmode button{font-size:14px;padding-inline:2px}
+ main .setTitle h2{font-size:16px}
+ main .setTitle button{font-size:13px;padding:6px}
+}
+main[data-page=album] #results #jump{grid-column:1/-1;position:sticky;top:0;z-index:5;background-color:white;height:44px;min-width:0;max-width:100%}
+main[data-page=album] #results .albumSeries{grid-column:1/-1;scroll-margin-top:48px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+main[data-page=album] #results.blocks .albumSeries{grid-template-columns:inherit;gap:inherit}
+main[data-page=album] #results .albumSeries .albumHeading{top:44px;padding:8px 0;margin:0}
+main[data-page=album] #results .albumSeries+.albumSeries{margin-top:12px}
+main[data-page=album] #results .albumSeries .sleeve{scroll-margin-top:112px}
+main .lastItems h2{margin:0;font-size:17px}
+main .recentItems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:3px 12px;margin-top:8px}
+main .recentItems a{display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;font-size:14px}
+main .recentItems small{flex:none;border-radius:6px;background:#edf2fb;padding:3px 6px;color:#405472}
+main .recentItems span{min-width:0;overflow-wrap:anywhere;line-height:1.5;padding-block:6px}
+main .lastItems .recent{border-top:1px solid var(--rule);padding-top:8px}
+main .lastItems .recent button{min-height:40px;padding:6px;background:#edf2fb;color:var(--link);border-radius:7px}
 </style><main id="main"></main>
-<script src="data.js?v=d6a5c813f4"></script><script src="app.js?v=ced1194122"></script></html>
+<script src="data.js?v=650a8450ae"></script><script src="app.js?v=b1d58bc4ce"></script></html>
 
 
 
