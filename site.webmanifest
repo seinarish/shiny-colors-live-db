@@ -1,0 +1,13 @@
+{
+  "name": "SHINY COLORS LIVE DATABASE",
+  "short_name": "シャニマスDB",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "icons": [
+    {"src": "wing-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "wing-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "wing-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
