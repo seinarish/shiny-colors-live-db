@@ -169,10 +169,15 @@ for(const [show,order,title,singers] of db.live){
 const attendanceEntries=[...db.attendance.entries()].filter(([,r])=>!(r[4]==='対象外'&&mitsumineCast.includes(r[3])))
 function indexAttendance(){
  if(attendanceIndex.size)return
- for(const [i,[title,s,venue,c,status]] of attendanceEntries){
-  const x=entry('attendance',i,title,'',status,c+' ・ '+s+' ・ '+venue,[c])
+ for(const rows of rosters.values())for(const r of rows){
+  const {i,name,slot,venue,person,status}=r
+  const x=entry('attendance',i,name,attDay(r),status,[person,slot,venue].filter(Boolean).join(' ・ '),[person])
+  const show=events.get(archive.links.get(r.key))
+  if(show)x.text+=norm(' '+show.name+' '+(show.venueSearch||''))
+  x.attendanceHash=toShow(r)+'&q='+encodeURIComponent(person)
   attendanceIndex.set(i,x)
  }
+ list.attendance.sort((a,b)=>b.day.localeCompare(a.day)||Number(participating.includes(b.tag))-Number(participating.includes(a.tag)))
  addUnitKeywords(list.attendance)
 }
 function indexVideoLinks(){
@@ -513,20 +518,23 @@ function orderSongs(items,f){
  const sort=sortKeys[f.sort]||'registered'
  const byName=new Map(items.map(x=>[x.name,x]))
  const records=model.resultRows(sort==='prism-series'?db.library:songListLibrary,{sort,game:games[f.game],series:f.seriesList||[],singer:f.singer||''},db.people.map(r=>r[0]))
+ const separate=sort.startsWith('prism-')||/^(game|full)-(shortest|longest)$/.test(sort)
+ const editions=separate&&f.q?.trim()?new Set(records.filter(r=>r.song&&songMap.get(r.song.title)?.originalTrack).map(r=>r.song.title)):null
  const out=[]
  for(const r of records){
  if(!r.song)continue
  // Keep one history per song. Explicit chart and duration sorts compare
  // releases with their own chart or runtime, including the Mortal Remix.
- const separate=sort.startsWith('prism-')||/^(game|full)-(shortest|longest)$/.test(sort)
  const original=separate?songMap.get(r.song.title)?.originalTrack:null
  const x=byName.get(original?.name||r.song.title)
  if(!x)continue
+ if(separate&&(f.role||f.author)&&!creditMatches(songMap.get(r.song.title)||x,f.role,f.author))continue
+ if(editions?.size&&!original&&relatedTracks.get(x)?.some(v=>editions.has(v.name)&&matches({text:v.name+' '+(v.additionalCredit||'')},f.q))&&!matches({text:x.name},f.q))continue
  const primary=sort==="prism-series"&&r.singers.length?r.singers:x.primary
  const series=sort==='prism-series'?prismSeriesName(r):x.series
  const fact=sort.startsWith('full-release')?r.fullRelease?.date:sort.startsWith('game-')?model.durationText(r.durations.game):sort.startsWith('full-')?model.durationText(r.durations.full):sort.startsWith('prism-')?r.implementation.date:r.firstRelease?.date
  const metric=sort.startsWith('full-release')?'音源公開':sort.startsWith('game-')?'ゲーム尺':sort.startsWith('full-')?'フル尺':sort.startsWith('prism-')?stateNames[r.implementation.status]:x.category==='外部'?'収録盤発売':'発売'
- out.push({...x,primary,series,nativeRow:true,audio:r,metric,display:r.title,book:sort==='prism-series'?'シャニソン':x.book,day:fact||'',info:[series,primary.join(' ／ ')].filter(Boolean).join(' ・ ')})
+ out.push({...x,primary,series,nativeRow:true,audio:r,editionPage:original?r.song.title:'',metric,display:r.title,book:sort==='prism-series'?'シャニソン':x.book,day:fact||'',info:[series,primary.join(' ／ ')].filter(Boolean).join(' ・ ')})
  }
  if(f.scope==='その他の楽曲も表示'&&!f.game&&!f.seriesList?.length){
  const included=new Set(out.map(x=>x.name))
@@ -609,6 +617,7 @@ for(const [index,a] of db.discs.entries()){
  const x=entry('album',a.id,a.shortTitle,a.date,personalCategory(a),count,[], '', '',[a.title,...a.aliases,...a.tracks.flatMap(t=>[t.title,t.singer,t.version,t.kind,...t.titles])].join(' '))
  x.disc=a;x.rows=a.tracks;x.text+=norm([a.artist,...a.lantisCategories,personalCategory(a)].join(' '));x.info=[a.artist,x.info].filter(Boolean).join(' ／ ')
  x.hasPreview=!!a.media.length||a.tracks.some(t=>t.media?.length)
+ if(a.readings)x.text+='|'+a.readings.map(norm).join('|')
  for(const [j,t] of a.tracks.entries())for(const n of unique([...t.titles,...(songMap.has(t.title)?[t.title]:[])])){
  if(!discsBySong.has(n))discsBySong.set(n,new Map())
  discsBySong.get(n).set(a.id,x)
@@ -624,7 +633,10 @@ for(const x of list.song){
  if(x.jointCredit)x.text+=norm(x.jointCredit)
  x.staff=roles.map(()=>[])
  x.singers=unique(s?s.recordings.flatMap(r=>r.singers):(x.recordedVoices||[]).flatMap(parts))
- x.text+=norm([...(s?.aliases||[]),...x.singers,...[...(discsBySong.get(x.name)?.values()||[])].map(a=>a.name)].join(' '))
+ const releases=[...(discsBySong.get(x.name)?.values()||[])]
+ x.discKeys=unique(releases.flatMap(a=>a.disc.readings||[]))
+ x.discSearch=[...releases.map(a=>a.name),...x.discKeys].map(norm).join('|')
+ x.text+=norm([...(s?.aliases||[]),...x.singers].join(' '))+'|'+x.discSearch
  for(const c of creditsBySong.get(x.name)||[]){
  roles.forEach((role,i)=>{
  for(const name of model.creditNames(c[i+1])){
@@ -722,7 +734,7 @@ function albumBody(a){
 }
 
 
-const href=(k,x)=>k==='prism'&&x.song?url('song',x.song):url(k==='rank'?'song':k,x.id??x.name)
+const href=(k,x)=>k==='attendance'&&x.attendanceHash?x.attendanceHash:k==='prism'&&x.song?url('song',x.song):url(k==='rank'?'song':k,x.editionPage||(x.id??x.name))
 const card=(k,x)=>k==='song'?musicCard(x):k==='venue'?venueHit(x):k==='articles'?articleLink(x):['album','event'].includes(k)?itemCard(k,x):'<a class="card" style="'+colors[k]+';'+(x.unitStyle||'')+'" href="'+href(k,x)+'"><small><i class="pill">'+esc(k==='rank'?x.rows.length+'回 ・ '+unique(x.rows.map(r=>r[0])).length+'公演':x.tag||labels[k])+'</i> '+esc(x.day)+(x.archive&&k==='program'?'　録画リンクあり':'')+'</small><b>'+esc(x.name)+'</b><span>'+esc(x.info)+'</span>'+icon('next')+'</a>'
 const grid=(k,a)=>'<div class="grid">'+a.map(x=>card(k,x)).join('')+'</div>'
 function showLink(name){
@@ -946,6 +958,8 @@ function quickMatches(raw){
  const q=kanaKey(raw)
  if(!q)return []
  indexHistories()
+ const terms=compileQuery(raw)
+ const keys=unique([q,...(terms.length===1&&terms[0].length===1?terms[0][0]:[])])
  // Only suggest direct matches. Submitting the form also searches related records.
  lookupIndex??=['member','song','venue','event','album','creator','costume','radio'].flatMap(k=>{
   const data=k==='song'?songCatalog:list[k]
@@ -953,23 +967,35 @@ function quickMatches(raw){
    const name=k==='event'?shortDisc(x.name):x.name
    const castName=k==='member'?db.people.find(r=>r[0]===x.name)?.[1]:''
    const fields=k==='member'?[castName,...x.personKeys]:
-    k==='song'?byTitle.get(x.name)?.aliases||[]:
+    k==='song'?[...(byTitle.get(x.name)?.aliases||[]),...(stageAliases.get(x.name)||[])]:
+    k==='album'?[...x.disc.aliases,...(x.disc.readings||[])]:
     k==='venue'?x.aliases:
-    k==='event'?[x.day,x.day.replaceAll('/','-')]:
+    k==='event'?[x.day,x.day.replaceAll('/','-'),...x.topics,...(x.topics.includes('オーケストラ')&&x.kinds.includes('合同')?['合同オーケストラ','合同オケマス']:[])]:
     k==='radio'?[x.id,'#'+x.id,'第'+x.id+'回','シャニラジ'+x.id,'シャニラジ#'+x.id]:[]
-   return {k,label:castName?name+'　'+castName.replaceAll(';','・'):name,href:href(k,x),keys:unique([name,...fields]).map(kanaKey)}
+   const label=castName?name+'　'+castName.replaceAll(';','・'):x.former?name+'（旧・'+x.former+'）':name
+   return {k,label,href:href(k,x),keys:unique([name,...fields]).map(kanaKey)}
   })
  })
  const hits=[]
- for(const name of unique(db.people.map(r=>r[2]))){
+ for(const name of unique([...db.people.map(r=>r[2]),...Object.keys(db.teamColors)])){
   const key=kanaKey(name)
-  if(key.startsWith(q))hits.push({item:{k:'unit',label:name,href:'#search?q='+encodeURIComponent(name)},score:key===q?0:1})
+  if(keys.some(t=>key.startsWith(t)))hits.push({item:{k:'unit',label:name,href:'#search?q='+encodeURIComponent(name)},score:keys.includes(key)?0:1})
  }
  for(const item of lookupIndex){
-  const score=item.keys.includes(q)?0:item.keys.some(s=>s.startsWith(q))?1:q.length>1&&item.keys.some(s=>s.includes(q))?2:3
+  const score=keys.some(t=>item.keys.includes(t))?0:
+   item.keys.some(s=>keys.some(t=>s.startsWith(t)))?1:
+   q.length>1&&terms.some(parts=>parts.every(words=>item.keys.some(s=>words.some(t=>s.includes(t)))))?2:3
   if(score<3)hits.push({item,score})
  }
- return hits.sort((a,b)=>a.score-b.score).slice(0,5).map(r=>r.item)
+ // When an abbreviation matches a whole series, reserve a suggestion for
+ // each equally good category before filling the remaining slots.
+ const seen=new Set()
+ for(const hit of hits){
+  const key=hit.score+'-'+hit.item.k
+  hit.repeat=seen.has(key)?1:0
+  seen.add(key)
+ }
+ return hits.sort((a,b)=>a.score-b.score||a.repeat-b.repeat).slice(0,5).map(r=>r.item)
 }
 function bindSearch(){
  const form=$('form.global'),input=form.querySelector('input'),box=$('#lookupList')
@@ -985,7 +1011,7 @@ function bindSearch(){
   box.hidden=false;input.setAttribute('aria-expanded','true')
  }
  input.oninput=e=>{if(!e.isComposing)show()}
- input.oncompositionend=show
+ input.addEventListener('compositionend',show)
  input.onclick=()=>{if(box.hidden)show()}
  input.onkeydown=e=>{
   if(e.isComposing||e.keyCode===229)return
@@ -1119,7 +1145,12 @@ function buildVenues(){
    venueByLabel.set(label,place)
    list.venue.push(place)
   }
-  venueByLabel.get(label).rows.push(show)
+  const place=venueByLabel.get(label)
+  place.rows.push(show)
+  // A former name describes the same venue. Different hall numbers must
+  // remain distinct even when the venue summary pools the same building.
+  show.venueSearch=[show.venue,place.name,place.former].filter(Boolean).join(' | ')
+  show.text+='|'+norm(show.venueSearch)
  }
 }
 function venueInfo(show){
@@ -1602,6 +1633,8 @@ for(const x of list.song){
 }
 const allSongEntries=[...canonicalSongs.values()]
 const relatedTracks=new Map()
+const stageAliases=new Map()
+for(const [title,base] of songAliases)bucket(stageAliases,base,title)
 for(const version of allSongEntries){
  const title=version.name.normalize('NFKC')
  const base=title.replace(/\s*\(.*(?:ver\.?|remix)\)$/i,'')
@@ -1612,6 +1645,12 @@ for(const version of allSongEntries){
  if(!relatedTracks.has(original))relatedTracks.set(original,[])
  relatedTracks.get(original).push(version)
  original.text+=norm(' '+version.name)
+ if(version.discSearch)original.discSearch+='|'+version.discSearch
+ const extraCredits=version.staff.flatMap((keys,i)=>keys.filter(k=>!original.staff[i].includes(k)).map(k=>authors.get(k).name))
+ if(extraCredits.length){
+  version.additionalCredit=extraCredits.join(' ／ ')
+  original.text+='|'+norm(version.additionalCredit)
+ }
 }
 const rankCategories=new Map(db.categories.map(([name,kind])=>[trackKey(name),kind]))
 for(const x of allSongEntries){
@@ -1661,15 +1700,26 @@ for(const x of list.creator){
  x.unitStyle=unitStyle(top)
  if(max)x.lead=top.join(' ／ ')+'　'+(top.length>1?'各':'')+max+'曲'
 }
-function matchingVersions(x,q){
- if(!q?.trim()||matches({text:x.name},q))return ''
+function creditMatches(song,role,author){
+ const name=author?.trim(),key=name&&model.creatorKey(name)
+ return song.staff.some((ids,i)=>(!role||roles[i]===role)&&ids.some(id=>!name||key&&id.includes(key)||norm(authors.get(id).name).includes(norm(name))))
+}
+function filterSongCredits(song,role,author){
+ return creditMatches(song,role,author)||relatedTracks.get(song)?.some(v=>creditMatches(v,role,author))
+}
+function matchingVersions(x,q,role,author){
+ if(x.editionPage)return ''
+ const filter=(role||author)&&!creditMatches(x,role,author)
+ if(!filter&&(!q?.trim()||matches({text:x.name},q)))return ''
  const versions=relatedTracks.get(canonicalSongs.get(trackKey(x.name)))||[]
- return versions.filter(v=>matches({text:v.name},q)).map(v=>'<a class="versionResult" href="'+href('song',v)+'">別版　'+esc(v.name)+' ›</a>').join('')
+ return versions.filter(v=>filter?creditMatches(v,role,author):matches({text:v.name+' '+(v.additionalCredit||'')},q)).map(v=>'<a class="versionResult" href="'+href('song',v)+'">別版　'+esc(v.name)+' ›</a>').join('')
 }
 function searchReason(x,q){
  if(!q?.trim())return ''
  const key=kanaKey(q.trim())
  if(kanaKey(x.name)===key)return '曲名が完全一致'
+ if(relatedTracks.get(canonicalSongs.get(trackKey(x.name)))?.some(v=>v.additionalCredit&&matches({text:v.additionalCredit},q)))return '別版の作家に一致'
+ if(x.discKeys?.length&&matches({text:x.discKeys.join('|')},q))return '収録アルバムの読みに一致'
  const fields=[['曲名',x.name],['歌唱者',[...(x.primary||[]),...(x.singers||[])].join(' ')],['作家',(x.staff||[]).flat().map(n=>authors.get(n)?.name||n).join(' ')],['シリーズ',x.series],['別名',(byTitle.get(x.name)?.aliases||[]).join(' ')],['収録アルバム・企画',[...(discsBySong.get(x.name)?.values()||[])].map(d=>d.name).join(' ')],['公演での歌唱者',(x.people||[]).join(' ')],['公演名',x.rows.map(r=>r[0]).join(' ')],['衣装',x.rows.map(r=>r[4]).join(' ')],['別バージョン',(relatedTracks.get(canonicalSongs.get(trackKey(x.name)))||[]).map(v=>v.name).join(' ')]]
  const match=fields.find(([,s])=>s&&matches({text:s},q))
  return match?match[0]+'に一致':'関連情報に一致'
@@ -1681,6 +1731,8 @@ function creditMatch(x,q){
 }
 function crossMatch(k,x,q){
  if(k==='venue')return matches({text:x.name},q)?'会場名に一致':'旧称・別表記に一致'
+ if(k==='event'&&x.venueSearch&&!matches({text:x.venue},q)&&matches({text:x.venueSearch},q))return '会場の旧称・別表記に一致'
+ if(k==='album'&&x.disc.readings?.length&&matches({text:x.disc.readings.join('|')},q))return 'アルバムの読み・略称に一致'
  if(k==='articles'&&/^\d{4}年?$/.test(kanaKey(q)))return '掲載年に一致'
  if(k==='radio'&&/^#?第?\d{1,3}回?$/.test(kanaKey(q)))return '放送回に一致'
  if(k==='creator'&&creditMatch(x,q))return creditMatch(x,q)
@@ -1737,10 +1789,12 @@ function profileMatch(x,q){
  return matches({text:x.profileText},q)
 }
 function eventDirectHit(x,q){
- return matches({text:x.name+' '+x.day+' '+x.venue},q)
+ return matches({text:x.name+' '+x.day+' '+(x.venueSearch||x.venue)},q)
 }
 function searchPriority(k,a,q){
  const word=kanaKey(q)
+ if(k==='creator'&&a.some(x=>model.creatorKey(x.name)===model.creatorKey(q)))return 5
+ if(k==='album'&&a.some(x=>albumExact(x,word)))return 5
  if(k==='venue')return 4
  if(k==='member'&&a.some(x=>x.personKeys.includes(word)))return 5
  if(k==='radio'&&(/しゃにらじ|はばたきらじお/.test(word)||word.match(/^#?第?(\d{1,3})回?$/)?.[1]===a[0].id))return 4
@@ -1748,6 +1802,10 @@ function searchPriority(k,a,q){
  if(k==='event'&&eventDirectHit(a[0],q))return 3
  if(k==='member'&&a.some(x=>x.personKeys.some(key=>key.startsWith(word))))return 2
  return 0
+}
+function albumExact(x,word){
+ const terms=numberedDiscs.get(word)||[word]
+ return [x.name,...x.disc.aliases,...(x.disc.readings||[])].some(n=>terms.includes(kanaKey(n)))
 }
 function searchStart(){
  const recent=personal.private?'':userLinks('queries',5)
@@ -1771,12 +1829,14 @@ function search(q){
   if(!a.length)continue
   a.sort((x,y)=>k==='song'?songPriority(x,q)-songPriority(y,q):Number(kanaKey(y.name)===kanaKey(q))-Number(kanaKey(x.name)===kanaKey(q)))
   if(k==='event')a.sort((x,y)=>Number(eventDirectHit(y,q))-Number(eventDirectHit(x,q)))
+  if(k==='album')a.sort((x,y)=>Number(albumExact(y,kanaKey(q)))-Number(albumExact(x,kanaKey(q))))
   const qp=new URLSearchParams({q})
   if(k==='song')qp.set('scope','その他の楽曲も表示')
+  if(k==='video')qp.set('discMode','商品別')
   if(k==='member')qp.set('memberField','名前・所属のみ')
   if(k==='attendance')qp.set('global','1')
   const dest='#'+k+'?'+qp
-  let links='<a href="'+esc(dest)+'">全'+a.length+'件を見る →</a>'
+  let links='<a href="'+esc(dest)+'">全'+a.length+(k==='video'?'商品':'件')+'を見る →</a>'
   if(k==='attendance'){
    const idols=a.filter(x=>idolNames.has(x.people[0])).length
    for(const [by,title,n] of [['cast','キャスト',a.length-idols],['idol','アイドル',idols]]){
@@ -2773,7 +2833,7 @@ function browse(k,params){
  (!f.withVideo||x.hasPreview||x.media?.length)&&
  (!f.singer||x.singers.includes(f.singer))&&
  (!f.albumFilter||[...(discsBySong.get(x.name)?.values()||[])].some(a=>a.name===f.albumFilter))&&
- (!(f.role||f.author)||x.staff.some((keys,i)=>(!f.role||roles[i]===f.role)&&keys.some(key=>!f.author||key.includes(model.creatorKey(f.author))||norm(authors.get(key).name).includes(norm(f.author)))))&&
+ (k!=='song'||!(f.role||f.author)||filterSongCredits(x,f.role,f.author))&&
  (!f.format||(f.format==='歌い分け'?x.vocals:x.types.includes(f.format)))&&(!f.series||x.series===f.series)&&(!f.tag||tags(k,x).includes(f.tag))&&(!f.year||year(x)===f.year)&&
  (!f.person||x.people.includes(f.person))&&(!f.second||x.people.includes(f.second))&&(!together.size||[...together].every(n=>x.people.includes(n)))&&
  (!f.dress||parts(x.source[4]).includes(f.dress))&&(!f.mode||(f.mode==='生配信のみ'?x.stream:f.mode==='開催予定'?x.day.slice(0,10)>today:f.mode==='開催済み'?x.day&&x.day.slice(0,10)<=today:x.archive))&&(k==='member'&&f.memberField?profileMatch(x,f.q):matches(x,f.q,k)))
@@ -2797,9 +2857,9 @@ function browse(k,params){
  current=orderSongs(current,f)
  const voices=m.singer?.length?m.singer:f.singer?[f.singer]:[]
  if(voices.length)current=current.map(x=>({...x,selectedVoices:voices.filter(n=>x.singers.includes(n))}))
- if(f.q?.trim()){
- if(!f.sort)current.sort((a,b)=>songPriority(a,f.q)-songPriority(b,f.q))
- current=current.map(x=>({...x,match:searchReason(x,f.q),versionHit:matchingVersions(x,f.q)}))
+ if(f.q?.trim()||f.role||f.author){
+ if(!f.sort&&f.q?.trim())current.sort((a,b)=>songPriority(a,f.q)-songPriority(b,f.q))
+ current=current.map(x=>({...x,match:searchReason(x,f.q),versionHit:matchingVersions(x,f.q,f.role,f.author)}))
  }
  for(const el of checks.filter(c=>c.checked)){
  const chip=document.createElement('button');chip.textContent=el.value+' ×';chip.onclick=()=>{el.checked=false;update()};$('#chips').append(chip)
@@ -2871,7 +2931,12 @@ function browse(k,params){
  const direct=[],related=[]
  for(const r of rows.values()){
   const performance=[videoKind(r),r.title,r.desc,r.edition,...r.shows.map(e=>e.name+' '+discDates('公演日',e.day))]
-  const merchandise=r.discs.map(v=>v.name+' '+v.releaseSearch)
+  const merchandise=r.discs.map(v=>{
+   const d=products[+v.id]
+   // An edition may list several different bonus shows. The individual
+   // bonus above already carries its own content and edition.
+   return [v.name,v.tag,v.releaseSearch,d.bonus.length?'':d.edition,d.regular].join(' ')
+  })
   const hit=fields=>matches({text:norm(fields.join(' '))},f.q)
   if(!f.q||hit(performance))direct.push(r)
   else if(hit(performance.concat(merchandise)))related.push(r)
@@ -2893,7 +2958,7 @@ function browse(k,params){
  }
  const title=(text,count)=>'<h2 class="discSection">'+text+' ・ '+count+'件</h2>'
  $('#results').innerHTML=(direct.length&&f.q?title('公演・収録内容に一致',direct.length):'')+direct.map(discRow).join('')+
-  (related.length?title(direct.length?'同じ商品に収録':'商品名・発売日に一致',related.length):'')+related.map(discRow).join('')||emptySearch(f.q)
+  (related.length?title(direct.length?'同じ商品に収録':'商品情報に一致',related.length):'')+related.map(discRow).join('')||emptySearch(f.q)
  $('#more').hidden=true;return
  }
 
@@ -2923,7 +2988,7 @@ function browse(k,params){
  }
  }
  if(k==='song'&&f.q?.trim())current.sort((a,b)=>Number(songPriority(a,f.q)!==0)-Number(songPriority(b,f.q)!==0))
- if(k==='song'&&!f.q?.trim()&&(!f.sort||f.sort==='シャニソンシリーズ順')&&current.length){seriesView(current);return}
+ if(k==='song'&&!f.q?.trim()&&(!f.sort||f.sort==='シャニソンシリーズ順')&&current.length&&!current.some(x=>x.versionHit)){seriesView(current);return}
  if(f.groupBy&&(k==='prism'?f.layout==='カード一覧':!f.layout)&&current.length){groupedView(k,current,f.groupBy);return}
  if($('#compare'))$('#compare').disabled=!$('#stats').innerHTML
 
@@ -3316,9 +3381,70 @@ function addPersonalTools(){
  }
 }
 const kanaKey=s=>norm(String(s)).replace(/[’‘]/g,"'").replace(/〜/g,'~').replace(/礒部花凛/g,'礒部花凜').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
-const synonyms=[['放クラ','放課後クライマックスガールズ'],['イルミネ','イルミネーションスターズ'],['アンティーカ','l’antica','lantica'],['アルスト','アルストロメリア'],['ストレイ','ストレイライト'],['ノクチル','noctchill'],['シーズ','shhis'],['コメティック','cometik'],['シャニラジ','シャイニーカラーズはばたきラジオステーション'],['ヒカリのディスティネーション','ヒカリのdestination'],['ゲットオーバー','GET OVER','GETOVER'],['イミテーションゴースト','Imitation Ghost'],['アニサマ','Animelo Summer Live','ANISAMA'],['リスアニ','LISANI'],['セツナビート','SETSUNA BEAT'],['ムゲンビート','MUGEN BEAT'],['シンギュラリティ','S/N-GUL4R1TY','singularity'],['スティルブルー','Still blue']].map(a=>a.map(kanaKey))
+const synonyms=[['放クラ','放課後クライマックスガールズ'],['イルミネ','イルミネーションスターズ'],['アンティーカ','l’antica','lantica'],['アルスト','アルストロメリア'],['ストレイ','ストレイライト'],['ノクチル','noctchill'],['シーズ','shhis'],['コメティック','cometik'],['シャニラジ','シャイニーカラーズはばたきラジオステーション'],['ヒカリのディスティネーション','ヒカリのdestination'],['ゲットオーバー','GET OVER','GETOVER'],['イミテーションゴースト','Imitation Ghost'],['アニサマ','Animelo Summer Live','ANISAMA'],['リスアニ','LISANI'],['セツナビート','SETSUNA BEAT'],['ムゲンビート','MUGEN BEAT'],['シンギュラリティ','S/N-GUL4R1TY','singularity'],['スティルブルー','Still blue'],
+ ['リフラクションズ','REFRAC7IONS','REFRACTIONS','PJ:REFRAC7IONS','プロジェクトリフラクションズ'],
+ ['AXE8','アクシーズ','ReLightAXE8','リライトアクシーズ','プロジェクトリライトアクシーズ'],
+ ['I’m a Cutie Finder','アイキュー','アイムアキューティーファインダー'],
+ ['Fumage','フュマージュ','フマージュ','ヒュマージュ'],
+ ['Sonic Heart (and Signal)','ソニハ','ソニックハート','ソニック・ハート・アンド・シグナル'],
+ ['Σ Desire','シグマ','シグマディザイア','シグマ・ディザイア'],
+ ['ザ・ふたりトラベラー','ふたりトラベラー','ザふたりトラベラー'],
+ ['彼岸流','ひがんりゅう'],
+ ['No 1 feel alone','ノフィロ','ノーワンフィールアローン','ノーワン・フィール・アローン'],
+ ['オーケストラ','オケマス','ORCHESTRA'],['上海','Shanghai'],
+ ['Song for Prism','ソングフォープリズム','SFP'],
+ ['BRILLI@NT WING','ブリリアントウィング','BRILLIANT WING'],
+ ['FR@GMENT WING','フラグメントウィング','FRAGMENT WING'],
+ ['GR@DATE WING','グラデートウィング','GRADATE WING'],
+ ['L@YERED WING','レイヤードウィング','LAYERED WING'],
+ ['PANOR@MA WING','パノラマウィング','PANORAMA WING'],
+ ['CANVAS','キャンバス'],['ECHOES','エコーズ'],
+ ['STARLIT SEASON','スターリットシーズン','スタマス']
+].map(a=>a.map(kanaKey))
+// Keep the series and volume together. Otherwise e.g. "WING 01" also
+// matches WING releases whose dates contain 01, including all of 2018.
+const numberedDiscs=new Map()
+const sharedReleaseEvents=unique(list.event.map(x=>kanaKey(x.name)).filter(n=>n.includes('発売記念')&&/\d{2}[~/]\d{2}/.test(n)))
+for(const disc of db.discs){
+ const number=disc.shortTitle.match(/^(.+?)\s+(\d{2})(?:\s|$)/)
+ if(!number)continue
+ const [,label,no]=number,prefix=kanaKey(label),series=kanaKey(disc.series)
+ const code=disc.readings?.find(v=>/^[a-z]{2}\d{2}$/i.test(v))?.slice(0,2)
+ const words=unique([prefix,series,...(synonyms.find(group=>group.includes(series))||[]),code&&kanaKey(code),series.includes('円環')?'円環':''])
+ const terms=unique([prefix+no,series+no,...(disc.readings||[]).map(kanaKey)])
+ // Some releases share one event, e.g. CANVAS 01〜04 or GR@DATE WING 02/03.
+ for(const name of sharedReleaseEvents){
+  if(!name.includes(prefix))continue
+  const range=name.split(prefix)[1].match(/^(\d{2})([~/])(\d{2})/)
+  if(range&&(range[2]==='/'?[range[1],range[3]].includes(no):range[1]<=no&&no<=range[3]))terms.push(prefix+range[0])
+ }
+ const aliases=unique(terms)
+ for(const n of words)for(const suffix of [no,String(Number(no))])numberedDiscs.set(n+suffix,aliases)
+ for(const r of disc.readings||[])numberedDiscs.set(kanaKey(r),aliases)
+}
+const volumeTerms=new Set(numberedDiscs.values())
+function queryWords(group){
+ const phrase=kanaKey(group)
+ if(numberedDiscs.has(phrase)||synonyms.some(a=>a.includes(phrase))||nicknames.has(phrase))return [phrase]
+ const words=group.trim().split(/\s+/),out=[]
+ for(let i=0;i<words.length;){
+  let end=Math.min(i+5,words.length)
+  while(end>i+1&&!numberedDiscs.has(kanaKey(words.slice(i,end).join(''))))end--
+  out.push(words.slice(i,end).join(''))
+  i=end
+ }
+ return out
+}
 const personAliases=db.people.flatMap(([n,c,u])=>[[kanaKey(n),parts(c).map(kanaKey)],...parts(c).map(p=>[kanaKey(p),[kanaKey(n)]])])
 const nicknames=new Map(personAliases)
+// A writer can appear both with and without an affiliation in the credits.
+// Match the displayed name against the same writer without adding the
+// affiliation to individual recordings that did not credit one.
+for(const [id,author] of authors){
+ const full=kanaKey(author.name),bare=kanaKey(id)
+ if(full!==bare)nicknames.set(full,unique([bare,...(nicknames.get(full)||[])]))
+}
+nicknames.set('しゃにそん',[kanaKey('Song for Prism')])
 // Public names only. Keep these in step with the local member catalog.
 const nameReadings={
     櫻木真乃: 'さくらぎまの', 関根瞳: 'せきねひとみ', 風野灯織: 'かざのひおり', 近藤玲奈: 'こんどうれいな',
@@ -3348,25 +3474,31 @@ const keywordCache=new Map()
 // Restrict anniversary aliases to title tokens, keeping 5th distinct from 5.5th.
 function anniversaryAliases(token){
  if(token==='半周年')return Array.from({length:10},(_,i)=>[i+'.5周年',i+'.5th']).flat()
+ token=token.replace(/^しゃにます(?=\d)/,'')
  token=token.replace(/^(\d+)(?:周年半|半周年|・5周年)$/, '$1.5周年')
- const m=token.match(/^(\d+(?:\.5)?)(周年|周年らいぶ|周年live|st|nd|rd|th)$/)
+ const m=token.match(/^(\d+(?:\.5)?)(?:周年|st|nd|rd|th)(?:らいぶ|live)?$/)
  if(!m)return []
  const num=m[1],suffix=num.includes('.')||/1\d$/.test(num)?'th':({'1':'st','2':'nd','3':'rd'}[num.slice(-1)]||'th')
  const ordinal=num+suffix
- return [num+'周年',ordinal+'live',ordinal+'unitlive',ordinal+'anniversary',ordinal+'らいぶ']
+ const special=num==='8'?['∞thlive']:num==='9'?['10-1thlive']:[]
+ return [num+'周年',ordinal+'live',ordinal+'unitlive',ordinal+'anniversary',ordinal+'らいぶ',...special]
 }
 function compileQuery(q){
  if(keywordCache.has(q))return keywordCache.get(q)
  const key=q.normalize('NFKC').trim()
+  .replace(/(\d+)\s+(colors\b)/gi,'$1$2')
   .replace(/(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})日?(?!\d)/g,(_,y,m,d)=>date(y+'/'+m+'/'+d))
   .replace(/(シャニラジ|しゃにらじ|シャイニーカラーズはばたきラジオステーション)\s*#?\s*第?\s*(\d{1,3})(?!\d)\s*回?/g,(_,title,id)=>title+' 第'+Number(id)+'回 ')
   .replace(/(^|\s)#/g,'$1').trim()
  const terms=key.split(/\s+OR\s+|[|｜]/i).map(group=>{
- const phrase=kanaKey(group)
- const words=synonyms.some(a=>a.includes(phrase))||nicknames.has(phrase)?[phrase]:group.trim().split(/\s+/)
+  const words=queryWords(group)
  return words.filter(Boolean).map(w=>{
  const token=kanaKey(w)
- return unique([token,...anniversaryAliases(token),...(nicknames.get(token)||[]),...(synonyms.find(a=>a.includes(token))||[])])
+  if(numberedDiscs.has(token))return numberedDiscs.get(token)
+  // A search for the official concert title must not match an unrelated
+  // outfit named 隠匿シンギュラリティ. The phonetic query can still find both.
+  const aliases=token==='s/n-gul4r1ty'||token==='singularity'?['s/n-gul4r1ty']:synonyms.find(a=>a.includes(token))||[]
+  return unique([token,...anniversaryAliases(token),...(nicknames.get(token)||[]),...aliases])
  })}).filter(a=>a.length)
  if(keywordCache.size>100)keywordCache.clear()
  keywordCache.set(q,terms);return terms
@@ -3377,6 +3509,12 @@ function matchWords(x,q,k){
  const a=compileQuery(q)
  const text=kanaKey(x.text||'')
  return !a.length||a.some(group=>group.every(words=>words.some(w=>{
+   // A joint release event links to all of its volumes, but its setlist
+   // does not make every song a track of each volume.
+   if(volumeTerms.has(words)&&(k==='song'||k==='rank'||k==='prism')){
+    const entry=k==='prism'?songMap.get(x.song):x
+    return kanaKey(entry?.discSearch||'').includes(w)
+   }
   if(k==='works'&&/^(?:第?\d+(?:\.\d+)?[話巻期]|\d+)$/.test(w)){
    const [,n,suffix]=w.match(/^第?(\d+(?:\.\d+)?)([話巻期]?)$/)
    if(suffix)return x.indices[suffix]===Number(n)
