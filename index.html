@@ -310,7 +310,25 @@ main .eventRefs>div:last-child{padding-bottom:0}
 .eventRefs a{color:#135888;overflow-wrap:anywhere;line-height:1.6}
 main .eventTile .showLabels a{color:#34526b;background:#f1f6fa}
 @media(max-width:600px){.eventRefs>div{grid-template-columns:1fr;gap:3px}}
-main[data-page=articles] .promoted{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px}
+main[data-page=articles] .promoted{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+main[data-page=articles] .articleCheck{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px;font-size:13px;line-height:1.5;color:#4e5e73;margin:0 0 10px}
+.articleCheck a{padding:7px 0;font-weight:650}
+.articleLine{font-size:13px;color:#485970;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.articleLine time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.articleLine .readNotice{color:#784014;font-weight:650}
+main[data-page=articles] #results.grid{background:none;border:0;box-shadow:none;overflow:visible;border-radius:0}
+#results .webArticle{padding:14px;box-shadow:0 2px 5px #20385905}
+#results .webArticle h3{line-height:1.55;margin:7px 0;font-size:16px;overflow-wrap:anywhere;text-wrap:balance}
+#results .webArticle h3 a{color:#172f51;text-decoration:underline;text-decoration-color:#bbc9dd;text-underline-offset:4px}
+#results .webArticle h3 a:is(:focus-visible,:hover){color:#164c8d;text-decoration-color:currentColor}
+.articleAnniv{font-weight:700;font-size:13px;background:#fff1d5;color:#754615;vertical-align:1px;padding:3px 6px;border-radius:5px;white-space:nowrap;margin-right:6px}
+.articleCast{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.webArticle .subjects{align-items:center}
+.webArticle .subjects span{font-size:13px;font-weight:600;color:#52637a;margin-right:3px}
+@media(max-width:929px){
+ main[data-page=articles] .promoted{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main[data-page=articles] .pickMany summary{font-size:13px;padding:9px 6px}
+}
 .webArticle .subjects{display:flex;gap:6px;flex-wrap:wrap}.webArticle .subjects a{color:#70401d;background:#fcf1e6;padding:5px 9px;font-size:14px;border-radius:8px}
 .versions>a{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:10px;border-top:1px solid #dae3ef;padding:12px 0;overflow-wrap:anywhere}
 .versions small{font-size:12px;color:#44587c}.versions strong{white-space:nowrap;font-size:14px}
@@ -1283,6 +1301,8 @@ main .streamTopic:hover{text-decoration:underline}
 main .streamRow .airMeta time{font-variant-numeric:tabular-nums;color:#405876;font-size:14px}
 main .streamRow .airFoot{border:0;margin:0;padding:0;flex-wrap:wrap}
 main .streamRow .airTags{margin:0}
+main .streamNote{margin:8px 0 0;color:#445977;font-size:14px;line-height:1.65}
+main .airItem .streamNote{border-left:3px solid #64b9bb;padding:5px 0 5px 10px}
 main .streamChoices button{font-size:14px;min-height:36px;padding:6px 10px}
 main .streamChoices button[aria-pressed=true]{background:#11676a;color:white}
 main.airCompact .streamRow .streamPeople{display:none}
@@ -1944,7 +1964,7 @@ main .musicCard .pill{white-space:nowrap}
 .sideRoles .historyItem time{font-variant-numeric:tabular-nums}
 .sideRoles .historyItem>div{margin-top:4px;font-weight:600}
 </style><main id="main"></main>
-<script src="data.js?v=aab85044b6"></script><script src="app.js?v=38c2012886"></script></html>
+<script src="data.js?v=c951c956c1"></script><script src="app.js?v=f8e70d7f21"></script></html>
 
 
 
