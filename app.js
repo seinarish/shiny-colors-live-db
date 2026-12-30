@@ -3452,6 +3452,7 @@ function browse(k,params){
  $('#more').textContent=(preview?'開催済みを':'')+'さらに表示（残り '+(items.length-shown)+' 件）'
  }
  function update(){
+ main.querySelector('.textRecords')?.redraw?.()
  videoRows=songPreview=null
  if($('#person')&&$('#second')&&$('#person').value&&$('#person').value===$('#second').value)$('#second').value=''
  for(const el of controls)f[el.id]=el.value
@@ -3866,7 +3867,7 @@ function render(){
  if(k==='report')return feedback(params)
  if(archive.view(k,params))return
  if(k==='attendance')return attendance(params,decoded)
- if(k==='search')return search(params.get('q')||'')
+ if(k==='search'){const q=params.get('q')||'';search(q);mountTextRecords(main,k,q,params.get('official')==='1');return}
  if(!Object.hasOwn(labels,k))return home()
  let x=id&&(k==='radio'?radioCatalog:list[k]).find(v=>href(k,v)==='#'+canonicalPath)
  if(id&&['song','event','album','member','creator','costume','venue','program','radio','links','video'].includes(k)){
@@ -3892,6 +3893,7 @@ function render(){
  }
  setupBack();return}
  browse(k,params)
+ mountTextRecords(main,k,params.get('q')||'',params.get('official')==='1')
  $('h1').insertAdjacentHTML('afterbegin','<i class="pageIcon">'+icon(k)+'</i>')
 }
 function setupBack(){
@@ -4504,7 +4506,9 @@ function mountOfficialListings(homeRoot) {
   const tabs=make('div','onTabs'), list=make('div','onList');
   const note=make('p','onNote'), more=make('button','onMore','さらに表示');
   more.type='button';
-  box.append(top,tabs,list,more,note);
+  const records=make('a','trRaw','収録曲・公演・シャニラジの公式データを検索 →');
+  records.href='#search?official=1';
+  box.append(top,tabs,list,more,note,records);
   anchor.after(box);
   let feed=cache.last, type='all', limit=6, fallback=false, kept=[];
   for(const [k,title] of [['all','すべて'],['music','音楽ニュース'],['releases','発売情報'],['video','公式動画'],['comics','連載']]){
@@ -4591,4 +4595,191 @@ function mountOfficialListings(homeRoot) {
     feed=cache.last;
     draw();
   });
+}
+
+;
+// Read-only supplements to the registered catalog. They never enter rankings.
+function mountTextRecords(root,key,query,expand){
+  const groups={song:['albums'],album:['albums'],event:['concerts'],radio:['radio'],
+    member:['concerts','radio','albums'],search:['albums','concerts','radio']};
+  if(!Object.hasOwn(groups,key))return;
+  const target=root.querySelector(key==='search'?'form.global':'#status');
+  if(!target)return;
+  const address='https://raw.githubusercontent.com/seinarish/shiny-colors-live-db/official-feed/records.json';
+  const baseline={"albums":[{"artist":"ザ・ふたりトラベラー","checked":"2026-12-30","code":"LACM-24825","date":"2026-04-29","title":"THE IDOLM@STER SHINY COLORS Song for Prism Ring Ring Ringの魔法 / 街角メランコリー","tracks":[{"disc":1,"singer":"","solo_label":"","title":"Ring Ring Ringの魔法","track":1},{"disc":1,"singer":"","solo_label":"","title":"街角メランコリー","track":2},{"disc":1,"singer":"","solo_label":"","title":"Ring Ring Ringの魔法 (Game Size)","track":3},{"disc":1,"singer":"","solo_label":"","title":"街角メランコリー (Game Size)","track":4},{"disc":1,"singer":"","solo_label":"","title":"Ring Ring Ringの魔法 (Off Vocal)","track":5},{"disc":1,"singer":"","solo_label":"","title":"街角メランコリー (Off Vocal)","track":6}],"url":"https://shinycolors.lantis.jp/releaseinfo/lacm-24825/"},{"artist":"彼岸流","checked":"2026-12-30","code":"LACM-24826","date":"2026-06-03","title":"THE IDOLM@STER SHINY COLORS Song for Prism 散花-sanka- / 紅花-benibana-","tracks":[{"disc":1,"singer":"","solo_label":"","title":"散花-sanka-","track":1},{"disc":1,"singer":"","solo_label":"","title":"紅花-benibana-","track":2},{"disc":1,"singer":"","solo_label":"","title":"散花-sanka- (Game Size)","track":3},{"disc":1,"singer":"","solo_label":"","title":"紅花-benibana- (Game Size)","track":4},{"disc":1,"singer":"","solo_label":"","title":"散花-sanka- (Off Vocal)","track":5},{"disc":1,"singer":"","solo_label":"","title":"紅花-benibana- (Off Vocal)","track":6}],"url":"https://shinycolors.lantis.jp/releaseinfo/lacm-24826/"},{"artist":"No 1 feel alone","checked":"2026-12-30","code":"LACM-24827","date":"2026-07-01","title":"THE IDOLM@STER SHINY COLORS Song for Prism Tokyo自由系*ガール / My time","tracks":[{"disc":1,"singer":"","solo_label":"","title":"Tokyo自由系*ガール","track":1},{"disc":1,"singer":"","solo_label":"","title":"My time","track":2},{"disc":1,"singer":"","solo_label":"","title":"Tokyo自由系*ガール (Game Size)","track":3},{"disc":1,"singer":"","solo_label":"","title":"My time (Game Size)","track":4},{"disc":1,"singer":"","solo_label":"","title":"Tokyo自由系*ガール (Off Vocal)","track":5},{"disc":1,"singer":"","solo_label":"","title":"My time (Off Vocal)","track":6}],"url":"https://shinycolors.lantis.jp/releaseinfo/lacm-24827/"},{"artist":"Team.Stella","checked":"2026-12-30","code":"LACA-25301","date":"2026-09-16","title":"THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS -Stella-","tracks":[{"disc":1,"singer":"櫻木真乃 (CV.関根 瞳)","solo_label":"","title":"MAGICAL FOREST","track":1},{"disc":1,"singer":"月岡恋鐘 (CV.礒部花凜)","solo_label":"","title":"恋するクオリア","track":2},{"disc":1,"singer":"小宮果穂 (CV.河野ひより)","solo_label":"","title":"ハグルマヒマワリ","track":3},{"disc":1,"singer":"園田智代子 (CV.白石晴香)","solo_label":"","title":"ナイススパイス研究会","track":4},{"disc":1,"singer":"大崎甘奈 (CV.黒木ほの香)","solo_label":"","title":"どっちみちLOVE","track":5},{"disc":1,"singer":"芹沢あさひ (CV.田中有紀)","solo_label":"","title":"ワタシグラビティ","track":6},{"disc":1,"singer":"樋口円香 (CV.土屋李央)","solo_label":"","title":"ダミーガール","track":7},{"disc":1,"singer":"緋田美琴 (CV.山根 綺)","solo_label":"","title":"Crying Diamond","track":8},{"disc":1,"singer":"鈴木羽那 (CV.三川華月)","solo_label":"","title":"Imaginary","track":9},{"disc":1,"singer":"Team.Stella","solo_label":"","title":"プラニスフィア ～planisphere～ -9 colors-","track":10}],"url":"https://shinycolors.lantis.jp/releaseinfo/laca-25301/"},{"artist":"Team.Luna","checked":"2026-12-30","code":"LACA-25302","date":"2026-09-16","title":"THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS -Luna-","tracks":[{"disc":1,"singer":"風野灯織 (CV.近藤玲奈)","solo_label":"","title":"Embers glow","track":1},{"disc":1,"singer":"田中摩美々 (CV.菅沼千紗)","solo_label":"","title":"正解な不正解","track":2},{"disc":1,"singer":"三峰結華 (CV.希水しお)","solo_label":"","title":"最上級パンチライン","track":3},{"disc":1,"singer":"幽谷霧子 (CV.結名美月)","solo_label":"","title":"カラースプレーとうさぎさん","track":4},{"disc":1,"singer":"杜野凛世 (CV.丸岡和佳奈)","solo_label":"","title":"月とネオンと薄紅と","track":5},{"disc":1,"singer":"大崎甜花 (CV.前川涼子)","solo_label":"","title":"Odette","track":6},{"disc":1,"singer":"和泉愛依 (CV.北原沙弥香)","solo_label":"","title":"Hold on me","track":7},{"disc":1,"singer":"福丸小糸 (CV.田嶌紗蘭)","solo_label":"","title":"Here for you","track":8},{"disc":1,"singer":"斑鳩ルカ (CV.川口莉奈)","solo_label":"","title":"HELL-O","track":9},{"disc":1,"singer":"Team.Luna","solo_label":"","title":"リフレクトサイン -9 colors-","track":10}],"url":"https://shinycolors.lantis.jp/releaseinfo/laca-25302/"},{"artist":"Team.Sol","checked":"2026-12-30","code":"LACA-25303","date":"2026-09-16","title":"THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS -Sol-","tracks":[{"disc":1,"singer":"八宮めぐる (CV.峯田茉優)","solo_label":"","title":"Take Ur Time","track":1},{"disc":1,"singer":"白瀬咲耶 (CV.八巻アンナ)","solo_label":"","title":"Lights on me","track":2},{"disc":1,"singer":"西城樹里 (CV.永井真里子)","solo_label":"","title":"パラボラ","track":3},{"disc":1,"singer":"有栖川夏葉 (CV.涼本あきほ)","solo_label":"","title":"Be-witched","track":4},{"disc":1,"singer":"桑山千雪 (CV.芝崎典子)","solo_label":"","title":"Sweet Boozy","track":5},{"disc":1,"singer":"黛 冬優子 (CV.幸村恵理)","solo_label":"","title":"ガガリズム","track":6},{"disc":1,"singer":"浅倉 透 (CV.和久井 優)","solo_label":"","title":"Paradox","track":7},{"disc":1,"singer":"市川雛菜 (CV.岡咲美保)","solo_label":"","title":"ハートフルデイ ハートフルミー","track":8},{"disc":1,"singer":"七草にちか (CV.紫月杏朱彩)","solo_label":"","title":"Unstoppable","track":9},{"disc":1,"singer":"郁田はるき (CV.小澤麗那)","solo_label":"","title":"HSV色空間","track":10},{"disc":1,"singer":"Team.Sol","solo_label":"","title":"SOLAR WAY -10 colors-","track":11}],"url":"https://shinycolors.lantis.jp/releaseinfo/laca-25303/"},{"artist":"シャイニーカラーズ","checked":"2026-12-30","code":"LACZ-10374","date":"2026-09-26","title":"THE IDOLM@STER SHINY COLORS SOLO COLLECTION 283 PRODUCTION Solo Live Collection -Master ShowPiece-","tracks":[{"disc":1,"singer":"","solo_label":"杜野凛世","title":"クローバー (杜野凛世Ver.)","track":1},{"disc":1,"singer":"","solo_label":"大崎甘奈","title":"クローバー (大崎甘奈Ver.)","track":2},{"disc":1,"singer":"","solo_label":"市川雛菜","title":"クローバー (市川雛菜Ver.)","track":3},{"disc":1,"singer":"","solo_label":"七草にちか","title":"クローバー (七草にちかVer.)","track":4},{"disc":1,"singer":"","solo_label":"緋田美琴","title":"プラニスフィア ～planisphere～ (緋田美琴Ver.)","track":5},{"disc":1,"singer":"","solo_label":"鈴木羽那","title":"プラニスフィア ～planisphere～ (鈴木羽那Ver.)","track":6},{"disc":1,"singer":"","solo_label":"斑鳩ルカ","title":"リフレクトサイン (斑鳩ルカVer.)","track":7},{"disc":1,"singer":"","solo_label":"七草にちか","title":"SOLAR WAY (七草にちかVer.)","track":8},{"disc":1,"singer":"","solo_label":"郁田はるき","title":"SOLAR WAY (郁田はるきVer.)","track":9}],"url":"https://shinycolors.lantis.jp/releaseinfo/lacz-10374/"},{"artist":"シャイニーカラーズ","checked":"2026-12-30","code":"LACZ-10388〜9","date":"2026-12-19","title":"THE IDOLM@STER SHINY COLORS SOLO COLLECTION -shiny, the first REFRAC7IONS ” Still blue “","tracks":[{"disc":1,"singer":"","solo_label":"櫻木真乃","title":"KoiKyun！ (櫻木真乃Ver.)","track":1},{"disc":1,"singer":"","solo_label":"風野灯織","title":"KoiKyun！ (風野灯織Ver.)","track":2},{"disc":1,"singer":"","solo_label":"八宮めぐる","title":"KoiKyun！ (八宮めぐるVer.)","track":3},{"disc":1,"singer":"","solo_label":"月岡恋鐘","title":"QUEEN OF THE PIRATES (月岡恋鐘Ver.)","track":4},{"disc":1,"singer":"","solo_label":"田中摩美々","title":"QUEEN OF THE PIRATES (田中摩美々Ver.)","track":5},{"disc":1,"singer":"","solo_label":"白瀬咲耶","title":"QUEEN OF THE PIRATES (白瀬咲耶Ver.)","track":6},{"disc":1,"singer":"","solo_label":"三峰結華","title":"QUEEN OF THE PIRATES (三峰結華Ver.)","track":7},{"disc":1,"singer":"","solo_label":"幽谷霧子","title":"QUEEN OF THE PIRATES (幽谷霧子Ver.)","track":8},{"disc":1,"singer":"","solo_label":"小宮果穂","title":"キラピコ.exe (小宮果穂Ver.)","track":9},{"disc":1,"singer":"","solo_label":"園田智代子","title":"キラピコ.exe (園田智代子Ver.)","track":10},{"disc":1,"singer":"","solo_label":"西城樹里","title":"キラピコ.exe (西城樹里Ver.)","track":11},{"disc":1,"singer":"","solo_label":"杜野凛世","title":"キラピコ.exe (杜野凛世Ver.)","track":12},{"disc":1,"singer":"","solo_label":"有栖川夏葉","title":"キラピコ.exe (有栖川夏葉Ver.)","track":13},{"disc":1,"singer":"","solo_label":"大崎甘奈","title":"Sleepless Nights (大崎甘奈Ver.)","track":14},{"disc":1,"singer":"","solo_label":"大崎甜花","title":"Sleepless Nights (大崎甜花Ver.)","track":15},{"disc":1,"singer":"","solo_label":"桑山千雪","title":"Sleepless Nights (桑山千雪Ver.)","track":16},{"disc":2,"singer":"","solo_label":"芹沢あさひ","title":"Future Transit (芹沢あさひVer.)","track":1},{"disc":2,"singer":"","solo_label":"黛 冬優子","title":"Future Transit (黛 冬優子Ver.)","track":2},{"disc":2,"singer":"","solo_label":"和泉愛依","title":"Future Transit (和泉愛依Ver.)","track":3},{"disc":2,"singer":"","solo_label":"浅倉 透","title":"愛しき日々 (浅倉 透Ver.)","track":4},{"disc":2,"singer":"","solo_label":"樋口円香","title":"愛しき日々 (樋口円香Ver.)","track":5},{"disc":2,"singer":"","solo_label":"福丸小糸","title":"愛しき日々 (福丸小糸Ver.)","track":6},{"disc":2,"singer":"","solo_label":"市川雛菜","title":"愛しき日々 (市川雛菜Ver.)","track":7},{"disc":2,"singer":"","solo_label":"七草にちか","title":"Fading Stars (七草にちかVer.)","track":8},{"disc":2,"singer":"","solo_label":"緋田美琴","title":"Fading Stars (緋田美琴Ver.)","track":9},{"disc":2,"singer":"","solo_label":"斑鳩ルカ","title":"アイノウ (斑鳩ルカVer.)","track":10},{"disc":2,"singer":"","solo_label":"鈴木羽那","title":"アイノウ (鈴木羽那Ver.)","track":11},{"disc":2,"singer":"","solo_label":"郁田はるき","title":"アイノウ (郁田はるきVer.)","track":12}],"url":"https://shinycolors.lantis.jp/releaseinfo/lacz-10388_9/"},{"artist":"シャイニーカラーズ","checked":"2026-12-30","code":"LACA-25318","date":"2026-12-23","title":"THE IDOLM@STER SHINY COLORS Song for Prism OVERLAY OF HOPES / 泡沫に染まる","tracks":[{"disc":1,"singer":"シャイニーカラーズ","solo_label":"","title":"OVERLAY OF HOPES","track":1},{"disc":1,"singer":"風野灯織 (CV.近藤玲奈)、月岡恋鐘 (CV.礒部花凜)、園田智代子 (CV.白石晴香)、大崎甘奈 (CV.黒木ほの香)、芹沢あさひ (CV.田中有紀)、浅倉 透 (CV.和久井 優)、七草にちか (CV.紫月杏朱彩)、斑鳩ルカ (CV.川口莉奈)","solo_label":"","title":"泡沫に染まる","track":2},{"disc":1,"singer":"","solo_label":"","title":"OVERLAY OF HOPES (Game Size)","track":3},{"disc":1,"singer":"","solo_label":"","title":"泡沫に染まる (Game Size)","track":4},{"disc":1,"singer":"","solo_label":"","title":"OVERLAY OF HOPES (Off Vocal)","track":5},{"disc":1,"singer":"","solo_label":"","title":"泡沫に染まる (Off Vocal)","track":6}],"url":"https://shinycolors.lantis.jp/releaseinfo/laca-25318/"},{"artist":"Fumage","checked":"2026-12-30","code":"LACM-24871","date":"2027-01-27","title":"THE IDOLM@STER SHINY COLORS Monad / EN","tracks":[{"disc":1,"singer":"","solo_label":"","title":"Monad","track":1},{"disc":1,"singer":"","solo_label":"","title":"EN","track":2},{"disc":1,"singer":"","solo_label":"","title":"Monad (Game Size)","track":3},{"disc":1,"singer":"","solo_label":"","title":"EN (Game Size)","track":4},{"disc":1,"singer":"","solo_label":"","title":"Monad (Off Vocal)","track":5},{"disc":1,"singer":"","solo_label":"","title":"EN (Off Vocal)","track":6}],"url":"https://shinycolors.lantis.jp/releaseinfo/lacm-24871/"}],"concerts":[{"cast":["田中有紀","土屋李央","山根綺","川口莉奈","永井真里子","菅沼千紗"],"checked":"2026-12-30","date":"2026-10-11","idols":["芹沢あさひ","樋口円香","緋田美琴","斑鳩ルカ","西城樹里","田中摩美々"],"slot":"第一回","start":"15:00","title":"Song for Prism SUPER DUPER DREAMER / BEAST MODE 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260312_1/","venue":"都内某所"},{"cast":["田中有紀","土屋李央","山根綺","川口莉奈","永井真里子","菅沼千紗"],"checked":"2026-12-30","date":"2026-10-11","idols":["芹沢あさひ","樋口円香","緋田美琴","斑鳩ルカ","西城樹里","田中摩美々"],"slot":"第二回","start":"17:30","title":"Song for Prism SUPER DUPER DREAMER / BEAST MODE 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260312_1/","venue":"都内某所"},{"cast":["涼本あきほ","北原沙弥香","芝崎典子","近藤玲奈","八巻アンナ"],"checked":"2026-12-30","date":"2026-10-17","idols":["有栖川夏葉","和泉愛依","桑山千雪","風野灯織","白瀬咲耶"],"slot":"第一回","start":"15:00","title":"Song for Prism 散花-sanka- / 紅花-benibana- 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260515_1/","venue":"都内某所"},{"cast":["涼本あきほ","北原沙弥香","芝崎典子","近藤玲奈","八巻アンナ"],"checked":"2026-12-30","date":"2026-10-17","idols":["有栖川夏葉","和泉愛依","桑山千雪","風野灯織","白瀬咲耶"],"slot":"第二回","start":"17:30","title":"Song for Prism 散花-sanka- / 紅花-benibana- 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260515_1/","venue":"都内某所"},{"cast":["峯田茉優","岡咲美保","礒部花凜","河野ひより"],"checked":"2026-12-30","date":"2026-11-14","idols":["八宮めぐる","市川雛菜","月岡恋鐘","小宮果穂"],"slot":"第一回","start":"16:00","title":"Song for Prism ボーダーレス・ノンストレス / Oh Yeah!! 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260213_1/","venue":"都内某所"},{"cast":["峯田茉優","岡咲美保","礒部花凜","河野ひより"],"checked":"2026-12-30","date":"2026-11-14","idols":["八宮めぐる","市川雛菜","月岡恋鐘","小宮果穂"],"slot":"第二回","start":"18:30","title":"Song for Prism ボーダーレス・ノンストレス / Oh Yeah!! 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260213_1/","venue":"都内某所"},{"cast":["小澤麗那","関根瞳"],"checked":"2026-12-30","date":"2026-11-21","idols":["郁田はるき","櫻木真乃"],"slot":"第一回","start":"16:00","title":"Song for Prism Ring Ring Ringの魔法 / 街角メランコリー 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260429_1/","venue":"都内某所"},{"cast":["小澤麗那","関根瞳"],"checked":"2026-12-30","date":"2026-11-21","idols":["郁田はるき","櫻木真乃"],"slot":"第二回","start":"18:30","title":"Song for Prism Ring Ring Ringの魔法 / 街角メランコリー 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260429_1/","venue":"都内某所"},{"cast":["丸岡和佳奈","黒木ほの香","田嶌紗蘭","希水しお"],"checked":"2026-12-30","date":"2026-11-22","idols":["杜野凛世","大崎甘奈","福丸小糸","三峰結華"],"slot":"第一回","start":"15:00","title":"Song for Prism Tokyo自由系*ガール / My time 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260623_1/","venue":"都内某所"},{"cast":["丸岡和佳奈","黒木ほの香","田嶌紗蘭","希水しお"],"checked":"2026-12-30","date":"2026-11-22","idols":["杜野凛世","大崎甘奈","福丸小糸","三峰結華"],"slot":"第二回","start":"17:30","title":"Song for Prism Tokyo自由系*ガール / My time 発売記念イベント","url":"https://shinycolors.lantis.jp/event/260623_1/","venue":"都内某所"},{"cast":["礒部花凜","幸村恵理","和久井優","山根綺"],"checked":"2026-12-30","date":"2027-03-22","idols":["月岡恋鐘","黛冬優子","浅倉透","緋田美琴"],"slot":"昼公演","start":"13:00","title":"THE IDOLM@STER SHINY COLORS ORCHESTRA CONCERT -Radiant Chord-","url":"https://idolmaster-official.jp/live_event/shinycolors_orchestra_RC/","venue":"パシフィコ横浜 国立大ホール"},{"cast":["関根瞳","涼本あきほ","前川涼子","川口莉奈"],"checked":"2026-12-30","date":"2027-03-22","idols":["櫻木真乃","有栖川夏葉","大崎甜花","斑鳩ルカ"],"slot":"夜公演","start":"18:00","title":"THE IDOLM@STER SHINY COLORS ORCHESTRA CONCERT -Radiant Chord-","url":"https://idolmaster-official.jp/live_event/shinycolors_orchestra_RC/","venue":"パシフィコ横浜 国立大ホール"},{"cast":[],"checked":"2026-12-30","date":"2027-03-27","idols":["浅倉透","樋口円香","福丸小糸","市川雛菜"],"slot":"第一公演「ただ眩しかった」","start":"13:00","title":"283 Production LIVE Performance noctchill","url":"https://idolmaster-official.jp/live_event/283_noctchill/","venue":"ゼビオアリーナ仙台"},{"cast":[],"checked":"2026-12-30","date":"2027-03-27","idols":["浅倉透","樋口円香","福丸小糸","市川雛菜"],"slot":"第二公演「きみと一緒だったら」","start":"17:00","title":"283 Production LIVE Performance noctchill","url":"https://idolmaster-official.jp/live_event/283_noctchill/","venue":"ゼビオアリーナ仙台"},{"cast":[],"checked":"2026-12-30","date":"2027-03-28","idols":["浅倉透","樋口円香","福丸小糸","市川雛菜"],"slot":"第三公演「きっと忘れない」","start":"13:00","title":"283 Production LIVE Performance noctchill","url":"https://idolmaster-official.jp/live_event/283_noctchill/","venue":"ゼビオアリーナ仙台"},{"cast":[],"checked":"2026-12-30","date":"2027-03-28","idols":["浅倉透","樋口円香","福丸小糸","市川雛菜"],"slot":"第四公演「さよなら」","start":"17:00","title":"283 Production LIVE Performance noctchill","url":"https://idolmaster-official.jp/live_event/283_noctchill/","venue":"ゼビオアリーナ仙台"},{"cast":["関根瞳","近藤玲奈","峯田茉優","礒部花凜","菅沼千紗","八巻アンナ","希水しお","結名美月","河野ひより","永井真里子","丸岡和佳奈","涼本あきほ","黒木ほの香","前川涼子","芝崎典子","田中有紀","幸村恵理","北原沙弥香","土屋李央","田嶌紗蘭","岡咲美保","紫月杏朱彩","山根綺","川口莉奈","三川華月","小澤麗那"],"checked":"2026-12-30","date":"2027-04-17","idols":["櫻木真乃","風野灯織","八宮めぐる","月岡恋鐘","田中摩美々","白瀬咲耶","三峰結華","幽谷霧子","小宮果穂","西城樹里","杜野凛世","有栖川夏葉","大崎甘奈","大崎甜花","桑山千雪","芹沢あさひ","黛冬優子","和泉愛依","樋口円香","福丸小糸","市川雛菜","七草にちか","緋田美琴","斑鳩ルカ","鈴木羽那","郁田はるき"],"slot":"DAY1","start":"18:00","title":"THE IDOLM@STER SHINY COLORS 10-1th LIVE つまりは光、そして踊り場","url":"https://idolmaster-official.jp/live_event/shinycolors_9th/","venue":"東京体育館"},{"cast":["関根瞳","近藤玲奈","峯田茉優","礒部花凜","菅沼千紗","八巻アンナ","希水しお","結名美月","河野ひより","永井真里子","丸岡和佳奈","涼本あきほ","黒木ほの香","前川涼子","芝崎典子","田中有紀","幸村恵理","北原沙弥香","和久井優","土屋李央","田嶌紗蘭","岡咲美保","紫月杏朱彩","山根綺","川口莉奈","三川華月","小澤麗那"],"checked":"2026-12-30","date":"2027-04-18","idols":["櫻木真乃","風野灯織","八宮めぐる","月岡恋鐘","田中摩美々","白瀬咲耶","三峰結華","幽谷霧子","小宮果穂","西城樹里","杜野凛世","有栖川夏葉","大崎甘奈","大崎甜花","桑山千雪","芹沢あさひ","黛冬優子","和泉愛依","浅倉透","樋口円香","福丸小糸","市川雛菜","七草にちか","緋田美琴","斑鳩ルカ","鈴木羽那","郁田はるき"],"slot":"DAY2","start":"17:00","title":"THE IDOLM@STER SHINY COLORS 10-1th LIVE つまりは光、そして踊り場","url":"https://idolmaster-official.jp/live_event/shinycolors_9th/","venue":"東京体育館"}],"radio":[{"checked":"2026-12-30","date":"2026-09-15","mc":["菅沼千紗","八巻アンナ"],"number":400,"title":"【シャニラジHBTK】はばたきラジオステーション #400【アイドルマスター】","url":"https://www.youtube.com/watch?v=eXXOivnydwk"},{"checked":"2026-12-30","date":"2026-09-22","mc":["菅沼千紗","八巻アンナ"],"number":401,"title":"【シャニラジHBTK】はばたきラジオステーション #401【アイドルマスター】","url":"https://www.youtube.com/watch?v=1RqeeY17FxU"},{"checked":"2026-12-30","date":"2026-09-29","mc":["菅沼千紗","八巻アンナ"],"number":402,"title":"【シャニラジHBTK】はばたきラジオステーション #402【アイドルマスター】","url":"https://www.youtube.com/watch?v=P2hO-LWQu74"},{"checked":"2026-12-30","date":"2026-10-06","mc":["永井真里子","丸岡和佳奈"],"number":403,"title":"【シャニラジHBTK】はばたきラジオステーション #403【アイドルマスター】","url":"https://www.youtube.com/watch?v=QuLflVdUmkI"},{"checked":"2026-12-30","date":"2026-10-13","mc":["永井真里子","丸岡和佳奈"],"number":404,"title":"【シャニラジHBTK】はばたきラジオステーション #404【アイドルマスター】","url":"https://www.youtube.com/watch?v=n-_Imd8yquE"},{"checked":"2026-12-30","date":"2026-10-20","mc":["永井真里子","丸岡和佳奈"],"number":405,"title":"【シャニラジHBTK】はばたきラジオステーション #405【アイドルマスター】","url":"https://www.youtube.com/watch?v=TibZkKBRuWU"},{"checked":"2026-12-30","date":"2026-10-27","mc":["永井真里子","丸岡和佳奈"],"number":406,"title":"【シャニラジHBTK】はばたきラジオステーション #406【アイドルマスター】","url":"https://www.youtube.com/watch?v=UA6Blm4r9-Q"},{"checked":"2026-12-30","date":"2026-11-03","mc":["土屋李央","田嶌紗蘭"],"number":407,"title":"【シャニラジHBTK】はばたきラジオステーション #407【アイドルマスター】","url":"https://www.youtube.com/watch?v=CBpekE3F17o"},{"checked":"2026-12-30","date":"2026-11-10","mc":["土屋李央","田嶌紗蘭"],"number":408,"title":"【シャニラジHBTK】はばたきラジオステーション #408【アイドルマスター】","url":"https://www.youtube.com/watch?v=36we1xtb4nw"},{"checked":"2026-12-30","date":"2026-11-17","mc":["土屋李央","田嶌紗蘭"],"number":409,"title":"【シャニラジHBTK】はばたきラジオステーション #409【アイドルマスター】","url":"https://www.youtube.com/watch?v=0fmge01_TRI"},{"checked":"2026-12-30","date":"2026-11-24","mc":["土屋李央","田嶌紗蘭"],"number":410,"title":"【シャニラジHBTK】はばたきラジオステーション #410【アイドルマスター】","url":"https://www.youtube.com/watch?v=J_ClG0QRp_I"},{"checked":"2026-12-30","date":"2026-12-01","mc":["幸村恵理","前川涼子"],"number":411,"title":"【シャニラジHBTK】はばたきラジオステーション #411【アイドルマスター】","url":"https://www.youtube.com/watch?v=FAMTxPOU4v8"},{"checked":"2026-12-30","date":"2026-12-08","mc":["幸村恵理","前川涼子"],"number":412,"title":"【シャニラジHBTK】はばたきラジオステーション #412【アイドルマスター】","url":"https://www.youtube.com/watch?v=2-LEH7fzwjE"},{"checked":"2026-12-30","date":"2026-12-15","mc":["前川涼子","幸村恵理"],"number":413,"title":"【シャニラジHBTK】はばたきラジオステーション #413【アイドルマスター】","url":"https://www.youtube.com/watch?v=HslbcwRvst8"},{"checked":"2026-12-30","date":"2026-12-22","mc":["前川涼子","幸村恵理"],"number":414,"title":"【シャニラジHBTK】はばたきラジオステーション #414【アイドルマスター】","url":"https://www.youtube.com/watch?v=EvRIXxHV7Xg"}],"version":1};
+  const storage='shiny-colors-live-db.official-records.v1';
+  const cache=mountTextRecords;
+  const now=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
+  const text=x=>typeof x==='string'&&x.length>0&&x.length<=500&&!/[<>\x00-\x1f\u202a-\u202e\u2066-\u2069]|https?:\/\//i.test(x);
+  const day=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+  const names=v=>Array.isArray(v)&&v.length<=60&&v.every(text)&&new Set(v).size===v.length;
+  const valid=(type,r)=>{
+    if(!r||!text(r.title)||!day(r.date)||!day(r.checked)||Date.parse(r.checked)>Date.parse(now())+86400000||
+        typeof r.url!=='string'||r.url.length>250||/[\s\\]/.test(r.url))return false;
+    if(type==='albums')return /^https:\/\/shinycolors\.lantis\.jp\/releaseinfo\/lac[amzx]-\d{4,6}(?:_\d{1,6})?\/$/.test(r.url)&&
+      text(r.code)&&text(r.artist)&&Array.isArray(r.tracks)&&r.tracks.length>0&&r.tracks.length<=200&&
+      r.tracks.every(t=>t&&[t.disc,t.track].every(n=>Number.isInteger(n)&&n>0&&n<=200)&&text(t.title)&&
+        [t.singer,t.solo_label].every(s=>s===''||text(s)));
+    if(type==='radio')return /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(r.url)&&Number.isInteger(r.number)&&
+      r.number>0&&r.number<=999999&&r.title.endsWith('#'+r.number+'【アイドルマスター】')&&names(r.mc);
+    return (/^https:\/\/idolmaster-official\.jp\/live_event\/(?:shinycolors_9th|shinycolors_orchestra_RC|283_noctchill)\/$/.test(r.url)||
+      /^https:\/\/shinycolors\.lantis\.jp\/event\/\d{6}_\d+\/$/.test(r.url))&&
+      text(r.slot)&&text(r.venue)&&typeof r.start==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.start)&&
+      names(r.cast)&&names(r.idols)&&r.idols.length&&(!r.cast.length||r.cast.length===r.idols.length);
+  };
+  const identity=(kind,r)=>kind==='radio'?r.number:kind==='albums'?r.url:r.url+' '+r.slot;
+  function combine(base,doc){
+    const data={version:1},kept=[];
+    for(const kind of groups.search){
+      const byId=new Map(base[kind].map(x=>[identity(kind,x),x]));
+      const rows=doc?.version===1&&doc[kind];
+      if(Array.isArray(rows)&&rows.length&&rows.length<=4000&&rows.every(r=>valid(kind,r))&&
+          new Set(rows.map(r=>identity(kind,r))).size===rows.length){
+        for(const r of rows){
+          const id=identity(kind,r),old=byId.get(id);
+          if(!old||old.checked<=r.checked)byId.set(id,r);
+        }
+      }else kept.push(kind);
+      data[kind]=[...byId.values()];
+    }
+    if(kept.length===groups.search.length)throw Error('Invalid public records');
+    return {data,kept};
+  }
+  if(!cache.data){
+    cache.data=baseline;
+    try{
+      const s=localStorage.getItem(storage);
+      if(s&&s.length<1000000)cache.data=combine(baseline,JSON.parse(s)).data;
+    }catch{}
+  }
+  async function refresh(){
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9500);
+    try{
+      const res=await fetch(address,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+      if(!res.ok)throw Error('Records not available');
+      const str=await res.text();
+      if(str.length>950000)throw Error('Oversized response');
+      const {data,kept}=combine(cache.data,JSON.parse(str));
+      cache.data=data;
+      cache.kept=kept;
+      try{localStorage.setItem(storage,JSON.stringify(data))}catch{}
+      return true;
+    }catch{
+      cache.kept=groups.search;
+      return false;
+    }finally{clearTimeout(timeout)}
+  }
+  const make=(tag,cls,value)=>{
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(value!=null)node.textContent=value;
+    return node;
+  };
+  const box=make('details','textRecords'),summary=make('summary'),count=make('span','trCount');
+  const panel=make('div','trBody'),note=make('p','trNote'),results=make('div','trResults');
+  const entries=groups[key], open=new Set(), caption={albums:'収録曲',concerts:'公演日程・出演予定',radio:'シャニラジ本編・MC'};
+  const typed=root.querySelector('#q');
+  const label=entries.length===1?caption[entries[0]]:'収録曲・公演・シャニラジ';
+  const raw=make('a','trRaw','公開データ（JSON）');
+  raw.href=address;raw.rel='noreferrer';
+  summary.append(make('strong','','公式から自動更新'),make('span','trLabel',label),count);
+  panel.append(note,results,raw);box.append(summary,panel);
+  if(key==='search')target.after(box);else target.before(box);
+  box.open=expand;
+  const present=(row,kind)=>{
+    if(kind==='albums')return db.discs.some(d=>d.official.includes(row.url));
+    if(kind==='concerts')return db.events.some(d=>d[0]===row.title+' '+row.slot&&d[1].replaceAll('/','-')===row.date);
+    return db.radio.some(d=>Number(d[0])===row.number);
+  };
+  const compact=s=>s.replace(/^THE IDOLM@STER SHINY COLORS /,'').replace(/^Song for Prism /,'');
+  const byShow=(a,b)=>{
+    const future=a.date>=now(),other=b.date>=now();
+    if(future!==other)return future?-1:1;
+    return (future?1:-1)*a.date.localeCompare(b.date)||a.start.localeCompare(b.start);
+  };
+  let lastQuery=null;
+  function draw(){
+    const q=(typed?typed.value:query).trim(), words=q.split(/\s+/).filter(Boolean).map(kanaKey);
+    lastQuery=q;
+    const matches=t=>{const s=kanaKey(t);return words.every(w=>s.includes(w))};
+    const dates=[], counts=[], output=document.createDocumentFragment();
+    for(const kind of entries){
+      const rows=[...cache.data[kind]].sort(kind==='concerts'?byShow:(a,b)=>b.date.localeCompare(a.date));
+      const group=make('div','trGroup');
+      let n=0;
+      for(const r of rows){
+        const album=kind==='albums',radio=kind==='radio';
+        const name=album?compact(r.title):radio?'シャニラジ 第'+r.number+'回':compact(r.title)+'　'+r.slot;
+        const base=[r.title,r.date,r.date.replaceAll('-','/'),name];
+        if(album)base.push(r.code,r.artist);
+        else if(radio)base.push(...r.mc);
+        else base.push(r.start,r.venue,...r.cast,...r.idols);
+        const wordsForRecord=base.join(' ');
+        const tracks=album?r.tracks.filter(t=>matches([wordsForRecord,t.title,t.singer,t.solo_label].join(' '))):[];
+        if(album?!tracks.length:!matches(wordsForRecord))continue;
+        const id=kind+identity(kind,r);
+        const detail=make('details','trRow'),head=make('summary');
+        const date=make('time','',r.date.replaceAll('-','/')+(r.start?' '+r.start:''));
+        date.dateTime=r.date;
+        const sub=album?r.code+'　'+tracks.length+'トラック':radio?(r.mc.length?'MC　'+r.mc.join('、'):'MCの記載未確認'):
+          r.venue+'　'+(r.cast.length?(r.date>=now()?'出演予定 ':'発表時の出演者 ')+r.cast.length+'人':'出演アイドル '+r.idols.length+'人');
+        const captionBox=make('span','trName');
+        captionBox.append(make('b','',name),make('small','',sub));
+        head.append(date,captionBox);
+        if(!present(r,kind))head.append(make('em','','公式分'));
+        detail.append(head);
+        detail.open=open.has(id)||!!q&&(!album||tracks.length<r.tracks.length);
+        detail.ontoggle=()=>{if(detail.isConnected){if(detail.open)open.add(id);else open.delete(id)}};
+        if(album){
+          detail.append(make('p','trArtist','商品名義　'+r.artist));
+          const ol=make('ol','trTracks');
+          for(const t of tracks){
+            const li=make('li');
+            li.append(make('span','',t.disc+'–'+String(t.track).padStart(2,'0')),make('span','',t.title),
+              make('small','',t.singer?'歌　'+t.singer:t.solo_label?'ソロ版　'+t.solo_label:''));
+            ol.append(li);
+          }
+          detail.append(ol);
+        }else if(!radio){
+          detail.append(make('p','trArtist',r.cast.length?'公式発表時の出演予定':'出演アイドル（キャスト未記載）'));
+          const ul=make('ul','trNames');
+          r.idols.forEach((idol,i)=>ul.append(make('li','',r.cast[i]?r.cast[i]+'（'+idol+'）':idol)));
+          detail.append(ul);
+        }
+        const foot=make('div','trFoot'),a=make('a','',radio?'本編を開く ↗':album?'公式商品ページ ↗':'公演公式サイト ↗');
+        a.href=r.url;a.rel='noreferrer';
+        foot.append(a,make('small','',r.checked.replaceAll('-','/')+' 確認'));
+        detail.append(foot);
+        group.append(detail);
+        dates.push(r.checked);
+        n+=album?tracks.length:1;
+      }
+      if(n){
+        counts.push(n+(kind==='albums'?'トラック':kind==='concerts'?'公演':'回'));
+        if(entries.length>1)group.prepend(make('h3','',caption[kind]));
+        output.append(group);
+      }
+    }
+    results.replaceChildren(output);
+    box.hidden=!counts.length&&!expand;
+    if(!counts.length)results.append(make('p','','該当する公式データはありません。'));
+    count.textContent=counts.join(' ・ ');
+    if(q&&counts.length&&root.querySelector('.emptySearch')){
+      box.open=true;
+      const title=root.querySelector('.emptySearch h2');
+      if(title)title.textContent='登録済みの記録に一致するものはありません';
+    }
+    const fallback=entries.some(k=>cache.kept?.includes(k));
+    const stale=dates.some(s=>Date.parse(now())-Date.parse(s)>2*86400000);
+    note.textContent=(fallback?'保存済みのデータを含みます。 ':'')+(stale?'確認から3日以上経過した情報があります。 ':'')+
+      (key==='search'?'':'絞り込みは検索語のみ。')+'公式発表の内容です。出演実績・ランキングの集計には含めません。';
+  }
+  draw();
+  // The list can also be reset by its own controls without dispatching a DOM event.
+  box.redraw=()=>queueMicrotask(()=>{if(box.isConnected&&typed&&typed.value.trim()!==lastQuery)draw()});
+  if(!cache.pending||Date.now()-cache.time>900000){
+    cache.time=Date.now();
+    cache.pending=refresh().then(ok=>{if(!ok)cache.pending=null;return ok});
+  }
+  cache.pending.then(()=>{if(box.isConnected)draw()});
 }

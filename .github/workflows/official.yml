@@ -50,3 +50,45 @@ jobs:
           jq -n --arg sha "$sha" --rawfile body previous/feed.json \
             '{branch:"official-feed",message:"Refresh official listings and verification dates",sha:$sha,content:($body|@base64)}' |
             gh api --method PUT repos/seinarish/shiny-colors-live-db/contents/feed.json --input - --silent
+  records:
+    if: ${{ !cancelled() && github.repository == 'seinarish/shiny-colors-live-db' && github.ref == 'refs/heads/main' }}
+    needs: refresh
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Read reviewed record parsers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/public_updates
+          sparse-checkout-cone-mode: false
+      - name: Read the last validated records
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: official-feed
+          path: previous
+          persist-credentials: false
+      - name: Test the parsers with synthetic data
+        working-directory: .github/public_updates
+        run: python3 -B -m unittest discover -s record_tests
+      - name: Collect only verified text fields
+        run: |
+          set -euo pipefail
+          if ! git -C previous ls-files --error-unmatch records.json >/dev/null 2>&1; then
+            cp .github/public_updates/records_seed.json previous/records.json
+          fi
+          python3 -B .github/public_updates/records.py previous/records.json
+      - name: Write only records.json, checking for simultaneous changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha=''
+          if git -C previous ls-files --error-unmatch records.json >/dev/null 2>&1; then
+            if git -C previous diff --quiet -- records.json; then exit 0; fi
+            sha=$(git -C previous rev-parse HEAD:records.json)
+          fi
+          jq -n --arg sha "$sha" --rawfile body previous/records.json \
+            '{branch:"official-feed",message:"Refresh public music, show and radio records",content:($body|@base64)} + (if $sha=="" then {} else {sha:$sha} end)' |
+            gh api --method PUT repos/seinarish/shiny-colors-live-db/contents/records.json --input - --silent
