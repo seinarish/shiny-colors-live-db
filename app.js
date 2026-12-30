@@ -369,8 +369,8 @@ function player(v,t,context=''){
  const subject=esc((context||[name,...notes].join(' ')))
  const label=(context?' aria-label="'+esc(name)+'　'+subject+'"':'')+(start?' data-start="'+start+'"':'')
  const text='<span>'+esc(name)+(notes.length?'<small>'+esc(notes.join(' ・ '))+'</small>':'')+'</span>'
- const externalText=context||['放送を聴く','動画を見る','配信先','再生'].includes(name)?'YouTubeで開く ↗':text+'<span>YouTube ↗</span>'
- return '<div class="clip ytClip"><button type="button" data-play="'+id+'" aria-expanded="false"'+label+'>'+text+'</button><a target="_blank" rel="noopener noreferrer" href="'+esc(v)+'" aria-label="'+subject+' をYouTubeで開く"><span class="ytBrief">YouTube ↗</span><span class="ytPrimary">'+externalText+'</span></a></div>'
+
+ return '<div class="clip ytClip"><button type="button" data-play="'+id+'" aria-expanded="false"'+label+'>'+text+'</button><a target="_blank" rel="noopener noreferrer" href="'+esc(v)+'" aria-label="'+subject+' をYouTubeで開く">YouTube ↗</a></div>'
 }
 function videos(a){
  const found=new Map()
@@ -381,7 +381,7 @@ function videos(a){
   // The same clip can have an unqualified entry and a more precise 4K label.
   if(!found.has(key)||t.includes('4K対応'))found.set(key,[t,v])
  }
- return found.size?'<section class="panel media"><div class="mediaHeading"><div class="flatTitle">音源・映像　'+found.size+'件</div>'+playbackButton()+'</div>'+[...found.values()].map(([t,v])=>player(v,t)).join('')+'</section>':''
+ return found.size?'<section class="panel media"><div class="mediaHeading"><div class="flatTitle">音源・映像　'+found.size+'件</div></div>'+[...found.values()].map(([t,v])=>player(v,t)).join('')+'</section>':''
 }
 function watchButton(x,label='再生'){
  const subject=x.episode&&!x.scene?x.name+' '+x.clipKind:x.name
@@ -442,26 +442,25 @@ main.addEventListener('click',e=>{
   const prev=old.parentElement.querySelector('button')
   prev.setAttribute('aria-expanded','false')
   if(prev.dataset.playLabel)prev.setAttribute('aria-label',prev.dataset.playLabel)
-  old.parentElement.querySelector('.playerHelp')?.remove()
+  else prev.removeAttribute('aria-label')
+
   old.remove()
  }
- if(close||main.dataset.youtube==='external'||!/^[\w-]{11}$/.test(id))return
+ if(close||!/^[\w-]{11}$/.test(id))return
  const frame=document.createElement('iframe')
  const name=button.getAttribute('aria-label')
  frame.title=name||button.closest('.videoLink')?.querySelector('h3')?.innerText||button.textContent
- if(name){
-  button.dataset.playLabel=name
-  button.setAttribute('aria-label',name.replace(/^.*?再生　/,'閉じる　'))
- }
+ button.dataset.playLabel=name||''
+ button.setAttribute('aria-label','閉じる　'+frame.title.replace(/^.*?再生　/,''))
  frame.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen'
  frame.referrerPolicy='strict-origin-when-cross-origin'
  frame.dataset.id=id
  const start=Number(button.dataset.start)
- const host=main.dataset.youtube==='standard'?'www.youtube.com':'www.youtube-nocookie.com'
- frame.src='https://'+host+'/embed/'+id+'?autoplay=1&playsinline=1'+(Number.isSafeInteger(start)&&start>0?'&start='+start:'')
+ // Use YouTube's normal player with the browser's own session, only after a click.
+ frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1'+(Number.isSafeInteger(start)&&start>0?'&start='+start:'')
  button.setAttribute('aria-expanded','true')
  button.parentElement.append(frame)
- frame.insertAdjacentHTML('afterend','<div class="playerHelp"><button type="button" data-playback aria-haspopup="dialog">Premiumで広告が出るとき・再生先を変更</button></div>')
+
  frame.scrollIntoView({block:'nearest'})
 })
 const stateNames={implemented:'実装済',scheduled:'実装予定',unimplemented:'未実装',unknown:'未確認'}
@@ -879,7 +878,11 @@ function albumBody(a){
  const version=t.version&&!norm(t.title).includes(norm(t.version))&&t.version!==t.kind?t.version:''
  const voice=parts(t.singer).map(n=>'<span>'+esc(n)+'</span>').join('')
  const tags=[t.kind||'曲との対応未確認',version].filter(Boolean).map(v=>'<small>'+esc(v)+'</small>').join('')
- return '<div class="row discTrack">'+number+'<div>'+title+'<div class="discCredit">'+tags+(voice?'<div>'+voice+'</div>':'')+'</div>'+(names.length>1?names.map(n=>link('song',n)).join(' ／ '):'')+t.media.map(([t,v])=>player(v,t)).join('')+'</div></div>'
+ // Only omit an edition label already visible in the album heading. Keep
+ // credits such as 「真乃参加の6人版」 for the other releases.
+ const audio=t.media.length===1&&/^公式フル音源 · (?:ECHOES \d{2}|[^／·/]+盤)$/.test(t.media[0][0])
+ const clips=t.media.map(([label,v])=>audio?player(v,'フル音源',t.title):player(v,label)).join('')
+ return '<div class="row discTrack">'+number+'<div'+(audio?' class="trackAudio"':'')+'>'+title+'<div class="discCredit">'+tags+(voice?'<div>'+voice+'</div>':'')+'</div>'+(names.length>1?names.map(n=>link('song',n)).join(' ／ '):'')+clips+'</div></div>'
  }).join('')
  const info=details(['商品情報',[a.product.catalogNumber,a.product.price,a.product.firstPress].filter(Boolean).join(' ／ ')],['公式分類',a.lantisCategories.join(' ／ ')],['掲載範囲',trackScope(a)])
  const refs=row('公式情報',a.official.map(v=>outside(v,releaseSource(v))).join(' ／ '))+
@@ -2153,7 +2156,7 @@ function tabs(names,renderTab,initial=0){
  remember({tab:i})
  for(const b of bar.children)b.setAttribute('aria-pressed',String(+b.dataset.tab===i))
  mount.innerHTML=renderTab(i)||'<p>登録はありません。</p>'
- offerPlayback(mount)
+
  const query=mount.querySelector('#showQuery')||mount.querySelector('#profileQuery')
  if(query&&(query.value||mount.querySelector('#profileQuery')?.value))query.dispatchEvent(new Event('input',{bubbles:true}))
  }
@@ -2414,7 +2417,7 @@ function songView(x){
  main.innerHTML='<a href="#song">← 楽曲一覧</a><h1>'+esc(x.name)+'</h1>'+rankingOrigin(x)+credits.original+'<div class="songMetrics">'+[[x.category==='外部'?'収録盤発売日':'発売日',x.day||'—'],['初披露',filtered.at(-1)?.day||'—'],['最終披露',filtered[0]?.day||'—'],['共通設定の披露回数',used+'回']].map(([t,v])=>'<div><small>'+t+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+scope+tabFrame+related
  tabs(['楽曲情報','披露履歴','音源・映像'],i=>{
  if(i===0)return credits.other+versionLinks(x)+build.innerHTML
- if(i===2)return xPosts('song',x.name)+(media?'<section class="panel media"><div class="mediaHeading"><div class="mediaCount">全'+media.querySelectorAll('.clip').length+'件</div>'+playbackButton()+'</div>'+[...media.querySelectorAll('.clip')].map(el=>el.outerHTML).join('')+'</section>':'YouTube動画は未登録です。')
+ if(i===2)return xPosts('song',x.name)+(media?'<section class="panel media"><div class="mediaHeading"><div class="mediaCount">全'+media.querySelectorAll('.clip').length+'件</div></div>'+[...media.querySelectorAll('.clip')].map(el=>el.outerHTML).join('')+'</section>':'YouTube動画は未登録です。')
  return covers.historyView(x.name)
  })
  $('#tabBody').onclick=e=>{
@@ -3631,6 +3634,7 @@ try{
  const saved=JSON.parse(localStorage.getItem(localKey))
  if(saved&&typeof saved==='object'&&!Array.isArray(saved)){
   personal=saved
+  delete personal.youtube
   // A stale item must not prevent the other saved conditions from opening.
   for(const k of ['filters','recent','queries']){
    if(Array.isArray(saved[k]))personal[k]=saved[k].filter(x=>typeof x?.name==='string'&&typeof x.path==='string'&&x.path.startsWith('#'))
@@ -3639,60 +3643,6 @@ try{
  }
 }catch{}
 const savedList=k=>Array.isArray(personal[k])?personal[k]:[]
-const playbackModes=[
- ['external','YouTubeで開く','アプリまたは別タブで開きます。Premiumを使う場合は、契約したアカウントでYouTubeにログインしてください。'],
- ['standard','サイト内で再生（標準）','YouTubeの標準プレーヤーを使います。Cookieの設定によってはログイン状態が反映されず、広告が出る場合があります。'],
- ['private','サイト内で再生（プライバシー強化）','初期設定です。視聴内容はYouTubeのおすすめに反映されません。広告が出る場合があります。']
-]
-main.dataset.youtube=playbackModes.some(([key])=>key===personal.youtube)?personal.youtube:'private'
-function playbackName(){
- return {external:'YouTube',standard:'サイト内・標準'}[main.dataset.youtube]||'サイト内'
-}
-function playbackButton(){
- return '<button type="button" class="playbackButton" data-playback aria-haspopup="dialog">再生先<span>'+playbackName()+'</span><span aria-hidden="true">⌄</span></button>'
-}
-function offerPlayback(area){
- area.querySelectorAll('.playbackButton span:first-child').forEach(el=>el.textContent=playbackName())
- if(!area.querySelector('.ytClip')||area.querySelector('.playbackButton'))return
- const anchor=area.querySelector('#results,.clipDetail,.radioVideoList')
- const html='<div class="playbackTools">'+playbackButton()+'</div>'
- if(anchor&&anchor.parentElement===area)anchor.insertAdjacentHTML('beforebegin',html)
- else if(area===main)area.querySelector('h1')?.insertAdjacentHTML('afterend',html)
- else area.insertAdjacentHTML('afterbegin',html)
-}
-function choosePlayback(){
- if(document.querySelector('#playbackOptions'))return
- const dialog=document.createElement('dialog')
- dialog.id='playbackOptions'
- dialog.setAttribute('aria-labelledby','playbackTitle')
- dialog.innerHTML='<h2 id="playbackTitle">YouTubeの再生先</h2>'+
-  '<p>Premiumで広告が出るときは「YouTubeで開く」をお試しください。</p>'+
-  '<fieldset><legend>再生方法を選択</legend>'+playbackModes.map(([key,title,info])=>
-   '<label><input type="radio" name="youtubeMode" value="'+key+'"'+(main.dataset.youtube===key?' checked':'')+'><span><strong>'+esc(title)+'</strong><small>'+esc(info)+'</small></span></label>').join('')+'</fieldset>'+
-  '<p>このブラウザに保存します。'+(main.querySelector('.ytClip iframe')?'変更すると再生中の動画は閉じます。':'')+'</p>'+
-  '<div><button type="button" data-cancel>キャンセル</button><button type="button" data-save>決定</button></div>'
- document.body.append(dialog)
- const dismiss=()=>dialog.close()
- dialog.querySelector('[data-cancel]').onclick=dismiss
- dialog.querySelector('[data-save]').onclick=()=>{
-  const chosen=dialog.querySelector('input:checked')?.value
-  if(!playbackModes.some(([key])=>chosen===key)||chosen===main.dataset.youtube){dismiss();return}
-  const current=main.querySelector('.ytClip iframe')?.parentElement
-  dismiss()
-  current?.querySelector('button[data-play]')?.click()
-  personal.youtube=main.dataset.youtube=chosen
-  main.querySelectorAll('.playbackButton span:first-child').forEach(el=>el.textContent=playbackName())
-  if(current)(chosen==='external'?current.querySelector('a'):current.querySelector('button[data-play]'))?.focus({preventScroll:true})
-  if(persist())flash('再生先を「'+playbackName()+'」に変更しました')
- }
- dialog.onclose=()=>{window.removeEventListener('hashchange',dismiss);dialog.remove()}
- window.addEventListener('hashchange',dismiss)
- dialog.showModal()
- dialog.querySelector('input:checked').focus({preventScroll:true})
-}
-main.addEventListener('click',event=>{
- if(event.target.closest('button[data-playback]'))choosePlayback()
-})
 function persist(quiet=false){
  try{localStorage.setItem(localKey,JSON.stringify(personal));return true}
  catch{if(!quiet)flash('この端末に保存できないため、今回だけ反映します');return false}
@@ -3724,7 +3674,7 @@ function userLinks(k,limit=60){
 function account(){
 
  main.innerHTML='<a href="#home">← ホーム</a><h1>マイページ</h1><p class="muted">このブラウザだけに保存します。端末間の同期はありません。</p>'+
- '<section class="panel playbackPrefs"><div><h2>YouTubeの再生先</h2><p>Premiumで広告が出る場合は「YouTubeで開く」を選べます。</p></div>'+playbackButton()+'</section>'+
+
 
  [['filters','保存した検索条件'],['recent','最近見た項目'],['queries','検索履歴']].map(([k,t])=>'<section class="libraryShelf"><h2>'+t+'</h2>'+savedList(k).map((x,i)=>x.path.startsWith('#')?'<div><a href="'+esc(x.path)+'">'+esc(x.name)+'</a><button data-remove="'+k+'" data-index="'+i+'" aria-label="'+esc(x.name)+'を削除">削除</button></div>':'').join('')+(!savedList(k).length?'<p>まだありません</p>':'')+'</section>').join('')+
  '<label class="privacy"><input id="noHistory" type="checkbox" '+(personal.private?'checked':'')+'>閲覧・検索履歴を残さない</label><div class="quick"><button id="eraseHistory">閲覧・検索履歴を消す</button><button id="resetSort">並び順の記憶を解除</button></div>'
@@ -3760,7 +3710,7 @@ function provenance(){
  '<section class="panel"><h2>参考にしているサイト</h2>'+refs.map(([name,url,t])=>'<p>'+outside(url,name)+'<br><small>'+t+'</small></p>').join('')+'<p>公演と楽曲の分類は当サイト独自のものです。掲載情報には未確認の項目もあります。内容に違いがある場合は公式発表をご確認ください。</p><a href="#guidebook">集計ルールと使い方 →</a></section>'+
  '<section class="panel"><h2>資料と出典の扱い</h2><p><a href="#works">漫画・書籍・アニメ</a>では出版社の商品ページやWeb連載、アニメの公式サイトや各話の告知、公式4コマの掲載元にリンクしています。公開範囲や販売状況は各掲載先でご確認ください。</p><p>4コマの登場人物は、公式投稿や作品のほか、'+outside('https://shinycolors.wiki/wiki/4Koma_Manga','ShinyColors Wiki の4コマ一覧')+'も参考に、日本語名で整理しています。</p><p><a href="#articles">インタビュー資料</a>には掲載元と原文へのリンクを記載しています。見出しは内容を短くまとめたものです。掲載日とリンクを確認した日は別に表示しています。閲覧状況は掲載元で変わる場合があります。</p><p>資料のCSVにも掲載元と原文URLを収録しています。記事やデータを再利用する際は、各掲載元の利用条件をご確認ください。</p>'+outside('https://info.imas-db.jp/about/reffer/','アイマスDBの引用・転載・転用について')+'</section>'+
  '<section class="panel"><h2>アクセス解析・保存データ</h2><p>公開版では、許可した場合のみGoogle Analyticsを使ってページの種類ごとの利用状況を集計します。GoogleがCookieや端末情報を処理します。広告目的には使用しません。サイト内検索語や選択した人物名は計測項目に含めません。</p><p>閲覧履歴と保存した検索条件はブラウザ内に保存され、マイページで管理できます。</p>'+outside('https://policies.google.com/technologies/partner-sites?hl=ja','Googleによるデータの使用')+'<p id="gaSettings"></p></section>'+
- '<section class="panel"><h2>YouTubeの再生</h2><p>再生を押すとYouTubeに接続します。初期設定はプライバシー強化モードです。標準プレーヤーでの再生やYouTubeでの視聴には、GoogleのCookieやアカウントの設定が適用される場合があります。</p><p>サイト内でPremiumの特典が反映されない場合は「YouTubeで開く」を選んでください。再生先はマイページからも変更できます。</p><div class="playbackPrefs">'+playbackButton()+outside('https://support.google.com/youtube/answer/7437519?hl=ja','広告が出る場合のYouTubeヘルプ')+'</div></section>'+
+ '<section class="panel"><h2>YouTubeの再生</h2><p>再生を押すとYouTubeの標準プレーヤーが開きます。視聴にはYouTubeのアカウントやCookieの設定が適用される場合があります。</p><p>Premiumで広告が出る場合は、このサイトと同じブラウザで契約中のアカウントにログインしているか、YouTubeのCookieがブロックされていないかをご確認ください。</p><div>'+outside('https://support.google.com/youtube/answer/7437519?hl=ja','広告が出る場合のYouTubeヘルプ')+'</div></section>'+
  '<section class="panel"><h2>お問い合わせ</h2><p><a href="#report">記録の誤りを報告する →</a></p><p>掲載内容や権利についてのご連絡は運営者までお願いします。</p>'+outside('https://x.com/seinarish','X　@seinarish')+'</section>'
 }
 function feedback(p){
@@ -4085,7 +4035,7 @@ const originalDecorate=archive.decorate
 archive.decorate=()=>{
  originalDecorate();addPersonalTools();mobileTools()
  const k=main.dataset.page,site='SHINY COLORS LIVE DATABASE'
- if(['links','radio','program','album','video','event'].includes(k))offerPlayback(main)
+
  const name=labels[k]||({scope:'集計設定',mine:'マイページ',guidebook:'使い方',sources:'サイト情報・出典',report:'誤り報告',search:'横断検索',covers:'カバー・合同曲'})[k]
  const title=location.hash.split('?')[0].includes('/')&&labels[k]?main.querySelector('h1')?.textContent.trim():''
  document.title=[title,name,site].filter(Boolean).join('｜')
