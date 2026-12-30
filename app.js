@@ -750,25 +750,39 @@ function articleCSV(items){
 }
 function albumTrackSearch(a){
  const rows=[...document.querySelectorAll('#discTracks > .row')]
- const q=$('#trackQuery'),kind=$('#trackKind')
- const records=a.tracks.map(t=>({text:[t.title,t.singer,t.version,t.kind,...t.titles,...parts(t.singer).map(n=>nameReadings[n])].join(' ')}))
+ for(const btn of main.querySelectorAll('[data-disc-to]'))btn.onclick=()=>{
+  const section=document.getElementById(btn.dataset.discTo)
+  section.focus({preventScroll:true})
+  section.scrollIntoView({block:'start'})
+ }
+ const q=$('#trackQuery'),kind=$('#trackKind'),playable=$('#trackAudioOnly')
+ const records=a.tracks.map((t,i)=>({
+  playable:!!rows[i].querySelector('button[data-play]'),
+  text:[t.title,t.singer,t.version,t.kind,...t.titles.flatMap(n=>[n,...(byTitle.get(n)?.aliases||[])]),...parts(t.singer).map(n=>nameReadings[n])].join(' ')
+ }))
+ const count=records.filter(r=>r.playable).length
+ playable.hidden=!count||count===rows.length
+ let audioOnly=!playable.hidden&&!!history.state?.trackAudioOnly
  function draw(){
- let n=0
- rows.forEach((el,i)=>{
- const t=a.tracks[i]
- el.hidden=!!((kind.value&&(t.kind||'曲との対応未確認')!==kind.value)||!matchWords(records[i],q.value))
- if(!el.hidden)n++
- })
- $('#trackTotal').textContent=n+' / '+a.tracks.length+(a.project?'曲':'トラック')
- $('#discClear').hidden=!q.value&&!kind.value
- $('#discEmpty').hidden=n>0||!a.tracks.length
- remember({trackQuery:q.value,trackKind:kind.value})
+  let n=0
+  playable.setAttribute('aria-pressed',String(audioOnly))
+  rows.forEach((el,i)=>{
+   const t=a.tracks[i]
+   el.hidden=!!((kind.value&&(t.kind||'曲との対応未確認')!==kind.value)||
+    !matchWords(records[i],q.value)||(audioOnly&&!records[i].playable))
+   if(!el.hidden)n++
+   else el.querySelector('.ytClip button[aria-expanded="true"]')?.click()
+  })
+  $('#trackTotal').textContent=n+' / '+a.tracks.length+(a.project?'曲':'トラック')
+  $('#discClear').hidden=!q.value&&!kind.value&&!audioOnly
+  $('#discEmpty').hidden=n>0||!a.tracks.length
+  remember({trackQuery:q.value,trackKind:kind.value,trackAudioOnly:audioOnly})
  }
  q.value=window.history.state?.trackQuery||'';kind.value=window.history.state?.trackKind||''
- $('#discClear').onclick=()=>{q.value=kind.value='';draw();q.focus()}
+ playable.onclick=()=>{audioOnly=!audioOnly;draw()}
+ $('#discClear').onclick=()=>{q.value=kind.value='';audioOnly=false;draw();q.focus()}
  q.oninput=kind.onchange=draw;draw()
 }
-
 list.album=[]
 for(const [index,a] of db.discs.entries()){
  const count=a.project?a.tracks.length+'曲':[a.type==='その他のCD'?'':a.type,a.tracks.length+'トラック'+(a.partial?'掲載':'')].filter(Boolean).join(' ・ ')
@@ -855,7 +869,29 @@ function releaseSource(v){
  if(v.startsWith('https://idolmaster-official.jp/'))return 'アイマスポータル'
  return v.includes('/lzc-')?'Lantis（配信）':'Lantis'
 }
+// A release-specific label wins. For catalog audio, require the printed
+// track, edition and a single matching source. Never borrow a base song's
+// player for a solo, remix, medley or another vocal lineup.
+function trackSource(a,t){
+ if(t.media.length||a.project||t.titles.length!==1||!t.track)return ''
+ const s=byTitle.get(t.titles[0])
+ if(!s||!s.releaseAppearances.some(r=>r.disc===t.disc&&r.track===t.track&&r.kind===t.kind&&
+   (r.album===a.title||a.aliases.includes(r.album))&&norm(r.officialTrackTitle)===norm(t.title)))return ''
+ const variant=t.kind==='ユニット・別歌唱版'&&t.version.match(/^-(9|10|25|28) colors-$/i)
+ const title=norm(t.title),name=norm(s.title)
+ let label
+ if(t.kind==='通常版'&&title===name)label='公式音源'
+ else if(variant&&title===name+norm(t.version))label='公式音源 · '+variant[1]+'人Ver.'
+ else if(['Off Vocal','Game Size'].includes(t.kind)&&title===name+'('+norm(t.kind)+')')label=t.kind
+ else return ''
+ const originals=s.recordings.some(r=>r.album&&r.sortDate&&r.sortDate===a.sortDate&&norm(a.title).includes(norm(r.album).replace(/^アニメ/,'')))
+ if(!originals&&!variant&&!(t.kind==='Off Vocal'&&/^OFF VOCAL COLLECTION\b/i.test(a.shortTitle)))return ''
+ const hits=s.media.filter(([tag,v])=>(tag===label||tag===label+' · '+label)&&playerId(v))
+ return hits.length===1?hits[0][1]:''
+}
 function albumBody(a){
+ const unitVersion=t=>t.kind==='ユニット・別歌唱版'&&unitPalette[t.singer]&&norm(t.version)===norm(t.singer+'Ver.')
+ const allUnits=a.tracks.filter(t=>t.kind==='ユニット・別歌唱版').every(unitVersion)
  const related=list.album.filter(x=>a.related.includes(x.id))
  const bonusDisc=list.video.find(x=>products[+x.id].discId===a.id)
  const multiDisc=new Set(a.tracks.map(t=>t.disc||1)).size>1
@@ -864,7 +900,8 @@ function albumBody(a){
  // Retain the official index for search, speech and hover. A version
  // already printed below the title should not be printed twice.
  let display=t.title
- if(t.kind==='ソロ版'&&t.singer&&norm(t.version)===norm(t.singer+'Ver.')){
+ const namedVersion=(t.kind==='ソロ版'||t.kind==='ユニット・別歌唱版')&&t.singer&&norm(t.version)===norm(t.singer+'Ver.')
+ if(namedVersion){
   for(const suffix of ['（'+t.version+'）','('+t.version+')',' '+t.version]){
    if(display.endsWith(suffix)){display=display.slice(0,-suffix.length).trim()||t.title;break}
   }
@@ -876,23 +913,38 @@ function albumBody(a){
  const index=t.track?String(t.track).padStart(2,'0'):'♪'
  const number='<span class="discTrackNo">'+(multiDisc?'<small>DISC '+esc(t.disc||1)+'</small>':'')+'<b>'+esc(index)+'</b></span>'
  const version=t.version&&!norm(t.title).includes(norm(t.version))&&t.version!==t.kind?t.version:''
- const voice=parts(t.singer).map(n=>'<span>'+esc(n)+'</span>').join('')
- const tags=[t.kind||'曲との対応未確認',version].filter(Boolean).map(v=>'<small>'+esc(v)+'</small>').join('')
+ const voices=parts(t.singer)
+ const voice=voices.map(n=>{
+  const color=voices.length===1&&(db.idolColors[n]||unitPalette[n])
+  return '<span'+(color?' class="discVocal" style="--voice:'+esc(color)+'"':'')+'>'+esc(n)+'</span>'
+ }).join('')
+ const kind=unitVersion(t)?'ユニット版':t.kind
+ const kindTitle=kind!==t.kind?' title="'+esc(t.kind)+'"':''
+ const tags='<small'+kindTitle+'>'+esc(kind||'曲との対応未確認')+'</small>'+(version?'<small>'+esc(version)+'</small>':'')
  // Only omit an edition label already visible in the album heading. Keep
  // credits such as 「真乃参加の6人版」 for the other releases.
  const audio=t.media.length===1&&/^公式フル音源 · (?:ECHOES \d{2}|[^／·/]+盤)$/.test(t.media[0][0])
- const clips=t.media.map(([label,v])=>audio?player(v,'フル音源',t.title):player(v,label)).join('')
- return '<div class="row discTrack">'+number+'<div'+(audio?' class="trackAudio"':'')+'>'+title+'<div class="discCredit">'+tags+(voice?'<div>'+voice+'</div>':'')+'</div>'+(names.length>1?names.map(n=>link('song',n)).join(' ／ '):'')+clips+'</div></div>'
+ const source=trackSource(a,t)
+ const clips=source?player(source,'音源を再生',t.title):
+  t.media.map(([label,v])=>audio?player(v,'音源を再生',t.title+'（フル音源）'):player(v,label)).join('')
+ return '<div class="row discTrack">'+number+'<div'+(audio||source?' class="trackAudio" data-audio="'+(audio?'release':'song')+'"':'')+'>'+title+'<div class="discCredit">'+tags+(voice?'<div>'+voice+'</div>':'')+'</div>'+(names.length>1?names.map(n=>link('song',n)).join(' ／ '):'')+clips+'</div></div>'
  }).join('')
  const info=details(['商品情報',[a.product.catalogNumber,a.product.price,a.product.firstPress].filter(Boolean).join(' ／ ')],['公式分類',a.lantisCategories.join(' ／ ')],['掲載範囲',trackScope(a)])
  const refs=row('公式情報',a.official.map(v=>outside(v,releaseSource(v))).join(' ／ '))+
   (a.distribution?row('配信情報',outside(a.distribution,'OTOTOY')):'')+
   (bonusDisc?row('付属Blu-ray','<a href="'+href('video',bonusDisc)+'">'+esc(products[+bonusDisc.id].bonus.map(b=>b.event).join(' ／ '))+' ›</a>'):'')+
-  videos(a.media)+row('関連盤',related.map(x=>'<a href="'+href('album',x)+'">'+esc(x.name)+'</a>').join(' ／ '))
+  row('関連盤',related.map(x=>'<a href="'+href('album',x)+'">'+esc(x.name)+'</a>').join(' ／ '))
+ const featured=videos(a.media)
+ const heading=a.project?'企画の楽曲':'収録内容'
+ const summary=a.project||a.partial||a.secretTracks?'<p class="discScope">'+esc(trackScope(a))+'</p>':''
+ const more=info+refs
+ const jump=(label,to)=>'<button type="button" data-disc-to="'+to+'" aria-controls="'+to+'">'+esc(label)+'</button>'
  const kinds=unique(a.tracks.map(t=>t.kind||'曲との対応未確認'))
- const toolbar='<div class="tools attbar"><input type="search" id="trackQuery" aria-label="曲名・版名・歌唱者を検索" placeholder="曲名・版名・歌唱者を検索"><select id="trackKind" aria-label="音源の種類"'+(kinds.length<2?' hidden':'')+'><option value="">すべての音源</option>'+kinds.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></div>'
- return info+refs+'<h2>'+(a.project?'企画の楽曲':'収録内容')+'</h2>'+toolbar+
-  '<div class="discCount"><span id="trackTotal" role="status"></span><button id="discClear" type="button" hidden>絞り込みを解除</button></div><p id="discEmpty" hidden>条件に合う曲がありません。</p><div class="panel" id="discTracks">'+(tracks||'曲順・収録曲は未登録です。')+'</div>'
+ const toolbar='<div class="tools attbar discTools"><input type="search" id="trackQuery" aria-label="曲名・版名・歌唱者を検索" placeholder="曲名・歌唱者で検索"><select id="trackKind" aria-label="音源の種類"'+(kinds.length<2?' hidden':'')+'><option value="">すべての音源</option>'+kinds.map(t=>'<option value="'+esc(t)+'">'+esc(t==='ユニット・別歌唱版'&&allUnits?'ユニット版':t)+'</option>').join('')+'</select></div>'
+ return (featured?'<div class="discPreview">'+featured+'</div>':'')+
+  '<div class="discHeading"><h2 id="discList" tabindex="-1">'+heading+'</h2>'+(more?jump(a.project?'企画情報 ↓':'商品情報・出典 ↓','discRefs'):'')+'</div>'+summary+toolbar+
+  '<div class="discCount"><span id="trackTotal" role="status"></span><button id="trackAudioOnly" type="button" aria-pressed="false" hidden>音源あり</button><button id="discClear" type="button" hidden>絞り込みを解除</button></div><p id="discEmpty" hidden>条件に合う曲がありません。</p><div class="panel" id="discTracks">'+(tracks||'曲順・収録曲は未登録です。')+'</div>'+
+  (more?'<div class="discHeading"><h2 id="discRefs" tabindex="-1">'+(a.project?'企画情報':'商品情報・出典')+'</h2>'+jump(heading+'に戻る ↑','discList')+'</div><div class="panel discNotes">'+more+'</div>':'')
 }
 
 

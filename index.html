@@ -1928,7 +1928,8 @@ main .workPart .workPast{display:flex;align-items:center;justify-content:flex-en
  .workNumber{font-size:13px}
 }
 /* Track titles retain the printed version. The number and voice stay separate. */
-.discCount{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;color:var(--sub);font-size:14px}
+.discCount{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;color:var(--sub);font-size:14px}
+.discCount #trackTotal{margin-right:auto;white-space:nowrap}
 .discCount button{font-size:14px;min-height:40px;color:var(--ink);background:#e9f0f9}
 #discTracks{margin-top:0;padding-block:0;overflow:hidden}
 main #discTracks .discTrack.row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px;padding:15px 0}
@@ -1965,7 +1966,12 @@ main .dataScroll.creatorWorks{max-height:none}
  .discCredit>div{flex:auto}
 }
 .moreSongs{display:inline-flex;align-items:center;max-width:100%;min-height:44px;padding:8px 14px;border-radius:10px;color:#403199;background:#eae8fc;line-height:1.6;font-weight:600}
-.discCount[hidden],#trackKind[hidden]{display:none}
+.discCount[hidden],#trackKind[hidden],.discCount button[hidden]{display:none}
+.discCount #trackAudioOnly{border:1px solid #bdcde4;border-radius:9px;padding:6px 10px;background:white;color:#214b83;line-height:1.4}
+.discCount #trackAudioOnly[aria-pressed=true]{background:#214b83;color:white;border-color:#214b83}
+.discCount #trackAudioOnly[aria-pressed=true]:before{content:"✓ ";font-weight:700}
+.discCount #discClear{padding:5px;background:none;text-decoration:underline;text-underline-offset:3px;color:#214b83}
+.discCredit .discVocal:before{content:"";display:inline-block;width:.72em;height:.72em;margin-right:6px;border-radius:50%;background:var(--voice);box-shadow:inset 0 0 0 1px #12204222}
 .creatorWorks .vocalRole{display:block;font-size:13px;color:#485b78;padding-top:4px}
 main a.singerRef{border-inline-start:3px solid var(--unit,#95a3c2);color:#203b75;text-decoration:none;background:#f1f5fc}
 main a.singerRef:hover,main a.singerRef:focus-visible{text-decoration:underline;background:#e2eafb}
@@ -1987,6 +1993,26 @@ main .musicCard .pill{white-space:nowrap}
 .sideRoles .historyItem time{font-variant-numeric:tabular-nums}
 .sideRoles .historyItem>div{margin-top:4px;font-weight:600}
 /* Album track playback */
+main .discHeading{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:14px 0 6px}
+main .discHeading h2{font-size:18px;margin:0;scroll-margin-top:88px;line-height:1.45}
+main .discHeading button{font-size:14px;font-weight:600;min-height:42px;padding:6px 2px;background:none;color:#214b83}
+main .discHeading button:hover{text-decoration:underline}
+main .discScope{font-size:14px;margin:0 0 10px;line-height:1.6;color:#425671}
+main .panel.discNotes{padding-block:4px;margin:0}
+main .discNotes .row:last-child{border-bottom:none}
+main .discPreview .panel.media{padding:6px 14px;margin:10px 0 0}
+main .discPreview .panel.media .clip{padding:2px 0}
+main .discPreview .panel.media .mediaHeading{display:none}
+main .discPreview .panel.media .clip button[data-play]{min-height:46px;font-size:15px}
+main .discPreview .panel.media .clip button[data-play]:before{flex-basis:30px;height:30px}
+main .tools.discTools{margin:0 0 5px;gap:6px;padding:6px;align-items:center;position:static;display:flex}
+main .discTools #trackQuery,main .discTools #trackKind{min-width:0;width:auto;margin:0;min-height:44px;font-size:16px;line-height:1.5}
+main .discTools #trackQuery{flex:1 1 0;padding-inline:10px}
+main .discTools #trackKind{flex:0 1 auto;max-width:44%;padding-left:8px}
+@media(max-width:379px){
+ main .tools.discTools{flex-direction:column;align-items:stretch}
+ main .discTools #trackKind{max-width:100%}
+}
 main .publishedOn{white-space:nowrap;display:inline-block}
 main .mediaHeading .mediaCount{font-size:15px;font-weight:600;padding:0}
 main #discTracks .trackAudio .clip{margin-top:6px;padding:0;align-items:center;gap:0 12px}
@@ -1998,7 +2024,7 @@ main #discTracks .trackAudio button[data-play]:before{flex-basis:30px;height:30p
 }
 main .mediaHeading .flatTitle{margin:0}
 </style><main id="main"></main>
-<script src="data.js?v=862a963071"></script><script src="app.js?v=5a4f66f176"></script></html>
+<script src="data.js?v=750ac60682"></script><script src="app.js?v=0bb2a6926c"></script></html>
 
 
 
