@@ -923,11 +923,14 @@ function albumBody(a){
  const tags='<small'+kindTitle+'>'+esc(kind||'曲との対応未確認')+'</small>'+(version?'<small>'+esc(version)+'</small>':'')
  // Only omit an edition label already visible in the album heading. Keep
  // credits such as 「真乃参加の6人版」 for the other releases.
- const audio=t.media.length===1&&/^公式フル音源 · (?:ECHOES \d{2}|[^／·/]+盤)$/.test(t.media[0][0])
- const source=trackSource(a,t)
- const clips=source?player(source,'音源を再生',t.title):
-  t.media.map(([label,v])=>audio?player(v,'音源を再生',t.title+'（フル音源）'):player(v,label)).join('')
- return '<div class="row discTrack">'+number+'<div'+(audio||source?' class="trackAudio" data-audio="'+(audio?'release':'song')+'"':'')+'>'+title+'<div class="discCredit">'+tags+(voice?'<div>'+voice+'</div>':'')+'</div>'+(names.length>1?names.map(n=>link('song',n)).join(' ／ '):'')+clips+'</div></div>'
+ const label=t.media.length===1?t.media[0][0]:''
+ const full=/^公式フル音源 · (?:ECHOES \d{2}|[^／·/]+盤)$/.test(label)
+ const edition=label===t.kind&&['Game Size','Off Vocal'].includes(label)
+ const source=full||edition?t.media[0][1]:trackSource(a,t)
+ const audioType=full?'release':edition?'version':'song'
+ const clips=source?player(source,'音源を再生',t.title+(full?'（フル音源）':'')):
+  t.media.map(([name,v])=>player(v,name)).join('')
+ return '<div class="row discTrack">'+number+'<div'+(source?' class="trackAudio" data-audio="'+audioType+'"':'')+'>'+title+'<div class="discCredit">'+tags+(voice?'<div>'+voice+'</div>':'')+'</div>'+(names.length>1?names.map(n=>link('song',n)).join(' ／ '):'')+clips+'</div></div>'
  }).join('')
  const info=details(['商品情報',[a.product.catalogNumber,a.product.price,a.product.firstPress].filter(Boolean).join(' ／ ')],['公式分類',a.lantisCategories.join(' ／ ')],['掲載範囲',trackScope(a)])
  const refs=row('公式情報',a.official.map(v=>outside(v,releaseSource(v))).join(' ／ '))+
