@@ -937,21 +937,33 @@ function coverArchive(){
  &&(!f.rankCover||(f.rankCover==='カバーのみ'?[types[1],types[3],types[4]].includes(y.type):[types[0],types[5],types[7],types[8]].includes(y.type)))).map(y=>[y.e,y.day,y.s,y.r[3]+';'+y.p,y.r[5]||'',y.length])}
  function count(name){return (bySong.get(performanceKey(name))||[]).filter(included).length}
  const historyFor=name=>[...(bySong.get(performanceKey(name))||[])].sort((a,b)=>b.day.localeCompare(a.day))
+ function historySingers(x){
+  if(x.source)return creditLine(x.p,x.source,x.order)
+  const names=parts(x.p),units=parts(x.r[5])
+  const people=members=>members.map(singerName).join('、')
+  const line=(title,members)=>'<div class="showVoices"><strong>'+esc(title)+'</strong>（'+people(members)+'）</div>'
+  if(!names.length||!units.length||!units.every(n=>unitPalette[n]||n==='全員'||n==='全員歌唱'))return people(names)
+  if(units.length>1){
+   const groups=units.map(unit=>names.filter(n=>creditUnits.get(n.replace(/（先導）$/,''))===unit))
+   if(groups.every(g=>g.length)&&groups.flat().length===names.length)return groups.map((g,i)=>line(units[i],g)).join('')
+  }
+  return line(units.join('・'),names)
+ }
  function historyEntry(x){
  const clothes=parts(x.r[4])
  const assigned=clothes.length?costumeAssignments(x.r):null
  const outfits=clothes.length?'<section class="wornList"><strong>衣装'+(clothes.length>1?' ・ '+clothes.length+'着':'')+'</strong><div>'+clothes.map(name=>{
  const item=list.costume.find(c=>c.name===name)
  const title=item?'<a style="'+item.unitStyle+'" href="'+href('costume',item)+'">'+esc(wornName(x.r,name))+' <span>›</span></a>':'<span>'+esc(wornName(x.r,name))+'</span>'
- return '<div class="wearPiece">'+title+wearerLine([assigned.get(name)])+'</div>'
+  return '<div class="wearPiece">'+title+wearerLine([assigned.get(name)],'',false,false)+'</div>'
  }).join('')+'</div></section>':'' 
- const singers=parts(x.p)
- const credits=x.source?creditLine(x.p,x.source,x.order):singers.map(singerName).join('、')
+ const credits=historySingers(x)
+ const stripe=x.source?'':setCredit(x.r).style.replace('90deg','180deg')
  const intro=introLabel(x.version)
  const evidence=x.version?
   '<p class="versionNote">'+(intro?intro+'　':'')+esc(x.version)+'　'+outside(versionSource(x),x.report?'公演レポート':'演奏版の記録元')+'</p>':''
  const body=(x.r[2]!==baseName(x.r[2])?'<p class="versionNote">'+esc(x.r[2])+'</p>':'')+evidence+credits+stageRoleLine(x.r)
- return '<article class="songShow"><small>'+esc(x.day)+'　'+(x.billing?billingBadge(x.r):isExercise(x.r)?'準備運動':esc(x.type))+(isExercise(x.r)?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+outfits+'</article>'
+ return '<article class="songShow" style="'+stripe+'"><small>'+esc(x.day)+'　'+(x.billing?billingBadge(x.r):isExercise(x.r)?'準備運動':esc(x.type))+(isExercise(x.r)?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+outfits+'</article>'
  }
  function historyView(name,mode){
  const allRows=historyFor(name),own=allRows.filter(isOriginal),personal=allRows.filter(x=>x.billing===castLabel)
@@ -959,7 +971,9 @@ function coverArchive(){
  const rr=mode==='own'?own:mode==='personal'?personal:allRows
  return '<div class="quick vocalChoice"><button data-vocal="all" aria-pressed="'+(mode==='all')+'">すべて '+allRows.length+'</button><button data-vocal="own" aria-pressed="'+(mode==='own')+'">原曲メンバーだけ '+own.length+'</button>'+(personal.length?'<button data-vocal="personal" aria-pressed="'+(mode==='personal')+'">キャスト個人名義 '+personal.length+'</button>':'')+'</div>'+ 
  (mode==='own'?'<p class="muted">一部メンバーでの歌唱も含みます。全体曲はシャニマスのみの歌唱です。</p>':'')+
- annual(rr.map(x=>({day:x.day})),'表示中の履歴')+compactList(rr,historyEntry)
+ annual(rr.map(x=>({day:x.day})),'表示中の履歴')+
+ (rr.some(x=>x.r[4])?'<p class="muted">着用者は歌唱者と衣装の記録から推定しています。'+(rr.some(x=>x.r[4]&&isFiveHalf(x.e))?'5.5周年はユニット別の割り当てを使っています。':'')+'</p>':'')+
+ compactList(rr,historyEntry)
  }
  function versionSource(x){return x.version?x.report||x.source||'https://music765plus.com/オープンデータ':''}
  return {page,scope,scopeLabel,sizeCounts,lengthOf,introOf,conflicts,included,standard,billingBadge,bind,isOriginal,originalCredit,event,rows,ranking,count,historyView,historyFor,guestShow,eventLink,analysisSets}

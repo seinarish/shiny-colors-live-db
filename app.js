@@ -322,9 +322,21 @@ function indexHistories(){
   for(const name of people)if(idolNames.has(name))bucket(idolSung,name,x)
  }
  list.live.sort((a,b)=>b.day.localeCompare(a.day))
- for(const [n,series,unit,t] of db.clothes){
+ // These are display groups for live-only records. Keep the exact outfit
+ // names for links and per-song assignments, including live T arrangements.
+ const stageLines=new Map([
+  ['ブランド合同',['スタマス衣装','スターリー・フューチャーズ','セレステラユニゾン']],
+  ['ライブT・ジャージ',['KENPROCK Festival 2024 Tシャツ','ライブT(アレンジver.)','ライブジャージ','ライブジャージ(アレンジver.)']],
+  ['制服・私服',['学校指定制服','斑鳩 ルカ 私服','櫻木真乃 制服']],
+  ['キャスト個人衣装',['個人衣装','個人アーティスト衣装']],
+  ['企画・コラボ衣装',['「繚乱！ビクトリーロード」専用衣装','ジャスティスV Tシャツ','デビ太郎ルームウェア','ホイップオブザバースデイ+']],
+  ['シャニソン共通',['バスクオンシャイニー']]
+ ].flatMap(([line,names])=>names.map(name=>[name,line])))
+ for(const [n,sourceLine,unit,t] of db.clothes){
+  const series=sourceLine==='その他の着用衣装'?stageLines.get(n)||sourceLine:
+   sourceLine==='その他'?({xR:'XRライブ',enza:'enza共通',アニメ:'アニメ',ライブ限定:'ライブ限定'}[t]||sourceLine):sourceLine
   const x=addHistory('costume',n,t||'未分類',[series,unit].filter(Boolean).join(' ／ '),worn.get(n)||[])
-  x.unit=unit||'未分類';x.line=series||'未分類'
+  x.unit=unit;x.line=series||'未分類'
   const personal=x.line==='マイコレ'&&db.idolColors[x.unit]
   x.unitStyle=personal?'--unit:'+personal+';--stripe:'+personal:unitStyle([x.unit])
  }
@@ -1949,7 +1961,7 @@ function costumeAssignments(row){
  }
  return byOutfit
 }
-function wearerLine(entries,selected='',expand=false){
+function wearerLine(entries,selected='',expand=false,showMethod=true){
  const names=unique(entries.flatMap(e=>e.names)).sort((a,b)=>Number(b===selected)-Number(a===selected)||personPositions.get(a)-personPositions.get(b))
  const unknown=entries.filter(e=>!e.names.length).length
  if(!names.length)return '<span class="wearNames">着用者未特定</span>'
@@ -1969,7 +1981,7 @@ function wearerLine(entries,selected='',expand=false){
   return target?'<a href="'+target+'"'+attr+'>'+label+'</a>':'<span'+attr+'>'+label+'</span>'
  }).join('')
  const extra=names.length-limit
- return '<span class="wearNames"><span class="wearLabel">着用者（'+methods.join('・')+'）</span>'+tags+
+ return '<span class="wearNames"><span class="wearLabel">着用者'+(showMethod?'（'+methods.join('・')+'）':'')+'</span>'+tags+
  (extra?'<button type="button" data-more-wearers="'+extra+'" aria-expanded="false">ほか'+extra+'名 ＋</button>':'')+
  (unknown?'<span>未特定 '+unknown+'件</span>':'')+'</span>'
 }
