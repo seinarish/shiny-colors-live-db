@@ -3,7 +3,7 @@
 <title>SHINY COLORS LIVE DATABASE</title>
 <meta name="description" content="シャニマスの楽曲、公演、セットリスト、歌唱・出演履歴を探せる非公式ファンサイトです。">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://www.youtube.com/embed/; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://raw.githubusercontent.com/seinarish/shiny-colors-live-db/official-feed/feed.json https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://www.youtube.com/embed/; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="SHINY COLORS LIVE DATABASE">
@@ -2107,8 +2107,46 @@ main .jointSwitch button[aria-pressed=true]{background:white;color:#3836a3;box-s
  .jointMatrix th a{line-break:strict;word-break:keep-all}
  .jointGames .jointMatrix .gameType{padding:3px 4px;font-size:clamp(12px,3.5vw,14px)}
 }
+
+.officialNews{margin:12px 0 0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;color:var(--ink)}
+.officialNews summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:12px 17px;min-height:48px}
+.officialNews summary::-webkit-details-marker{display:none}
+.officialNews summary:focus-visible{outline-offset:-3px}
+.officialNews summary:hover,.officialNews[open] summary{background:#f7f8ff}
+.officialNews summary strong{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.officialNews summary strong:before{content:"";width:7px;height:7px;border-radius:50%;background:#3767d6;box-shadow:0 0 0 3px #e2eaff}
+.officialNews .onPreview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;color:#435375}
+.officialNews .onOpen{display:flex;align-items:center;gap:9px;white-space:nowrap;color:#4056aa;font-weight:650;font-size:13px}
+.officialNews .onOpen:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-3px 1px 0}
+.officialNews[open] .onOpen:after{transform:rotate(225deg);margin-top:3px}
+.officialNews time{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.officialNews .onTabs{display:flex;flex-wrap:wrap;gap:5px;padding:12px 16px}
+.officialNews button{min-height:34px;background:white;padding:5px 11px;color:#40517a;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.officialNews button[aria-pressed=true]{background:#334d98;border-color:#334d98;color:white}
+.officialNews button:hover:not([aria-pressed=true]){background:#eef2ff}
+.officialNews .onList a{display:grid;align-items:center;grid-template-columns:82px 115px 1fr 16px;gap:10px;border-top:1px solid #edf0f7;color:#213051;padding:11px 16px;font-weight:500;line-height:1.6}
+.officialNews .onList a:after{content:"↗";color:#6377a5}
+.officialNews .onList a:hover{background:#f7f9fe;color:#374ab0;text-decoration:none}
+.officialNews .onSource{font-size:12px;line-height:1.5;font-weight:600;padding:3px 6px;border-radius:6px;color:#3d4fb1;background:#eff1ff;justify-self:start}
+.officialNews .onSource[data-kind=comics]{background:#f8edf7;color:#884a82}
+.officialNews .onSource[data-kind=releases]{background:#e6f5ff;color:#01668a}
+.officialNews .onSource[data-kind=video]{background:#fff0ec;color:#9c4736}
+.officialNews .onTitle{overflow-wrap:anywhere}
+.officialNews .onNote{margin:0;background:#f7f9fc;color:#5a6781;font-size:12px;line-height:1.7;padding:11px 16px}
+.officialNews .onMore{margin:8px 16px 14px}
+.officialNews .onMore[hidden]{display:none}
+@media(max-width:640px){
+ .officialNews summary{display:grid;gap:4px 9px;padding:10px 12px;grid-template-columns:auto 1fr auto}
+ .officialNews .onPreview{grid-column:1/-1;grid-row:2;font-size:13px}
+ .officialNews .onTabs{padding:10px;gap:4px}
+ .officialNews button{padding-inline:8px;font-size:12px}
+ .officialNews .onList a{padding:11px 12px;grid-template-columns:auto 1fr auto;gap:4px 8px}
+ .officialNews .onList a:after{grid-column:3;grid-row:1}
+ .officialNews .onTitle{grid-column:1/-1}
+}
+
 </style><main id="main"></main>
-<script src="data.js?v=646a93825e"></script><script src="app.js?v=7859ef3052"></script></html>
+<script src="data.js?v=646a93825e"></script><script src="app.js?v=7f7e068ff4"></script></html>
 
 
 

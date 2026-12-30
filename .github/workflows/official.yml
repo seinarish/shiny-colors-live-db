@@ -1,0 +1,52 @@
+name: Update official Shiny Colors listings
+on:
+  schedule:
+    - cron: '23 10,22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/official.yml'
+      - '.github/public_updates/**'
+permissions:
+  contents: write
+concurrency:
+  group: official-feed
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'seinarish/shiny-colors-live-db' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Read reviewed collectors
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/public_updates
+          sparse-checkout-cone-mode: false
+      - name: Read previous successful feed
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: official-feed
+          path: previous
+          persist-credentials: false
+      - name: Check the public source parsers
+        working-directory: .github/public_updates
+        run: python3 -B -m unittest discover -s tests
+      - name: Read public listings and validate merged results
+        run: python3 -B .github/public_updates/refresh.py previous/feed.json
+      - name: Persist only the feed, with a check against concurrent changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git -C previous diff --quiet -- feed.json; then
+            echo 'No data or check-date changes.'
+            exit 0
+          fi
+          sha=$(git -C previous rev-parse HEAD:feed.json)
+          jq -n --arg sha "$sha" --rawfile body previous/feed.json \
+            '{branch:"official-feed",message:"Refresh official listings and verification dates",sha:$sha,content:($body|@base64)}' |
+            gh api --method PUT repos/seinarish/shiny-colors-live-db/contents/feed.json --input - --silent

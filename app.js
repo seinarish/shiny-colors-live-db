@@ -1342,6 +1342,7 @@ function home(){
  '<div class="routes">'+[['attendance','参加履歴'],['covers','カバー・合同曲'],['rank','ランキング'],['radio','シャニラジ']].map(([k,t])=>navLink(k,t)).join('')+'</div>'+
  '<div class="homeSections">'+sections.map(([t,keys])=>'<section><h2>'+t+'</h2><div class="tiles">'+keys.split(' ').map(k=>'<a class="tile" href="#'+k+'" style="'+colors[k]+'"><i>'+icon(k)+'</i><div><b>'+labels[k]+'</b><small>'+hint[k]+'</small></div><em>'+count(k)+({prism:'枠',creator:'人',venue:'会場'}[k]||'件')+'</em>'+icon('next')+'</a>').join('')+'</div></section>').join('')+'</div>'+
  '<h2 class="programTitle">生配信の予定・記録<a href="#program">すべて見る '+icon('next')+'</a></h2><div class="airList">'+list.program.filter(x=>x.stream).slice(0,3).map(x=>broadcast('program',x)).join('')+'</div><p class="muted">更新日　'+esc(db.asOf.slice(0,10))+'</p>'
+ mountOfficialListings(main)
  if(matchMedia('(max-width:365px)').matches)$('.homeTop input').placeholder='楽曲・公演などを検索'
  const pages=recentPages()
  const items=personal.private?'':userLinks('recent',4)
@@ -4344,3 +4345,117 @@ if(location.search==='?metrics'&&window.parent!==window){
 
 
 
+
+;
+// Read the public metadata as JSON only. Never send search, account or local data.
+function mountOfficialListings(homeRoot) {
+  const anchor = homeRoot.querySelector('.homeCards + .routes');
+  if (!anchor) return;
+  const feedUrl = 'https://raw.githubusercontent.com/seinarish/shiny-colors-live-db/official-feed/feed.json';
+  const baseline = {"sources":{"music":{"checked":"2026-12-30","items":[{"date":"2026-12-21","title":"「THE IDOLM@STER SHINY COLORS SOLO COLLECTION -shiny, the first REFRAC7IONS ” Still blue “-」事後物販決定！","url":"https://shinycolors.lantis.jp/extra/261221_1/"},{"date":"2026-12-20","title":"「THE IDOLM@STER SHINY COLORS Monad / EN」INDEX・ジャケットデザイン・店舗特典デザイン解禁！","url":"https://shinycolors.lantis.jp/extra/261220_1/"},{"date":"2026-12-18","title":"「THE IDOLM@STER SHINY COLORS Song for Prism」PJ:REFRAC7IONS ジャケットアイテムコレクション通販実施決定！","url":"https://shinycolors.lantis.jp/goods/261218_1/"},{"date":"2026-12-14","title":"「シャニマス MONTHLY RECOMMEND PLAYLIST」公開！","url":"https://shinycolors.lantis.jp/extra/261214_1/"},{"date":"2026-12-10","title":"「THE IDOLM@STER SHINY COLORS ニューシングル」特典内容決定！","url":"https://shinycolors.lantis.jp/extra/261210_1/"},{"date":"2026-12-03","title":"「shiny, the first REFRAC7IONS“ Still blue ”」CD/Blu-ray物販特典情報、特典デザインが解禁！","url":"https://shinycolors.lantis.jp/extra/261203_2/"},{"date":"2026-10-23","title":"「THE IDOLM@STER SHINY COLORS Song for Prism Tokyo自由系*ガール / My time」発売記念イベント 会場物販のお知らせ","url":"https://shinycolors.lantis.jp/goods/261023_3/"},{"date":"2026-10-23","title":"「THE IDOLM@STER SHINY COLORS Song for Prism Ring Ring Ringの魔法 / 街角メランコリー」発売記念イベント 会場物販のお知らせ","url":"https://shinycolors.lantis.jp/goods/261023_2/"},{"date":"2026-06-23","title":"「THE IDOLM@STER SHINY COLORS Song for Prism Tokyo自由系*ガール / My time」発売記念イベントの開催が決定！ ※2026/8/31更新","url":"https://shinycolors.lantis.jp/event/260623_1/"},{"date":"2026-05-15","title":"「THE IDOLM@STER SHINY COLORS Song for Prism 散花-sanka- / 紅花-benibana-」発売記念イベントの開催が決定！","url":"https://shinycolors.lantis.jp/event/260515_1/"},{"date":"2026-04-29","title":"「THE IDOLM@STER SHINY COLORS Song for Prism Ring Ring Ringの魔法 / 街角メランコリー」発売記念イベントの開催が決定！","url":"https://shinycolors.lantis.jp/event/260429_1/"},{"date":"2026-03-12","title":"「THE IDOLM@STER SHINY COLORS Song for Prism SUPER DUPER DREAMER / BEAST MODE」発売記念イベントの開催が決定！","url":"https://shinycolors.lantis.jp/event/260312_1/"},{"date":"2026-02-13","title":"「THE IDOLM@STER SHINY COLORS Song for Prism ボーダーレス・ノンストレス / Oh Yeah!!」発売記念イベントの開催が決定！","url":"https://shinycolors.lantis.jp/event/260213_1/"}]},"releases":{"checked":"2026-12-30","items":[{"date":"2027-01-27","title":"THE IDOLM@STER SHINY COLORS Monad / EN","url":"https://shinycolors.lantis.jp/releaseinfo/lacm-24871/"},{"date":"2026-12-23","title":"THE IDOLM@STER SHINY COLORS Song for Prism OVERLAY OF HOPES / 泡沫に染まる","url":"https://shinycolors.lantis.jp/releaseinfo/laca-25318/"},{"date":"2026-12-19","title":"THE IDOLM@STER SHINY COLORS SOLO COLLECTION -shiny, the first REFRAC7IONS ” Still blue “","url":"https://shinycolors.lantis.jp/releaseinfo/lacz-10388_9/"},{"date":"2026-09-26","title":"THE IDOLM@STER SHINY COLORS SOLO COLLECTION 283 PRODUCTION Solo Live Collection -Master ShowPiece-","url":"https://shinycolors.lantis.jp/releaseinfo/lacz-10374/"},{"date":"2026-09-16","title":"THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS -Sol-","url":"https://shinycolors.lantis.jp/releaseinfo/laca-25303/"},{"date":"2026-09-16","title":"THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS -Luna-","url":"https://shinycolors.lantis.jp/releaseinfo/laca-25302/"},{"date":"2026-09-16","title":"THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS -Stella-","url":"https://shinycolors.lantis.jp/releaseinfo/laca-25301/"},{"date":"2026-07-01","title":"THE IDOLM@STER SHINY COLORS Song for Prism Tokyo自由系*ガール / My time","url":"https://shinycolors.lantis.jp/releaseinfo/lacm-24827/"},{"date":"2026-06-03","title":"THE IDOLM@STER SHINY COLORS Song for Prism 散花-sanka- / 紅花-benibana-","url":"https://shinycolors.lantis.jp/releaseinfo/lacm-24826/"},{"date":"2026-04-29","title":"THE IDOLM@STER SHINY COLORS Song for Prism Ring Ring Ringの魔法 / 街角メランコリー","url":"https://shinycolors.lantis.jp/releaseinfo/lacm-24825/"}]},"sunday":{"checked":"2026-12-30","items":[{"date":"2026-12-19","title":"事務的光空記録 第25話 Let Down①","url":"https://www.sunday-webry.com/episode/12207421984673939271"},{"date":"2026-10-03","title":"事務的光空記録 おまけ漫画","url":"https://www.sunday-webry.com/episode/12207421984322829217"},{"date":"2026-02-14","title":"事務的光空記録 バレンタイン特別編","url":"https://www.sunday-webry.com/episode/12207421983383915324"},{"date":"2025-12-27","title":"事務的光空記録 Extra page #6","url":"https://www.sunday-webry.com/episode/2551460909968392623"},{"date":"2025-11-29","title":"事務的光空記録 休載イラスト","url":"https://www.sunday-webry.com/episode/2551460909870414295"},{"date":"2025-11-15","title":"事務的光空記録 第17話 Resonance+④","url":"https://www.sunday-webry.com/episode/2551460909818602083"},{"date":"2025-10-25","title":"事務的光空記録 第17話 Resonance+③","url":"https://www.sunday-webry.com/episode/2551460909740504719"},{"date":"2025-10-11","title":"事務的光空記録 第17話 Resonance+②","url":"https://www.sunday-webry.com/episode/2551460909687388974"},{"date":"2025-09-27","title":"事務的光空記録 第17話 Resonance+①","url":"https://www.sunday-webry.com/episode/2551460909633655289"},{"date":"2025-09-13","title":"事務的光空記録 第16.5話 Vapour Trail (後編)","url":"https://www.sunday-webry.com/episode/2551460909575708726"},{"date":"2025-08-30","title":"事務的光空記録 第16.5話 Vapour Trail (前編)","url":"https://www.sunday-webry.com/episode/2551460909518424174"},{"date":"2025-08-09","title":"事務的光空記録 Extra page #5","url":"https://www.sunday-webry.com/episode/2550912966077127920"},{"date":"2025-07-19","title":"事務的光空記録 第16話 Kids (後編)","url":"https://www.sunday-webry.com/episode/2550912965988100129"},{"date":"2025-07-05","title":"事務的光空記録 第16話 Kids (前編)","url":"https://www.sunday-webry.com/episode/2550912965928182217"},{"date":"2025-06-21","title":"事務的光空記録 第15話 Come and Get Your Love (後編)","url":"https://www.sunday-webry.com/episode/2550912965863115654"},{"date":"2025-06-07","title":"事務的光空記録 第15話 Come and Get Your Love (前編)","url":"https://www.sunday-webry.com/episode/2550912965799942200"},{"date":"2025-05-24","title":"事務的光空記録 特別編 【deco;re:memorie】-another","url":"https://www.sunday-webry.com/episode/2550912965740232675"},{"date":"2025-05-10","title":"事務的光空記録 第14話 Light My Fire (後編)","url":"https://www.sunday-webry.com/episode/2550912965675914973"},{"date":"2025-04-12","title":"事務的光空記録 第14話 Light My Fire (前編)","url":"https://www.sunday-webry.com/episode/2550912965547635962"},{"date":"2025-03-29","title":"事務的光空記録 第13話 Only If for a Night (後編)","url":"https://www.sunday-webry.com/episode/2550912965485468113"},{"date":"2025-03-15","title":"事務的光空記録 第13話 Only If for a Night (前編)","url":"https://www.sunday-webry.com/episode/2550912965420124776"},{"date":"2025-02-15","title":"事務的光空記録 第12話 Somebody To Love (後編)","url":"https://www.sunday-webry.com/episode/2550912965289483877"},{"date":"2025-02-01","title":"事務的光空記録 第12話 Somebody To Love (前編)","url":"https://www.sunday-webry.com/episode/2550912965223937204"},{"date":"2025-01-18","title":"事務的光空記録 第11話 Champagne Supernova (後編)","url":"https://www.sunday-webry.com/episode/2550912965158068606"},{"date":"2024-12-28","title":"事務的光空記録 Extra page #4","url":"https://www.sunday-webry.com/episode/2550912965069058108"},{"date":"2024-12-14","title":"事務的光空記録 第11話 Champagne Supernova (前編)","url":"https://www.sunday-webry.com/episode/2550912965011422593"},{"date":"2024-11-30","title":"事務的光空記録 第10話 Girls Just Want to Have Fun. (後編)","url":"https://www.sunday-webry.com/episode/2550912964953145223"},{"date":"2024-11-16","title":"事務的光空記録 第10話 Girls Just Want to Have Fun. (前編)","url":"https://www.sunday-webry.com/episode/2550912964893591920"},{"date":"2024-11-02","title":"事務的光空記録 Extra page #3","url":"https://www.sunday-webry.com/episode/2550912964832659281"},{"date":"2024-10-19","title":"事務的光空記録 第9.5話 Island in the Sun","url":"https://www.sunday-webry.com/episode/2550912964773394965"},{"date":"2024-09-28","title":"事務的光空記録 第9話 This Must Be The Place (後編)","url":"https://www.sunday-webry.com/episode/2550912964680963091"},{"date":"2024-09-14","title":"事務的光空記録 第9話 This Must Be The Place (中編)","url":"https://www.sunday-webry.com/episode/2550912964620047891"},{"date":"2024-08-24","title":"事務的光空記録 第9話 This Must Be The Place (前編)","url":"https://www.sunday-webry.com/episode/2550912964523682900"},{"date":"2024-07-27","title":"事務的光空記録 第8話 Ballet Mécanique (後編)","url":"https://www.sunday-webry.com/episode/2550689798888538347"},{"date":"2024-07-13","title":"事務的光空記録 第8話 Ballet Mécanique (中編)","url":"https://www.sunday-webry.com/episode/2550689798827793440"},{"date":"2024-07-06","title":"事務的光空記録 Extra page #2","url":"https://www.sunday-webry.com/episode/2550689798793910959"},{"date":"2024-06-29","title":"事務的光空記録 次にくるマンガ大賞PR","url":"https://www.sunday-webry.com/episode/2550689798768001187"},{"date":"2024-06-22","title":"事務的光空記録 第8話 Ballet Mécanique (前編)","url":"https://www.sunday-webry.com/episode/2550689798733464255"},{"date":"2024-06-08","title":"事務的光空記録 第7話 Anthems for a Sixteen Year-Old Girl. (後編)","url":"https://www.sunday-webry.com/episode/2550689798677166388"},{"date":"2024-05-25","title":"事務的光空記録 第7話 Anthems for a Sixteen Year-Old Girl. (前編)","url":"https://www.sunday-webry.com/episode/2550689798615944046"}]},"video":{"checked":"2026-12-30","items":[{"date":"2026-12-26","title":"【まったりHBTK】#414 よりミニボイスドラマ「サプライズ」【アイドルマスター】","url":"https://www.youtube.com/watch?v=kMBgo0CpV_k"},{"date":"2026-12-25","title":"【まったりHBTK】あなたの脳内に～～✨📻️毎週火曜23時 📢｜出演は幸村恵理さん！前川涼子さん！【アイドルマスター】","url":"https://www.youtube.com/watch?v=4GNw55Hv5G8"}]},"walker":{"checked":"2026-12-30","items":[{"date":"2026-12-29","title":"コヒーレントライト 第30話 見上げた空【後編】","url":"https://comic-walker.com/detail/KC_005662_S/episodes/KC_0056620004100041_E?co=true&episodeType=latest"},{"date":"2026-12-08","title":"コヒーレントライト 第30話 見上げた空【前編】","url":"https://comic-walker.com/detail/KC_005662_S/episodes/KC_0056620004100011_E?co=true&episodeType=latest"},{"date":"2026-08-25","title":"コヒーレントライト コミックス第5巻発売記念イラスト","url":"https://comic-walker.com/detail/KC_005662_S/episodes/KC_0056620003700011_E?co=true&episodeType=latest"},{"date":"2026-05-26","title":"コヒーレントライト 特別イラスト","url":"https://comic-walker.com/detail/KC_005662_S/episodes/KC_0056620003400011_E?co=true&episodeType=latest"},{"date":"2024-09-30","title":"コヒーレントライト 第1話 Straylight","url":"https://comic-walker.com/detail/KC_005662_S/episodes/KC_0056620000100011_E?co=true&episodeType=latest"}]}},"version":1};
+  const sources = {
+    music: ['音楽ニュース', /^https:\/\/shinycolors\.lantis\.jp\/(?:event|extra|goods)\/\d{6}_\d+\/$/],
+    video: ['公式動画', /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/],
+    sunday: ['サンデーうぇぶり', /^https:\/\/www\.sunday-webry\.com\/episode\/\d{18,20}$/],
+    walker: ['カドコミ', /^https:\/\/comic-walker\.com\/detail\/KC_005662_S\/episodes\/KC_005662\d{10}_E\?co=true&episodeType=latest$/],
+    releases: ['発売情報', /^https:\/\/shinycolors\.lantis\.jp\/releaseinfo\/[A-Za-z0-9_-]+\/$/]
+  };
+  const group = k => ['walker','sunday'].includes(k) ? 'comics' : k;
+  const localDay = () => new Date(Date.now()+32400000).toISOString().slice(0,10);
+  const day = s => typeof s==='string' && /^20\d\d-\d\d-\d\d$/.test(s) &&
+    Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+  function valid(data) {
+    return data?.version===1 && data.sources && Object.keys(sources).every(k=>{
+      const s=data.sources[k];
+      return s && day(s.checked) && Array.isArray(s.items) && s.items.length>0 && s.items.length<=40 &&
+        s.items.every(x=>day(x.date) && typeof x.url==='string' && sources[k][1].test(x.url) &&
+          typeof x.title==='string' && x.title.length>0 && x.title.length<=300 &&
+          !/[<>\x00-\x1f\u202a-\u202e\u2066-\u2069]/.test(x.title));
+    });
+  }
+  const make=(tag,cls,text)=>{
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(text!=null)el.textContent=text;
+    return el;
+  };
+  const box=make('details','officialNews'), top=make('summary');
+  const preview=make('span','onPreview'), dateText=make('time','onDate');
+  const label=make('span','onOpen','一覧');
+  top.append(make('strong','','公式の新着'),dateText,preview,label);
+  const tabs=make('div','onTabs'), list=make('div','onList');
+  const note=make('p','onNote'), more=make('button','onMore','さらに表示');
+  more.type='button';
+  box.append(top,tabs,list,more,note);
+  anchor.after(box);
+  let feed=baseline, type='all', limit=6, fallback=false;
+  for(const [k,title] of [['all','すべて'],['music','音楽ニュース'],['releases','発売情報'],['video','公式動画'],['comics','連載']]){
+    const button=make('button','',title);
+    button.type='button';
+    button.dataset.filter=k;
+    button.onclick=()=>{type=k;limit=6;draw()};
+    tabs.append(button);
+  }
+  function draw(){
+    const rows=Object.keys(sources).flatMap(key=>feed.sources[key].items.map(x=>({...x,key})));
+    const now=localDay();
+    rows.sort((a,b)=>b.date.localeCompare(a.date,'en'));
+    const newest=rows.find(x=>x.date<=now)||rows[0];
+    dateText.textContent=newest.date.slice(5).replace('-','/');
+    dateText.dateTime=newest.date;
+    preview.textContent=newest.title;
+    for(const btn of tabs.children) btn.setAttribute('aria-pressed',String(btn.dataset.filter===type));
+    const show=rows.filter(x=>type==='all'||group(x.key)===type);
+    // Nearest upcoming dates first, followed by recent records.
+    const sorted=[...show.filter(x=>x.date>now).reverse(), ...show.filter(x=>x.date<=now)];
+    list.replaceChildren();
+    sorted.slice(0,limit).forEach(row=>{
+      const link=make('a'),stamp=make('time','',row.date.replaceAll('-','/'));
+      link.href=row.url;
+      link.rel='noopener noreferrer';
+      stamp.dateTime=row.date;
+      const category=make('span','onSource',sources[row.key][0]);
+      category.dataset.kind=group(row.key);
+      link.append(stamp,category,make('span','onTitle',row.title));
+      list.append(link);
+    });
+    more.hidden=sorted.length<=limit;
+    const groups=Object.keys(sources).filter(k=>type==='all'||group(k)===type);
+    const oldest=groups.map(k=>feed.sources[k].checked).sort()[0];
+    const old=groups.filter(k=>Date.parse(now)-Date.parse(feed.sources[k].checked)>2*86400000);
+    note.textContent=(fallback?'通信できないため保存済みの内容を表示しています。 ':'')+
+      (old.length?'最終確認が3日以上前の情報源があります。 ':'')+
+      '公式サイトから自動取得。発売情報は発売日、ほかは掲載日・更新日です。登録済みの集計には含みません。';
+    note.title=groups.map(k=>sources[k][0]+'　'+feed.sources[k].checked).join('\n');
+    if(old.length)note.textContent+=' '+old.map(k=>sources[k][0]+' '+feed.sources[k].checked).join('・');
+    else note.textContent+=' '+oldest.replaceAll('-','/')+' 確認';
+  }
+  more.onclick=()=>{limit+=10;draw()};
+  box.ontoggle=()=>{label.textContent=box.open?'閉じる':'一覧'};
+  if(new URLSearchParams(location.hash.split('?')[1]).get('official')==='1')box.open=true;
+  draw();
+  async function load(){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),8500);
+    try {
+      const res=await fetch(feedUrl,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal});
+      if(!res.ok)throw Error('Feed unavailable');
+      const text=await res.text();
+      if(text.length>500000)throw Error('Unexpected size');
+      const remote=JSON.parse(text);
+      if(!valid(remote))throw Error('Invalid listing');
+      return remote;
+    } finally {clearTimeout(timer)}
+  }
+  const cache=mountOfficialListings;
+  if(!cache.pending||Date.now()-cache.start>900000){
+    cache.start=Date.now();
+    cache.pending=load().then(data=>{cache.last=data;return data}).catch(()=>null);
+  }
+  cache.pending.then(data=>{
+    if(!box.isConnected)return;
+    fallback=!data;
+    feed=data||cache.last||baseline;
+    draw();
+  });
+}
