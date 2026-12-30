@@ -1303,6 +1303,23 @@ main .streamRow .airFoot{border:0;margin:0;padding:0;flex-wrap:wrap}
 main .streamRow .airTags{margin:0}
 main .streamNote{margin:8px 0 0;color:#445977;font-size:14px;line-height:1.65}
 main .airItem .streamNote{border-left:3px solid #64b9bb;padding:5px 0 5px 10px}
+main .clipBadge,main .videoEpisode,main .clipIndex{display:inline-flex;align-items:center;color:#075c64;font-weight:600;font-size:14px;min-height:40px;max-width:100%;text-decoration:none}
+main .clipBadge:hover,main .videoEpisode:hover,main .clipIndex:hover{text-decoration:underline}
+main .radioVideos{margin-top:16px;border-top:1px solid #cddbea;padding-top:10px}
+main .radioVideos h2 small{margin-left:5px;color:#4d637b;font-weight:500}
+main .radioVideo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid #e0e9f2}
+main .radioVideo>div>a:first-child{color:#174e73;font-size:16px;font-weight:700;display:inline-flex;align-items:center;min-height:34px}
+main .clipSource{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:14px;color:#4a617c;line-height:1.55}
+main .radioVideo .clip,main .clipDetail .clip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;padding:0;margin:0;min-width:0}
+main .radioVideo .clip button[data-play],main .clipDetail .clip button[data-play],main .clip button[data-xclip]{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:0;border:0;border-radius:9px;padding:7px 16px;font-size:15px;color:white;font-weight:700;background:#086770}
+main .radioVideo .clip button[data-play]:before,main .clipDetail .clip button[data-play]:before{color:white;height:auto;background:none;flex:0 0 auto}
+main .radioVideo .clip>a,main .clipDetail .clip>a{border:1px solid #cfdcea;border-radius:9px;padding:6px 12px;min-height:44px;font-size:14px;justify-content:center;min-width:76px;background:#f7f9fd;color:#294361;text-decoration:none}
+main .radioVideo:has(iframe){grid-template-columns:minmax(0,1fr)}
+main .clipCorrection,main .radioVideos>small,main .clipDetail>small{display:block;font-size:14px;line-height:1.6;color:#465b74;grid-column:1/-1}
+main .clipDetail>small{margin-top:10px}
+main .radioReturn{display:grid;gap:6px;background:white;border:1px solid #d2dfea;border-radius:14px;padding:16px;text-decoration:none;color:#174e73}
+main .radioReturn span{font-size:14px;color:#4d637b}
+@media(max-width:560px){main .radioVideo{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0 14px}main .radioVideo .clip{grid-template-columns:1fr 1fr}main .radioVideo .clip button,main .clipDetail .clip button[data-play]{padding:6px 8px}main .clipDetail .clip>a,main .radioVideo .clip>a{padding:5px 6px}}
 main .streamChoices button{font-size:14px;min-height:36px;padding:6px 10px}
 main .streamChoices button[aria-pressed=true]{background:#11676a;color:white}
 main.airCompact .streamRow .streamPeople{display:none}
@@ -1964,7 +1981,7 @@ main .musicCard .pill{white-space:nowrap}
 .sideRoles .historyItem time{font-variant-numeric:tabular-nums}
 .sideRoles .historyItem>div{margin-top:4px;font-weight:600}
 </style><main id="main"></main>
-<script src="data.js?v=c951c956c1"></script><script src="app.js?v=f8e70d7f21"></script></html>
+<script src="data.js?v=696ca451c9"></script><script src="app.js?v=4a0e64a7f7"></script></html>
 
 
 
