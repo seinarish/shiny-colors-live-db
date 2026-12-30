@@ -516,10 +516,12 @@ function prismData(separate){
  const types=formats(r.prism)
  const vocals=r.prism.vocals.status==='implemented'
  const displaySeries=prismSeriesName(r)
+ const cameras=prismCameraFeatures(r.song).filter(g=>r.versionId?g.id===r.versionId:!g.title)
  const info=[displaySeries,...singers,...types,vocals?prismVocalLabel(r.prism.vocals):''].filter(Boolean).join(' ・ ')
  const x=entry('prism',i,r.title,r.implementation.date||'',stateNames[r.implementation.status],info,singers)
  x.text+=norm(' '+(r.song?.aliases||[]).join(' '))
- Object.assign(x,{sourceRow:r,song:r.song?.title,series:displaySeries,types,vocals})
+ for(const g of cameras)x.text+=norm([...g.names,g.day,g.scheduled?'実装予定':'実装済'].join(' '))
+ Object.assign(x,{sourceRow:r,song:r.song?.title,series:displaySeries,types,vocals,cameras})
  }
  list.prism.sort((a,b)=>b.day.localeCompare(a.day))
 }
@@ -788,7 +790,6 @@ for(const [index,a] of db.discs.entries()){
  const count=a.project?a.tracks.length+'曲':[a.type==='その他のCD'?'':a.type,a.tracks.length+'トラック'+(a.partial?'掲載':'')].filter(Boolean).join(' ・ ')
  const x=entry('album',a.id,a.shortTitle,a.date,personalCategory(a),count,[], '', '',[a.title,...a.aliases,...a.tracks.flatMap(t=>[t.title,t.singer,t.version,t.kind,...t.titles])].join(' '))
  x.disc=a;x.rows=a.tracks;x.text+=norm([a.artist,...a.lantisCategories,personalCategory(a)].join(' '));x.info=[a.artist,x.info].filter(Boolean).join(' ／ ')
- x.hasPreview=!!a.media.length||a.tracks.some(t=>t.media?.length)
  if(a.readings)x.text+='|'+a.readings.map(norm).join('|')
  for(const [j,t] of a.tracks.entries())for(const n of unique([...t.titles,...(songMap.has(t.title)?[t.title]:[])])){
  if(!discsBySong.has(n))discsBySong.set(n,new Map())
@@ -869,6 +870,9 @@ function releaseSource(v){
  if(v.startsWith('https://idolmaster-official.jp/'))return 'アイマスポータル'
  return v.includes('/lzc-')?'Lantis（配信）':'Lantis'
 }
+// Normalize typography only. Bracketed edition names still identify
+// distinct releases, even if the track lists have the same songs.
+function trackNameKey(text){return norm(text).replace(/[“”]/g,'"').replace(/’/g,"'")}
 // A release-specific label wins. For catalog audio, require the printed
 // track, edition and a single matching source. Never borrow a base song's
 // player for a solo, remix, medley or another vocal lineup.
@@ -877,17 +881,26 @@ function trackSource(a,t){
  const s=byTitle.get(t.titles[0])
  if(!s||!s.releaseAppearances.some(r=>r.disc===t.disc&&r.track===t.track&&r.kind===t.kind&&
    (r.album===a.title||a.aliases.includes(r.album))&&norm(r.officialTrackTitle)===norm(t.title)))return ''
- const variant=t.kind==='ユニット・別歌唱版'&&t.version.match(/^-(9|10|25|28) colors-$/i)
- const title=norm(t.title),name=norm(s.title)
+ const variant=t.kind==='ユニット・別歌唱版'&&t.version.match(/^-(\d+) colors-$/i)
+ const title=trackNameKey(t.title),name=trackNameKey(s.title)
  let label
  if(t.kind==='通常版'&&title===name)label='公式音源'
  else if(variant&&title===name+norm(t.version))label='公式音源 · '+variant[1]+'人Ver.'
- else if(['Off Vocal','Game Size'].includes(t.kind)&&title===name+'('+norm(t.kind)+')')label=t.kind
+ else if(t.kind==='Off Vocal'&&/^\d{4} Remastering Ver\.$/.test(t.version)&&title===name+'('+norm(t.version)+')(offvocal)')label='Off Vocal · '+t.version
+ else if(['Off Vocal','Game Size'].includes(t.kind)&&title===name+'('+norm(t.kind)+')'){
+  label=t.kind
+  if(t.kind==='Off Vocal'&&s.title.startsWith('Migratory Echoes (')&&/^ECHOES 0[1-8]$/.test(a.shortTitle))label+=' · '+a.shortTitle
+ }
  else return ''
- const originals=s.recordings.some(r=>r.album&&r.sortDate&&r.sortDate===a.sortDate&&norm(a.title).includes(norm(r.album).replace(/^アニメ/,'')))
+ const originals=s.recordings.some(r=>r.album&&r.sortDate&&r.sortDate===a.sortDate&&trackNameKey(a.title).includes(trackNameKey(r.album).replace(/^アニメ/,'')))
  if(!originals&&!variant&&!(t.kind==='Off Vocal'&&/^OFF VOCAL COLLECTION\b/i.test(a.shortTitle)))return ''
  const hits=s.media.filter(([tag,v])=>(tag===label||tag===label+' · '+label)&&playerId(v))
  return hits.length===1?hits[0][1]:''
+}
+// The album filter must include the same song-level players as the track list.
+for(const item of list.album){
+ const a=item.disc
+ item.hasPreview=!!a.media.length||a.tracks.some(t=>t.media.length||trackSource(a,t))
 }
 function albumBody(a){
  const unitVersion=t=>t.kind==='ユニット・別歌唱版'&&unitPalette[t.singer]&&norm(t.version)===norm(t.singer+'Ver.')
@@ -1166,10 +1179,10 @@ function organize(k,controls){
  const advanced=controls.filter(el=>el!==q&&el!==sort)
  for(const el of advanced){
  const label=document.createElement('label')
- label.textContent=({tag:k==='album'?'シリーズ':k==='video'?'発売状況':'分類',year:['song','album','video'].includes(k)?'発売年':k==='links'?'動画公開年':'年',layout:'表示形式',version:'バージョン',role:'作家の担当',mode:'番組の種類',scope:'楽曲の範囲',performance:'披露状況',discType:'商品・企画の種類',withVideo:k==='album'?'試聴・動画':'動画の有無'})[el.id]||el.getAttribute('aria-label')
+ label.textContent=({tag:k==='album'?'シリーズ':k==='video'?'発売状況':'分類',year:['song','album','video'].includes(k)?'発売年':k==='links'?'動画公開年':'年',layout:'表示形式',version:'バージョン',role:'作家の担当',mode:'番組の種類',scope:'楽曲の範囲',performance:'披露状況',discType:'商品・企画の種類',withVideo:k==='album'?'音源・試聴・映像':'動画の有無'})[el.id]||el.getAttribute('aria-label')
  if(el.tagName==='SELECT'&&['lantis','discType','game','performance','solo','role','withVideo','clipSource','radioVideo'].includes(el.id))el.options[0].textContent='すべて'
  if(el.id==='tag'&&k==='album')el.options[0].textContent='すべて'
- if(el.id==='withVideo'&&k==='album'){el.options[1].value='動画あり';el.options[1].textContent='試聴・映像あり'}
+ if(el.id==='withVideo'&&k==='album'){el.options[1].value='動画あり';el.options[1].textContent='再生可能'}
  label.append(el);options.append(label)
  }
  clear.textContent='絞り込み解除'
@@ -1372,7 +1385,7 @@ function itemCard(k,x,grouped=false){
  }
  const count=album?(a.officialIndex?a.trackCount+'曲 ・ 公式INDEX':x.rows.length?'登録 '+x.rows.length+'件':'収録内容未登録'):eventState(x.day,x.rows)
  const description=album?a.artist:x.venue
- const more=album&&x.hasPreview?' ・ ▶ 試聴・映像':''
+ const more=album&&x.hasPreview?' ・ ▶ 音源・映像':''
  const item='<a class="card itemCard" style="'+theme+'" href="'+href(k,x)+'"><small><time>'+esc(x.day||'日付未登録')+'</time><i class="pill">'+esc(tags)+'</i></small><b>'+esc(x.name.replace(/^THE IDOLM@STER SHINY COLORS /,''))+'</b><span>'+esc(description)+'</span><div class="itemFoot">'+count+more+icon('next')+'</div></a>'
  return album?item:'<div class="eventTile">'+item+showTagLinks(x,true)+'</div>'
 }
@@ -1956,7 +1969,9 @@ for(const version of allSongEntries){
  version.originalTrack=original
  if(!relatedTracks.has(original))relatedTracks.set(original,[])
  relatedTracks.get(original).push(version)
- original.text+=norm(' '+version.name)
+ // Index performers of linked arrangements, without changing recording credits.
+ original.people=unique([...original.people,...version.people])
+ original.text+='|'+norm([version.name,...version.people].join(' '))
  if(version.discSearch)original.discSearch+='|'+version.discSearch
  const extraCredits=version.staff.flatMap((keys,i)=>keys.filter(k=>!original.staff[i].includes(k)).map(k=>authors.get(k).name))
  if(extraCredits.length){
@@ -3091,7 +3106,7 @@ function browse(k,params){
  }
  $('#status').after(save)
  }
- const actions={song:['solo','ソロ曲のみ'],album:['withVideo','試聴・映像あり']}
+ const actions={song:['solo','ソロ曲のみ'],album:['withVideo','音源・映像あり']}
  if(k==='event'){
  $('#sets').closest('label').hidden=true
  $('#groupBy').closest('label').firstChild.textContent='表示のまとまり'
