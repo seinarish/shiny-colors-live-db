@@ -326,16 +326,17 @@ function indexHistories(){
  // names for links and per-song assignments, including live T arrangements.
  const stageLines=new Map([
   ['ブランド合同',['スタマス衣装','スターリー・フューチャーズ','セレステラユニゾン']],
-  ['ライブT・ジャージ',['KENPROCK Festival 2024 Tシャツ','ライブT(アレンジver.)','ライブジャージ','ライブジャージ(アレンジver.)']],
+  ['ライブT・ジャージ',['ライブT(アレンジver.)','ライブジャージ','ライブジャージ(アレンジver.)']],
   ['制服・私服',['学校指定制服','斑鳩 ルカ 私服','櫻木真乃 制服']],
-  ['キャスト個人衣装',['個人衣装','個人アーティスト衣装']],
   ['企画・コラボ衣装',['「繚乱！ビクトリーロード」専用衣装','ジャスティスV Tシャツ','デビ太郎ルームウェア','ホイップオブザバースデイ+']],
   ['シャニソン共通',['バスクオンシャイニー']]
  ].flatMap(([line,names])=>names.map(name=>[name,line])))
  for(const [n,sourceLine,unit,t] of db.clothes){
-  const series=sourceLine==='その他の着用衣装'?stageLines.get(n)||sourceLine:
+  const records=worn.get(n)||[]
+  const castOnly=records.length&&records.every(r=>performanceCredit(r.source)==='キャスト個人名義')
+  const series=castOnly?'キャスト個人名義':sourceLine==='その他の着用衣装'?stageLines.get(n)||sourceLine:
    sourceLine==='その他'?({xR:'XRライブ',enza:'enza共通',アニメ:'アニメ',ライブ限定:'ライブ限定'}[t]||sourceLine):sourceLine
-  const x=addHistory('costume',n,t||'未分類',[series,unit].filter(Boolean).join(' ／ '),worn.get(n)||[])
+  const x=addHistory('costume',n,t||'未分類',[series,unit].filter(Boolean).join(' ／ '),records)
   x.unit=unit;x.line=series||'未分類'
   const personal=x.line==='マイコレ'&&db.idolColors[x.unit]
   x.unitStyle=personal?'--unit:'+personal+';--stripe:'+personal:unitStyle([x.unit])
