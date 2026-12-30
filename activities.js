@@ -169,7 +169,8 @@ function musicQuestions(add) {
     // historyFor already groups short/arranged versions, keeps Migratory Echoes
     // editions distinct, and skips non-vocal rows. Dates are newest first.
     const history = covers.historyFor(song.name).filter(r =>
-      validDay(r.day) && covers.standard(r) && events.has(r.e))
+      validDay(r.day) && covers.standard(r) && events.has(r.e) &&
+      r.r[1]!=='0' && r.r[1]!==0 && r.r[5]!=='企画パフォーマンス')
     const first = history.at(-1)
     const record = {
       song, units, release:validDay(song.day) ? song.day : '',
@@ -280,6 +281,7 @@ function castQuestions(add){
  for(const song of songCatalog){
   const history=covers.historyFor(song.name)
   for(const h of history){
+   if(String(h.r[1])==='0'||h.r[5]==='企画パフォーマンス')continue
    const show=events.get(h.e)
    if(!show||!show.day||show.day>day)continue
    const people=rankNames(h.r[3])
@@ -4145,12 +4147,28 @@ const liveMoments=(()=>{
   }
   return items.sort((a,b)=>a.track.show.day.localeCompare(b.track.show.day)||order.compare(a.track.show.name,b.track.show.name)||a.track.position-b.track.position)
  }
+ // The concert link and the quiz must agree without loading every setlist
+ // when someone opens a single concert. Keep older shared rows addressable.
+ function orderRows(show){
+  const bySong=new Map()
+  for(const row of show.rows){
+   const raw=row[2]
+   if(noVocal(raw)||isTalk(raw))continue
+   const record=canonicalSongs.get(trackKey(raw))
+   const key=(record?.originalTrack||record)?.name||raw
+   bySong.set(key,bySong.has(key)?null:row)
+  }
+  const shared=new Set([...bySong.values()].filter(Boolean))
+  const playable=new Set([...shared].filter(r=>r[1]!=='0'&&r[5]!=='企画パフォーマンス'))
+  return {shared,playable}
+ }
  function links(show){
   if(!eligible(show))return ''
   const q=esc(new URLSearchParams({event:show.name}))
+  const positions=new Set([...orderRows(show).playable].map(r=>quizShows.songNumber(setNumber(r))))
   return '<div class="momentLinks"><a href="#memories?'+q+'">'+icon('memories')+'この公演を年表に追加'+icon('next')+'</a>'+
    '<a href="#bestlive?'+q+'">'+icon('bestlive')+'この公演からベスト盤に追加'+icon('next')+'</a>'+
-   (show.rows.length>=3?'<a href="#orderquiz?'+q+'">'+icon('orderquiz')+'この公演の曲順クイズ'+icon('next')+'</a>':'')+'</div>'
+   (positions.size>=3?'<a href="#orderquiz?'+q+'">'+icon('orderquiz')+'この公演の曲順クイズ'+icon('next')+'</a>':'')+'</div>'
  }
  function searchMatch(row,q){
   const terms=q.trim().split(/[\s　]+/).filter(Boolean)
@@ -4363,7 +4381,7 @@ const liveMoments=(()=>{
    else flash('この公演には追加できる歌唱記録がありません')
   }
  }
-  return {open,entries,links,catalog:catalogHits,label,searchMatch,badges,tagText}
+  return {open,entries,links,orderRows,catalog:catalogHits,label,searchMatch,badges,tagText}
 })()
 
 // Public question evidence only. Never copy a draft, a hint or a user's answers
@@ -4457,7 +4475,7 @@ const orderQuiz=(()=>{
   memories:'「自分のライブ年表」に残した曲から、開催日ごとに1曲を出題します。メモや視聴方法は使いません。'
  }
  const letters='ABCDE'
- let shows,venues
+ let shows,sharedShows,venues
  let mode='show',size=4,filter='',target=null,game
  let castOnly=true
  const isCast=x=>x.show.kinds.includes('キャストライブ')
@@ -4476,19 +4494,33 @@ const orderQuiz=(()=>{
  const songNumber=quizShows.songNumber
  function showOptions(){
   if(shows)return shows
-  shows=[]
+  sharedShows=[]
   for(const {show,tracks,text} of liveMoments.catalog()){
    if(tracks.length<3)continue
-   const counts=new Map()
-   for(const t of tracks)bucket(counts,t.song?.name||t.raw,t)
-   const pool=tracks.filter(t=>counts.get(t.song?.name||t.raw).length===1).map(t=>({
+   const {shared,playable}=liveMoments.orderRows(show)
+   const sharedPool=tracks.filter(t=>shared.has(t.row)).map(t=>({
     title:t.raw,detail:t.credit,answer:songNumber(t.number),witness:show,ref:t.song?href('song',t.song):href('event',show),
-    color:t.color,id:code(t.id),track:t
+    color:t.color,id:code(t.id),track:t,preShow:!playable.has(t.row)
    }))
-   if(pool.length<3)continue
-   shows.push({id:code(show.name),name:label(show),sub:show.day+'　'+show.venue,text,pool,show,tracks})
+   if(sharedPool.length<3)continue
+   // A medley can have several titles at one position. Draw at most one
+   // per number, keeping all previously shared IDs resolvable.
+   const slots=new Map()
+   for(const item of sharedPool)if(!item.preShow)bucket(slots,item.answer,item)
+   const pool=Array.from(slots.values(),items=>items[0])
+   sharedShows.push({id:code(show.name),name:label(show),sub:show.day+'　'+show.venue,text,pool,show,tracks,slots,sharedPool})
   }
+  shows=sharedShows.filter(x=>x.pool.length>=3)
   return shows
+ }
+ function venueHint(item){
+  const show=item.witness, title=label(show)
+  const place=venueByLabel.get(db.venues[show.venue]||show.venue)
+  const names=unique([item.title,show.venue,place?.former,...(place?.aliases||[])])
+  const reveals=s=>names.some(n=>norm(s).includes(norm(n)))
+  if(!reveals(title))return title
+  const brief=title.replace(/^.*?OPENING SERIES\s*/i,'')
+  return brief&&!reveals(brief)?brief:show.day.slice(0,4)+'年の'+show.kind
  }
  function venueOptions(){
   if(venues)return venues
@@ -4571,10 +4603,14 @@ const orderQuiz=(()=>{
    :'年表に記録した公演　'+matches[0].sub
  }
  function setup(message=''){
-  game=null
+  // Keep just the in-memory question. No timeline, answers or hints are
+  // written to browser storage or added to the shared challenge URL.
+  if(personal.private||game?.checked||game?.mode==='memories')game=null
   const field=mode
   main.innerHTML='<div class="moRoot oqRoot"><h1>'+icon('orderquiz')+'順番クイズ</h1>'+
    (message?'<p role="status" class="oqNotice">'+esc(message)+'</p>':'')+
+   (game?'<button id="oqResume" class="moOutline">続きから　'+modes[game.mode]+'　'+game.selected.length+' / '+game.choices.length+' 選択済み'+
+     '<small>'+esc(game.source.name)+'</small></button>':'')+
    '<div class="oqModes" role="group" aria-label="出題テーマ">'+Object.entries(modes).map(([id,label])=>
     '<button data-oqmode="'+id+'" aria-pressed="'+(field===id)+'">'+label+'</button>').join('')+'</div>'+
    '<section class="oqConfig"><h2 id="oqInstruction"></h2><p id="oqRule"></p>'+
@@ -4585,6 +4621,11 @@ const orderQuiz=(()=>{
    [3,4,5].map(n=>'<button data-oqsize="'+n+'"></button>').join('')+'</div>'+
    '<button class="moPrimary" id="oqStart">スタート</button>'+
    '<a id="oqAddDates" href="#memories" hidden>年表に公演を追加する '+icon('next')+'</a></section>'+links()+'</div>'
+  if(game)$('#oqResume').onclick=()=>{
+   mode=game.mode;size=game.choices.length
+   target=game.target;filter=game.filter;castOnly=game.castOnly
+   present()
+  }
   for(const b of main.querySelectorAll('[data-oqmode]'))b.onclick=()=>{
    mode=b.dataset.oqmode;filter='';target=null
    for(const o of main.querySelectorAll('[data-oqmode]'))o.setAttribute('aria-pressed',String(o===b))
@@ -4605,10 +4646,16 @@ const orderQuiz=(()=>{
    '<a href="#quiz">'+icon('quiz')+'2択・4択クイズ'+icon('next')+'</a></div>'
  }
  function start(source,items){
-  const choices=items||shuffle(source.pool).slice(0,size)
-  const answer=source.pool.filter(x=>choices.includes(x))
+  const choices=items||shuffle(source.pool).slice(0,size).map(x=>{
+   const slot=source.slots?.get(x.answer)
+   return slot?.length>1?slot[Math.floor(Math.random()*slot.length)]:x
+  })
+  const answer=(source.sharedPool||source.pool).filter(x=>choices.includes(x))
   if(!items&&choices.every((x,i)=>x===answer[i]))choices.push(choices.shift())
-  game={mode,source,choices,answer,selected:[],hints:new Set(),checked:false,slot:++sequence}
+  game={mode,source,choices,answer,selected:[],hints:new Set(),checked:false,slot:++sequence,target,filter,castOnly}
+  present()
+ }
+ function present(){
   const code=challenge()
   // Only store a tab-local marker, never an entry, date, answer or note.
   window.history.replaceState({...window.history.state,orderSlot:game.slot},'',code?'#'+code:'#orderquiz?mode=memories')
@@ -4626,11 +4673,22 @@ const orderQuiz=(()=>{
   const {source,answer,choices,selected,hints,checked}=game
   const letter=x=>letters[choices.indexOf(x)]
   const symbols=seq=>seq.map(letter).join(' → ')
+  // Older links can contain several parts of one medley. Any order within
+  // that number is valid. Align the answer key with the player's valid picks.
+  const tied=mode==='show'&&new Set(answer.map(x=>x.answer)).size<answer.length
+  if(checked&&tied)selected.forEach((x,i)=>{
+   if(x===answer[i]||x.answer!==answer[i].answer)return
+   const j=answer.indexOf(x)
+   ;[answer[i],answer[j]]=[x,answer[i]]
+  })
+  const notes=(tied?'同じ曲番の曲はどちらが先でも正解です。':'')+
+   (mode==='show'&&choices.some(x=>x.preShow)?'この問題は開演前の企画も含みます。':'')
   const correct=answer.map((x,i)=>x===selected[i])
   const points=correct.filter(Boolean).length
   const root='<div class="moRoot oqRoot"><div class="oqTop"><button id="oqBack">← 出題設定</button><b>'+modes[mode]+'</b></div>'+
    '<h1 tabindex="-1">'+esc(source.name)+'</h1>'+
-   (source.sub?'<div class="oqVenue">'+(source.show?liveMoments.badges({xr:source.tracks[0].xr}):'')+esc(source.sub)+'</div>':'')
+   (source.sub?'<div class="oqVenue">'+(source.show?liveMoments.badges({xr:source.tracks[0].xr}):'')+esc(source.sub)+'</div>':'')+
+   (notes?'<p class="oqNotice">'+notes+'</p>':'')
   const post='<section class="quizText" aria-label="順番クイズの投稿文"></section>'
   if(checked){
    main.innerHTML=root+'<section class="oqCheck"><strong>'+(points===size?'全問正解！':points+' / '+size+' 件が正しい位置')+'</strong>'+
@@ -4658,7 +4716,7 @@ const orderQuiz=(()=>{
     '<div class="oqAction"><button id="oqPrev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 6 6v3"/></svg>1つ戻す</button>'+
     '<button id="oqHint" aria-controls="oqHelp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8ZM9 19h6m-5 3h4"/></svg>ヒント</button>'+
     '<button class="moPrimary" id="oqSubmit">答え合わせ</button></div>'+
-    '<div id="oqHelp" role="status"></div><small class="moStatus">もう一度押すと選択を外せます。'+rules[mode]+'</small>'+post+'</div>'
+    '<div id="oqHelp" role="status"></div><small class="moStatus">もう一度押すと選択を外せます。'+(notes?'':rules[mode])+'</small>'+post+'</div>'
    const update=()=>{
     $('.oqSequence').innerHTML='<small>選んだ順</small>'+answer.map((x,i)=>'<b>'+(selected[i]?letter(selected[i]):'–')+'</b>').join('')
     for(const b of main.querySelectorAll('[data-oqpick]')){
@@ -4668,9 +4726,11 @@ const orderQuiz=(()=>{
     }
     $('#oqPrev').disabled=!selected.length
     $('#oqSubmit').disabled=selected.length!==choices.length
-    $('#oqHelp').innerHTML=Array.from(hints,i=>mode==='venue'?
-     '<div class="oqShowHint"><small>'+(i+1)+'番目の会場で初披露した公演</small>'+esc(label(answer[i].witness))+'</div>':
-     '<div>'+(i+1)+'番目は '+letter(answer[i])+'「'+esc(answer[i].title)+'」</div>').join('')
+    $('#oqHelp').innerHTML=Array.from(hints,i=>{
+     if(mode==='venue')return '<div class="oqShowHint"><small>'+(i+1)+'番目の会場で初披露した公演</small>'+esc(venueHint(answer[i]))+'</div>'
+     const options=tied?answer.filter(x=>x.answer===answer[i].answer):[answer[i]]
+     return '<div>'+(i+1)+'番目は '+options.map(x=>letter(x)+'「'+esc(x.title)+'」').join(' または ')+'</div>'
+    }).join('')
     $('#oqHint').disabled=hints.size>=choices.length-1
    }
    for(const b of main.querySelectorAll('[data-oqpick]'))b.onclick=()=>{
@@ -4716,14 +4776,15 @@ const orderQuiz=(()=>{
    mode='show'
    target=showOptions().find(x=>x.show.name===params.get('event'))||null
    if(target)castOnly=isCast(target)
-   if(!target)return setup('この公演では、重複しない曲を3曲そろえられません。他の公演を選べます。')
+   if(!target)return setup('この公演では、開演前の企画を除いて異なる曲番の曲が3曲そろいません。他の公演を選べます。')
   }
   if(spec&&mode!=='memories'){
    if(/^[0-9a-z]{1,7}(?:\.[0-9a-z]{1,7}){3,5}$/.test(spec)){
     const [sourceId,...ids]=spec.split('.')
-    const sources=choiceList().filter(x=>x.id===sourceId)
+    const catalog=choiceList()
+    const sources=(mode==='show'?sharedShows:catalog).filter(x=>x.id===sourceId)
     if(sources.length===1&&new Set(ids).size===ids.length){
-     const item=sources[0],choices=ids.map(id=>item.pool.filter(x=>x.id===id))
+     const item=sources[0],choices=ids.map(id=>(item.sharedPool||item.pool).filter(x=>x.id===id))
      if(choices.every(a=>a.length===1)){
       if(mode==='show')castOnly=isCast(item)
       size=choices.length
