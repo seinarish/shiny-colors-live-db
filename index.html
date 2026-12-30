@@ -1365,7 +1365,13 @@ main .wearNames{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;colo
 .wearName{display:inline-flex;gap:5px;align-items:center;color:#25344d;white-space:nowrap}
 .wearName::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--wear-color,#9aaac0);box-shadow:inset 0 0 0 1px #17264226}
 .wearSelected{padding:3px 8px;border-radius:6px;background:#fae7ee;color:#881a44;font-weight:650}
-main .wearNames button{font-size:14px;line-height:1.4;min-height:36px;padding:5px 10px;border-radius:8px;border:0;color:#244979;background:#eaf1fb;font-weight:600}
+main .wearNames [data-more-wearers]{font-size:14px;line-height:1.4;min-height:36px;padding:5px 10px;border-radius:8px;border:0;color:#244979;background:#eaf1fb;font-weight:600}
+main .wearNames button.wearName{font:inherit;min-height:32px;border:0;background:transparent;padding:3px 1px;border-radius:6px}
+main .wearNames button.wearSelected{background:#fae7ee;padding-inline:6px;color:#881a44;font-weight:650}
+main .wearNames .wearName[hidden]{display:none}
+main .workNames a,main .wearNames a.wearName,main .wearNames button.wearName,main .singerName,main #setrows a.singerName{color:#214d77;text-decoration:underline;text-decoration-color:#afc5de;text-underline-offset:3px}
+main .workNames a,main .singerName,main .wearNames a.wearName{display:inline-flex;align-items:center;min-height:30px}
+main .workNames a:hover,main .wearNames .wearName:hover,main .singerName:hover{background:#edf5fc;text-decoration-color:currentColor}
 .wearPiece .wearNames{padding:7px 4px}
 .wearTracks article>.wearNames{padding:0 16px 13px}
 .showSongs>.wearNames{padding:0 0 12px 38px}
@@ -2024,7 +2030,7 @@ main #discTracks .trackAudio button[data-play]:before{flex-basis:30px;height:30p
 }
 main .mediaHeading .flatTitle{margin:0}
 </style><main id="main"></main>
-<script src="data.js?v=750ac60682"></script><script src="app.js?v=0bb2a6926c"></script></html>
+<script src="data.js?v=a04ab8b9e8"></script><script src="app.js?v=b33ac250c6"></script></html>
 
 
 
