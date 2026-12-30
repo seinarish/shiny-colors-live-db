@@ -760,7 +760,7 @@ function albumTrackSearch(a){
  const q=$('#trackQuery'),kind=$('#trackKind'),playable=$('#trackAudioOnly')
  const records=a.tracks.map((t,i)=>({
   playable:!!rows[i].querySelector('button[data-play]'),
-  text:[t.title,t.singer,t.version,t.kind,...t.titles.flatMap(n=>[n,...(byTitle.get(n)?.aliases||[])]),...parts(t.singer).map(n=>nameReadings[n])].join(' ')
+  text:[t.title,t.singer,t.version,t.kind,...t.media.map(([label])=>label),...t.titles.flatMap(n=>[n,...(byTitle.get(n)?.aliases||[])]),...parts(t.singer).map(n=>nameReadings[n])].join(' ')
  }))
  const count=records.filter(r=>r.playable).length
  playable.hidden=!count||count===rows.length
@@ -939,9 +939,12 @@ function albumBody(a){
  const label=t.media.length===1?t.media[0][0]:''
  const full=/^公式フル音源 · (?:ECHOES \d{2}|[^／·/]+盤)$/.test(label)
  const edition=label===t.kind&&['Game Size','Off Vocal'].includes(label)
- const source=full||edition?t.media[0][1]:trackSource(a,t)
- const audioType=full?'release':edition?'version':'song'
- const clips=source?player(source,'音源を再生',t.title+(full?'（フル音源）':'')):
+ const stream=label.split(' · ')[0]==='配信音源'
+ const note=stream?label.split(' · ')[1]:''
+ const source=full||edition||stream?t.media[0][1]:trackSource(a,t)
+ const audioType=full?'release':edition?'version':stream?'stream':'song'
+ const caption=stream?'配信版を再生'+(note?' · '+note:''):'音源を再生'
+ const clips=source?player(source,caption,t.title+(note?'（'+note+'）':full?'（フル音源）':'')):
   t.media.map(([name,v])=>player(v,name)).join('')
  return '<div class="row discTrack">'+number+'<div'+(source?' class="trackAudio" data-audio="'+audioType+'"':'')+'>'+title+'<div class="discCredit">'+tags+(voice?'<div>'+voice+'</div>':'')+'</div>'+(names.length>1?names.map(n=>link('song',n)).join(' ／ '):'')+clips+'</div></div>'
  }).join('')
