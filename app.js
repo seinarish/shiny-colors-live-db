@@ -359,6 +359,17 @@ const model=ShinySongLibrary
 const roles=['作詞','作曲','編曲']
 const byTitle=new Map(db.library.map(s=>[s.title,s]))
 const authors=new Map()
+const creatorHandles=new Map([["真崎エリカ","masakierica"],["古屋 真","shin_furuya"],["渡邊亜希子","akikowatanabe00"],["鈴木静那","suzukishizuna"],["松井洋平","y_matwee"],["前田甘露","maeda_kanro"],["Soflan Daichi","soflan_daichi"],["中村彼方","kanata_nakamura"],["こだまさおり","codamasaori"],["常楽寺澪","RakuG_Jo"],["RUCCA","Mizoguchi_RUCCA"],["児玉雨子","kodamameko"],["只野菜摘","tadanonatsu"],["やぎぬまかな","ygnm_kana"],["出口 遼","deguchi0220"],["深川琴美","kotomivvv"],["ぜったくん","zetta_kun"],["くじら","WhaleDontSleep"],["JUVENILE","juveniletalkbox"],["rionos","rionos"],["R・O・N","RON_SDF"],["星 銀乃丈","hoshi_ginnojo"],["本多友紀","compose_ojisan"],["水野谷怜","ren_gt_ren"],["脇眞富","X2N_"],["ねりきり","nrkr_mrt"],["涼木シンジ","shinji_0000"],["清水\"カルロス\"宥人","yutos_74"],["木村孝明","kimura__takaaki"],["傳田有矢","polytarou"],["山崎光","Hikachan5"],["YOSHIHIRO","Hire_Hire"],["Nika Lenz","NikaLenz"],["矢鴇つかさ","Tsukasa_so"],["菊池博人","kikuchi1992"],["原田 篤","phevott"],["河合泰志","taishi_coad"],["小久保祐希","kokuvoice"],["YUU for YOU","yuuforyounow"],["Ryosuke Matsuzaki","M_ryosuke"],["三好啓太","KeitaMiyoshi"],["ヤナガワタカオ","taka0yanagawa"],["園田健太郎","sonodakentaro"],["ArmySlick","ArmySlick"],["橘 亮祐","mnk_tachibana"],["篠崎あやと","mnk_jenkinsC"],["ヒゲドライバー","higedriver"],["烏屋茶房","tghgworks_krsy"],["Powerless","muryokup"],["OzaShin","OzaShin_Music"],["小池竜暉","ryuki_genic"],["雪乃イト","Yukino_Ito1218"]].map(([n,id])=>[model.creatorKey(n),id]))
+function creatorSocial(key,name,full=false){
+ const id=creatorHandles.get(key)
+ if(!id)return ''
+ const label=esc(name+' のX（@'+id+'）を新しいタブで開く')
+ return '<a class="creatorSocial" href="https://x.com/'+id+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+'" title="'+label+'">X'+(full?'　@'+id:'')+' ↗</a>'
+}
+function creatorCredit(key){
+ const name=authors.get(key).name
+ return '<span class="creatorCredit"><a href="'+url('creator',key)+'">'+esc(name)+'</a>'+creatorSocial(key,name)+'</span>'
+}
 function playerId(v){
  try{
  const u=new URL(v)
@@ -909,7 +920,7 @@ function songBody(x){
  const discs=releases.filter(a=>!a.disc.project)
  const projects=releases.filter(a=>a.disc.project)
  const showRelease=a=>'<a href="'+href('album',a)+'">'+esc(a.name)+'</a>'
- const staff=roles.map((role,i)=>row(role,x.staff[i].map(key=>'<a href="'+url('creator',key)+'">'+esc(authors.get(key).name)+'</a>').join(' ／ '))).join('')
+ const staff=roles.map((role,i)=>row(role,x.staff[i].map(creatorCredit).join(' ／ '))).join('')
  const extra=unique((s?.recordings||[]).flatMap(r=>Object.entries(r.metadata).filter(([k,v])=>v&&!['enza実装','シャニソン実装','歌い分け','ソロ歌唱','歓声追加','定点＆縦画面','視点追加','MV公開'].includes(k)).map(([k,v])=>k+'　'+v)))
  return row('楽曲区分',esc(x.category))+ (s?details(['音源の長さ','フル '+model.durationText(s.durations.full)+' ／ シャニソン '+model.durationText(s.durations.game)],['フル音源公開日',date(model.fullReleaseFor(s)?.date||'')]):'')+(staff?'<h2>制作クレジット</h2><div class="panel">'+staff+'</div>':'')+
  videos(x.media)+row('収録アルバム',foldText(discs.map(showRelease).join('<br>'),discs.length+'件を表示',discs.length>3))+
@@ -3211,6 +3222,7 @@ function detail(k,x){
  if(body)html+='<section class="panel">'+body+'</section>'
  if(k==='album')html+=albumBody(x.disc)
  if(k==='creator'){
+ html+=creatorSocial(x.id,x.name,true)
  html+='<div class="quick">'+['すべて',...x.roles].map(t=>'<button data-role="'+t+'">'+t+'</button>').join('')+'</div><div id="works"></div>'
  main.innerHTML=html
  const show=t=>{
