@@ -19,6 +19,7 @@ SOURCES = {
     "sunday": (comics.SUNDAY_URL, comics.sunday, comics.SUNDAY_EPISODE),
     "walker": (comics.WALKER_URL, comics.walker, comics.WALKER_EPISODE),
     "video": (brand.URL, brand.news, brand.VIDEO_URL),
+    "radio": (brand.RADIO_URL, brand.radio, brand.VIDEO_URL),
 }
 MAX_ITEMS = 40
 MAX_BYTES = 500_000
@@ -62,6 +63,7 @@ def validate_rows(key, rows, today, *, saved=False):
     if type(rows) is not list or not 1 <= len(rows) <= (MAX_ITEMS if saved else 500):
         raise ValueError("Empty or unexpected number of items")
     urls = set()
+    numbers = set()
     for row in rows:
         if type(row) is not dict or set(row) != {"title", "date", "url"}:
             raise ValueError("Unexpected fields")
@@ -71,6 +73,11 @@ def validate_rows(key, rows, today, *, saved=False):
         if not SOURCES[key][2].fullmatch(url) or url in urls or len(url) > 250:
             raise ValueError("Invalid or duplicate link")
         urls.add(url)
+        if key == "radio":
+            show = brand.MAIN.fullmatch(title)
+            if not show or show[1] in numbers:
+                raise ValueError("Unverified or duplicate radio episode")
+            numbers.add(show[1])
         if day(row["date"]) > today + timedelta(days=730 if key == "releases" else 2):
             raise ValueError("Unexpected date")
 
@@ -96,6 +103,11 @@ def refresh(old, today, get=fetch):
             incoming = parse(get)
             validate_rows(key, incoming, today)
             previous = out["sources"].get(key, {}).get("items", [])
+            if key == "radio":
+                # A re-upload with an official replacement URL supersedes the
+                # previous video of the same episode, independent of list order.
+                numbers = {brand.MAIN.fullmatch(row["title"])[1] for row in incoming}
+                previous = [row for row in previous if brand.MAIN.fullmatch(row["title"])[1] not in numbers]
             by_url = {row["url"]: row for row in previous}
             # Keep a rolling history when issues leave the front page. A
             # correction at the same canonical URL replaces just that item.

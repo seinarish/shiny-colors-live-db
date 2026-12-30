@@ -51,3 +51,23 @@ class Feed(TestCase):
     def test_only_fixed_sources(self):
         with self.assertRaises(ValueError):
             refresh.fetch("https://example.org/")
+
+    def test_radio_with_channel_down_and_replaced_recording(self):
+        title="【シャニラジHBTK】はばたきラジオステーション #414【アイドルマスター】"
+        old=dict(entry(1),title=title,url="https://www.youtube.com/watch?v=aaaaaaaaaaa")
+        new=dict(old,url="https://www.youtube.com/watch?v=bbbbbbbbbbb")
+        previous={"checked":"2026-12-24","items":[old]}
+        self.old["sources"].update(radio=previous,video=previous)
+        self.sources["video"]=("",lambda f: [],refresh.brand.VIDEO_URL)
+        self.sources["radio"]=("",lambda f: [new],refresh.brand.VIDEO_URL)
+        result=self.run_once(self.old,[entry(1)])
+        self.assertEqual(result["sources"]["video"],previous)
+        self.assertEqual(result["sources"]["radio"]["items"],[new])
+        self.sources["radio"]=("",lambda f: [new,old],refresh.brand.VIDEO_URL)
+        self.assertEqual(self.run_once(self.old,[entry(2)])["sources"]["radio"],previous)
+
+    def test_migrate_five_sources_no_radio_does_not_erase_other_rows(self):
+        self.sources["radio"]=("",lambda f: [],refresh.brand.VIDEO_URL)
+        result=self.run_once(self.old,[entry(2)])
+        self.assertNotIn("radio",result["sources"])
+        self.assertEqual(result["sources"]["releases"]["items"],[entry(2),entry(1)])

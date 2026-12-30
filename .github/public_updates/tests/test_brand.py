@@ -32,6 +32,21 @@ def feed(*entries):
 
 
 class BrandNewsTest(unittest.TestCase):
+    def test_radio_uses_no_image_and_only_numbered_show(self):
+        title = "【シャニラジHBTK】はばたきラジオステーション #401【アイドルマスター】"
+        raw = feed(entry(title, path="watch?v="), entry(title + " 切り抜き", "X0123456789"),
+                   entry("【まったりHBTK】#400 より", "Y0123456789"))
+        raw = raw.replace(CHANNEL[2:].encode()+b"</yt:channelId>", CHANNEL.encode()+b"</yt:channelId>", 1)
+        raw = raw.replace(b"<entry>", b"<id>yt:playlist:PLVWdhK_WANzc</id><yt:playlistId>PLVWdhK_WANzc</yt:playlistId><entry>", 1)
+        get = Mock(return_value=raw)
+        self.assertEqual(brand.radio(get), [{"title":title,"date":"2026-05-01","url":LINK}])
+        get.assert_called_once_with(brand.RADIO_URL)
+        for bad in [raw.replace(b"PLVWdhK_WANzc", b"other"), raw.replace(CHANNEL.encode(), b"another"),
+                    raw.replace(b"watch?v=", b"shorts/"), raw.replace(b"#401",b"#0"),
+                    raw.replace(b"</feed>",entry(title,video="Z0123456789",path="watch?v=").encode()+b"</feed>")]:
+            with self.assertRaises(ValueError):
+                brand.radio(lambda _: bad)
+
     def test_jst_and_canonical_links(self):
         request = Mock(return_value=feed(
             entry("【シャニマス】生配信 & ライブ", "X0123456789", "watch?v=", "2026-04-30T14:59:59Z"),
