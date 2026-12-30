@@ -2236,6 +2236,7 @@ function search(q){
   const jump='<button data-hit="'+k+'">'+title+'</button>'
   sections.push({body,jump,priority:searchPriority(k,a,q)})
  }
+ liveCostumePoll.search(sections,q)
  sections.sort((a,b)=>b.priority-a.priority)
  if(!sections.length){main.insertAdjacentHTML('beforeend',emptySearch(''));return}
  if(sections.length>1){
@@ -2726,7 +2727,7 @@ function songView(x){
  if(prismByTitle.has(prismTitle))links.push('<a href="#prism?'+esc(new URLSearchParams({q:prismTitle,exact:'1',layout:'曲ごとの表'}))+'">'+(prismTitle===x.name?'シャニソン':'原曲のシャニソン')+'</a>')
  if(history.length)links.push('<a href="#covers?'+esc(new URLSearchParams({track:history[0].s}))+'">カバー・合同曲</a>')
  const related=links.length?'<div class="quick songRelated">'+links.join('')+'</div>':''
- main.innerHTML='<a href="#song">← 楽曲一覧</a><h1>'+esc(x.name)+'</h1>'+rankingOrigin(x)+credits.original+'<div class="songMetrics">'+[[x.category==='外部'?'収録盤発売日':'発売日',x.day||'—'],['初披露',filtered.at(-1)?.day||'—'],['最終披露',filtered[0]?.day||'—'],['共通設定の披露回数',used+'回']].map(([t,v])=>'<div><small>'+t+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+scope+tabFrame+related
+ main.innerHTML='<a href="#song">← 楽曲一覧</a><h1>'+esc(x.name)+'</h1>'+rankingOrigin(x)+credits.original+'<div class="songMetrics">'+[[x.category==='外部'?'収録盤発売日':'発売日',x.day||'—'],['初披露',filtered.at(-1)?.day||'—'],['最終披露',filtered[0]?.day||'—'],['共通設定の披露回数',used+'回']].map(([t,v])=>'<div><small>'+t+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+scope+liveCostumePoll.song(x.name)+tabFrame+related
  const view=new URLSearchParams(location.hash.split('?')[1]).get('view')
  const hasGames=!!byTitle.get(x.name)?.jointGames
  const names=['楽曲情報','披露履歴','音源・映像']
@@ -3466,6 +3467,7 @@ function browse(k,params){
  }
  function update(){
  main.querySelector('.textRecords')?.redraw?.()
+ if(k==='costume')main.querySelector('.crMatches')?.redraw?.()
  videoRows=songPreview=null
  if($('#person')&&$('#second')&&$('#person').value&&$('#person').value===$('#second').value)$('#second').value=''
  for(const el of controls)f[el.id]=el.value
@@ -3905,7 +3907,9 @@ function render(){
  }
  }
  setupBack();return}
+ if(k==='costume'&&liveCostumePoll.show(params))return
  browse(k,params)
+ if(k==='costume')liveCostumePoll.mount()
  mountTextRecords(main,k,params.get('q')||'',params.get('official')==='1')
  $('h1').insertAdjacentHTML('afterbegin','<i class="pageIcon">'+icon(k)+'</i>')
 }
@@ -4443,6 +4447,127 @@ document.addEventListener('click',e=>{
  if($('#gaSettings'))provenance()
  analyticsView()
 })
+// Unworn candidates belong to the official poll, never to the live history index.
+const liveCostumePoll=(()=>{
+  const poll={"source":"https://forms.cloud.microsoft/r/R0gA0uLWp7","opens":"2026-12-23T21:03:00+09:00","untilExclusive":"2027-01-04T00:00:00+09:00","units":{"イルミネーションスターズ":["シリウスリークラウン","トゥインクリーチアフル","エクスプロアセラータ","プレゼントフロムエストレア","パステリーオリオン★★★","ライツオブザライツ"],"アンティーカ":["フェイスオブトレジャー","ラ・ロッソグリム","ミュゼオフォルマーリナーシタ","クロックドオルアンルーレ","キアロスクーロカテゴリコ"],"放課後クライマックスガールズ":["愛羅武紅蘭偉魔空珠","デコデコクリアスプラッシュ","エキサイティーンコレクション","ウィーアーブレイクスーラー！","コズミックスアスリー","ヒロイックシーフV"],"アルストロメリア":["ドルミールアテンタ","デヴォーティングリンネ","エタニティポンポーネ","レプラシャートファエンツァ","オデオンダンツァーチュチュ","メルティングメロウ"],"ストレイライト":["エナジーデシデラータ","魑魅魍魎シムスティーム","インターダスプロール","アイスブレイキンシェイクス"],"ノクチル":["アクアリオディーパー","パンチュールピッカウト","ミズアカリプロフォンド","フェアウェル・グッバイ"],"シーズ":["ポルティエレオルディーネ","エクラタンエクロジオン","イグナイトファンダマイズ","アフターラヴィアージョ"],"コメティック":["エクステンデッドクロース","シナジェティクスオービット","オールオアナッシングバット","スタグネイトクリーンアップ"]},"enza":{"アクアリオディーパー":6,"イグナイトファンダマイズ":7,"インターダスプロール":9,"ウィーアーブレイクスーラー！":10,"エキサイティーンコレクション":9,"エクステンデッドクロース":3,"エクスプロアセラータ":9,"エクラタンエクロジオン":6,"エタニティポンポーネ":9,"エナジーデシデラータ":7,"オデオンダンツァーチュチュ":11,"キアロスクーロカテゴリコ":11,"クロックドオルアンルーレ":10,"コズミックスアスリー":11,"シリウスリークラウン":2,"デコデコクリアスプラッシュ":3,"デヴォーティングリンネ":3,"トゥインクリーチアフル":3,"ドルミールアテンタ":2,"パステリーオリオン★★★":11,"パンチュールピッカウト":7,"フェイスオブトレジャー":2,"プレゼントフロムエストレア":10,"ポルティエレオルディーネ":5,"ミズアカリプロフォンド":8,"ミュゼオフォルマーリナーシタ":9,"ラ・ロッソグリム":3,"レプラシャートファエンツァ":10,"愛羅武紅蘭偉魔空珠":2,"魑魅魍魎シムスティーム":8}};
+  const opens=Date.parse(poll.opens),end=Date.parse(poll.untilExclusive);
+  // The local preview adds its own wardrobe and ballot to the same built app.
+  const active=()=>Date.now()>=opens&&Date.now()<end&&typeof cardBrowser==='undefined';
+  const path='#costume?wear=cycle&only=poll';
+  const groups=Object.entries(poll.units);
+  // Reviewed unit outfits. The cycle belongs to the song, not to card release order.
+  const tracks={
+    'トゥインクリーチアフル':'We can go now!', 'ライツオブザライツ':'Shower of light',
+    'ラ・ロッソグリム':'NEO THEORY FANTASY', 'デコデコクリアスプラッシュ':'ビーチブレイバー',
+    'ヒロイックシーフV':'快盗Vを見逃すな', 'デヴォーティングリンネ':'Bloomy!',
+    'メルティングメロウ':'mellow mellow', 'アイスブレイキンシェイクス':'Real Mind Shakes',
+    'フェアウェル・グッバイ':'グッバイ', 'アフターラヴィアージョ':'After Run',
+    'シナジェティクスオービット':'くだらないや', 'オールオアナッシングバット':'Heads or Tails？',
+    'スタグネイトクリーンアップ':'Clean.Clean up'
+  };
+  const rows=groups.flatMap(([unit,names])=>names.map(name=>{
+    const track=tracks[name];
+    const song=byTitle.get(track);
+    const cycles=new Set();
+    for(const rec of song?.recordings||[]){
+      if(!rec.singers?.includes(unit))continue;
+      const m=rec.metadata?.['シャニソン周期']?.trim().match(/^(新曲|既存)曲?\s*(\d+)\s*[週周]目$/);
+      if(m)cycles.add('シャニソン '+(m[1]==='既存'?'既存曲':'新曲')+m[2]+'周目');
+    }
+    const prism=cycles.size===1?[...cycles][0]:'';
+    const enza=poll.enza[name]?'enza版 '+poll.enza[name]+'周目':'';
+    return {unit,name,track,prism,enza,text:[unit,name,track,prism,enza,'シャニマスライブ衣装リクエスト 投票対象 アンケート'].join(' ')};
+  }));
+  const badge='<span class="crBadge">投票対象</span>';
+  const item=(r,withUnit=false)=>{
+    const cycle=[r.enza,r.prism].filter(Boolean).join(' ／ ');
+    return '<li><div>'+(withUnit?'<small>'+esc(r.unit)+'</small>':'')+
+      '<span class="crName">'+esc(r.name)+'</span><small>'+esc(cycle)+'</small>'+
+      (r.track?'<a href="'+url('song',r.track)+'">'+esc(r.track)+' ›</a>':'')+'</div>'+badge+'</li>';
+  };
+  const until='<time datetime="2027-01-03T23:59:00+09:00">1月3日(日) 23:59まで</time>';
+  const more='<a href="'+path+'">投票対象の全'+rows.length+'着を見る ›</a>';
+
+  function show(params){
+    if(!active()||params.get('only')!=='poll')return false;
+    main.innerHTML='<a href="#costume">← 衣装一覧へ</a><div class="crPage">'+
+      '<h1><i class="pageIcon">'+icon('costume')+'</i>ライブ衣装リクエスト</h1>'+
+      '<div class="crHead"><div><strong>投票対象 '+rows.length+'着</strong>'+until+
+      '<p>ライブ未着用の衣装から、公式アンケートで各ユニット1着ずつ選べます。</p></div>'+
+      '<div class="crLinks">'+outside('https://idolmaster-official.jp/news/01_20666','公式で衣装を見る')+outside(poll.source,'公式アンケート')+'</div></div>'+
+      '<div class="crFilters"><label>ユニット<select><option value="">すべて</option>'+
+      groups.map(([u])=>'<option>'+esc(u)+'</option>').join('')+'</select></label><span aria-live="polite"></span></div>'+
+      '<p class="crNote">enza版はユニット別の衣装、シャニソンは対応曲の実装を基準に周回を表示します。</p>'+
+      '<div class="crUnits">'+groups.map(([u])=>
+        '<section style="'+unitStyle([u])+'"><h2>'+esc(u)+'</h2><ul>'+
+        rows.filter(r=>r.unit===u).map(r=>item(r)).join('')+'</ul></section>').join('')+'</div></div>';
+    const filter=main.querySelector('.crFilters select');
+    const update=()=>{
+      const unit=filter.value;
+      main.querySelectorAll('.crUnits section').forEach((el,i)=>{el.hidden=!!unit&&groups[i][0]!==unit});
+      main.querySelector('.crFilters span').textContent=unit?poll.units[unit].length+'着':groups.length+'ユニット・'+rows.length+'着';
+      const p=new URLSearchParams(path.split('?')[1]);
+      if(unit)p.set('unit',unit);
+      rememberQuery(p);
+    };
+    if(Object.hasOwn(poll.units,params.get('unit')))filter.value=params.get('unit');
+    filter.onchange=update;
+    update();
+    return true;
+  }
+
+  function hits(q){
+    if(!active()||!q?.trim())return [];
+    return rows.filter(r=>matches(r,q,'costume'));
+  }
+  function preview(found){
+    const subset=found.length>6?found.slice(0,3):found;
+    return '<ul class="crPreview">'+subset.map(r=>item(r,true)).join('')+'</ul><div class="crMore">'+more+'</div>';
+  }
+  function song(title){
+    if(!active())return '';
+    const r=rows.find(row=>row.track===title);
+    return r?'<a class="crSong" href="'+path+'&amp;unit='+encodeURIComponent(r.unit)+'">'+
+      '<span>ライブ衣装リクエスト</span><b>'+esc(r.name)+'</b>'+badge+icon('next')+'</a>':'';
+  }
+  function search(sections,q){
+    const found=hits(q);
+    if(!found.length)return;
+    const title='ライブ衣装リクエスト '+found.length+'着';
+    sections.push({
+      priority:found.some(r=>kanaKey(r.name)===kanaKey(q))?5:0,
+      jump:'<button data-hit="costumePoll">'+title+'</button>',
+      body:'<section class="searchGroup" id="hit-costumePoll"><h2 class="flatTitle" tabindex="-1">'+title+'</h2>'+preview(found)+'</section>'
+    });
+  }
+  function mount(){
+    if(!active())return;
+    main.querySelector('h1').insertAdjacentHTML('afterend','<a class="crEntry" href="'+path+'">'+
+      '<strong>ライブ衣装リクエスト</strong><span>投票対象 '+rows.length+'着</span>'+until+icon('next')+'</a>');
+    const panel=document.createElement('section');
+    panel.className='crMatches';
+    main.querySelector('#results').before(panel);
+    panel.redraw=()=>{
+      const found=hits(main.querySelector('#q').value);
+      panel.innerHTML=found.length?'<h2>ライブ衣装リクエスト '+found.length+'着</h2>'+preview(found):'';
+    };
+    panel.redraw();
+  }
+  // Also expire in an open tab, including after suspension / back-forward cache.
+  function expire(){
+    if(Date.now()<end)return;
+    document.removeEventListener('visibilitychange',expire);
+    window.removeEventListener('pageshow',expire);
+    if(main.querySelector('.crPage,.crEntry,.crSong,#hit-costumePoll'))start();
+  }
+  if(Date.now()>=opens&&Date.now()<end){
+    setTimeout(expire,end-Date.now());
+    document.addEventListener('visibilitychange',expire);
+    window.addEventListener('pageshow',expire);
+  }
+  return {show,mount,search,song};
+})();
+
 if(location.search==='?metrics'&&window.parent!==window){
  if(publicHost&&window.frameElement?.title==='アクセス解析'&&window.parent.gaOptedIn?.())initMetrics()
 }else start()
