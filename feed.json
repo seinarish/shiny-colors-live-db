@@ -70,6 +70,86 @@
         }
       ]
     },
+    "radio": {
+      "checked": "2026-12-30",
+      "items": [
+        {
+          "date": "2026-12-22",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #414【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=EvRIXxHV7Xg"
+        },
+        {
+          "date": "2026-12-15",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #413【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=HslbcwRvst8"
+        },
+        {
+          "date": "2026-12-08",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #412【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=2-LEH7fzwjE"
+        },
+        {
+          "date": "2026-12-01",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #411【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=FAMTxPOU4v8"
+        },
+        {
+          "date": "2026-11-24",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #410【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=J_ClG0QRp_I"
+        },
+        {
+          "date": "2026-11-17",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #409【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=0fmge01_TRI"
+        },
+        {
+          "date": "2026-11-10",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #408【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=36we1xtb4nw"
+        },
+        {
+          "date": "2026-11-03",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #407【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=CBpekE3F17o"
+        },
+        {
+          "date": "2026-10-27",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #406【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=UA6Blm4r9-Q"
+        },
+        {
+          "date": "2026-10-20",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #405【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=TibZkKBRuWU"
+        },
+        {
+          "date": "2026-10-13",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #404【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=n-_Imd8yquE"
+        },
+        {
+          "date": "2026-10-06",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #403【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=QuLflVdUmkI"
+        },
+        {
+          "date": "2026-09-29",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #402【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=P2hO-LWQu74"
+        },
+        {
+          "date": "2026-09-22",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #401【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=1RqeeY17FxU"
+        },
+        {
+          "date": "2026-09-15",
+          "title": "【シャニラジHBTK】はばたきラジオステーション #400【アイドルマスター】",
+          "url": "https://www.youtube.com/watch?v=eXXOivnydwk"
+        }
+      ]
+    },
     "releases": {
       "checked": "2026-12-30",
       "items": [
