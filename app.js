@@ -112,8 +112,11 @@ const row=(label,value)=>value?'<div class="row'+(/^\d+(回|件|曲|名|公演)$
 const outside=(v,t)=>v?'<a target="_blank" rel="noopener noreferrer" href="'+esc(v)+'">'+esc(t)+' ↗</a>':''
 const details=(...pairs)=>pairs.map(([t,v])=>row(t,esc(v))).join('')
 const showNames=a=>a.join(' ・ ')
-function entry(k,id,name,day,tag,info,people=[],body='',archive='',more=''){
- const x={id:String(id),name,day:date(day),tag,info,people,body,archive,rows:[],text:norm([name,day,tag,info,more,...people].join(' '))}
+function makeEntry(id,name,day,tag,info,people=[],body='',archive='',more=''){
+ return {id:String(id),name,day:date(day),tag,info,people,body,archive,rows:[],text:norm([name,day,tag,info,more,...people].join(' '))}
+}
+function entry(k,...values){
+ const x=makeEntry(...values)
  list[k].push(x);return x
 }
 function streamSeries(name,topics){
@@ -510,21 +513,40 @@ const songListLibrary=db.library.map(song=>{
 function prismSeriesName(r){
  return mvSeries(couplingDisc(r)||(/既存楽曲2DMV/.test(r.prismSeries)?r.recordings?.[0]?.album||'シリーズ別 2DMV':r.prismSeries)||r.registrationSeries||'その他')
 }
-function prismData(separate){
- list.prism=[]
- for(const [i,r] of (separate?prismRows(true):prismDefault).entries()){
+function prismEntries(rows){
+ return rows.map((r,i)=>{
  const singers=unique(r.singers.length?r.singers:r.recordings.flatMap(t=>t.singers))
  const types=formats(r.prism)
  const vocals=r.prism.vocals.status==='implemented'
  const displaySeries=prismSeriesName(r)
  const cameras=prismCameraFeatures(r.song).filter(g=>r.versionId?g.id===r.versionId:!g.title)
  const info=[displaySeries,...singers,...types,vocals?prismVocalLabel(r.prism.vocals):''].filter(Boolean).join(' ・ ')
- const x=entry('prism',i,r.title,r.implementation.date||'',stateNames[r.implementation.status],info,singers)
+ const x=makeEntry(i,r.title,r.implementation.date||'',stateNames[r.implementation.status],info,singers)
  x.text+=norm(' '+(r.song?.aliases||[]).join(' '))
+ if(r.version?.['バージョン分類']==='Another')x.text+=norm('アナザー')
  for(const g of cameras)x.text+=norm([...g.names,g.day,g.scheduled?'実装予定':'実装済'].join(' '))
- Object.assign(x,{sourceRow:r,song:r.song?.title,series:displaySeries,types,vocals,cameras})
+ return Object.assign(x,{sourceRow:r,song:r.song?.title,series:displaySeries,types,vocals,cameras})
+ }).sort((a,b)=>b.day.localeCompare(a.day))
+}
+const prismStandard=prismEntries(prismDefault)
+let prismVersions,prismHiddenVersions
+const prismSeparate=()=>prismVersions??=prismEntries(prismRows(true))
+function prismData(separate){
+ list.prism=[...(separate?prismSeparate():prismStandard)]
+}
+// Keep the standard matrix intact for a song search. If only a folded version
+// matches, use that version's date, singer and features in the results.
+function prismKeywordRows(q){
+ if(!q?.trim())return prismStandard
+ if(!prismHiddenVersions){
+  const key=x=>JSON.stringify([x.song,norm(x.name)])
+  const visible=new Set(prismStandard.map(key))
+  prismHiddenVersions=prismSeparate().filter(x=>x.song&&!visible.has(key(x)))
  }
- list.prism.sort((a,b)=>b.day.localeCompare(a.day))
+ const found=new Map()
+ for(const x of prismHiddenVersions)if(matches(x,q,'prism'))bucket(found,x.song,x)
+ if(!found.size)return prismStandard
+ return prismStandard.flatMap(x=>x.name===x.song&&found.has(x.song)&&!matches(x,q,'prism')?found.get(x.song):x)
 }
 prismData(false)
 function prismHeader([unit,label]){
@@ -2176,7 +2198,7 @@ function search(q){
  const sections=[]
  for(const k of Object.keys(labels)){
   if(k==='rank')continue
-  const a=browseRows(k).filter(x=>k==='member'?profileMatch(x,q):matches(x,q,k))
+  const a=(k==='prism'?prismKeywordRows(q):browseRows(k)).filter(x=>k==='member'?profileMatch(x,q):matches(x,q,k))
   if(!a.length)continue
   a.sort((x,y)=>k==='song'?songPriority(x,q)-songPriority(y,q):Number(kanaKey(y.name)===kanaKey(q))-Number(kanaKey(x.name)===kanaKey(q)))
   if(k==='event')a.sort((x,y)=>Number(eventDirectHit(y,q))-Number(eventDirectHit(x,q)))
@@ -3467,7 +3489,8 @@ function browse(k,params){
  }
  for(const btn of document.querySelectorAll('#eventTabs button'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.scope)===$('#sets').selectedIndex))
  const today=jpDay()
- current=data.filter(x=>
+ const candidates=k==='prism'&&!f.version&&!exactTitle?prismKeywordRows(f.q):data
+ current=candidates.filter(x=>
  (!facets||facets.accept(x))&&
  (!m.radioUnit?.length||m.radioUnit.includes(x.unit))&&
  (!f.airRole||(f.airRole==='ユニット回'?!!x.unit:airRoleMatch(x,f.airRole,m.person,f.logic)))&&
