@@ -2080,6 +2080,19 @@ main .jointSwitch button[aria-pressed=true]{background:white;color:#3836a3;box-s
 .jointGames .gameWhen time{font-variant-numeric:tabular-nums;font-weight:650}
 .jointGames .gameWhen a{display:inline-flex;align-items:center;min-height:36px;margin-left:auto;font-size:14px;color:#265486;white-space:nowrap}
 .jointGames .gameNote{line-height:1.65;color:#394c64}
+.outsideGames{margin:20px 0 14px}
+.outsideGames h3{font-size:16px;margin:0 0 8px;line-height:1.5}
+.outsideGames ul{margin:0;padding:0;background:white;list-style:none;border:1px solid #d9e2ee;border-radius:12px}
+.outsideGames li{padding:12px 14px}
+.outsideGames li+li{border-top:1px solid #d9e2ee}
+.outsideTitle,.outsideDate{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.outsideTitle b{font-size:15px;line-height:1.55}
+.outsideTitle span{font-size:13px;color:#215960;background:#e6f5f4;padding:2px 7px;border-radius:5px}
+.outsideTitle strong{font-size:13px;color:#803a18;background:#fff0db;padding:2px 7px;border-radius:5px}
+.outsideGames p{font-size:14px;margin:4px 0;color:#455874}
+.outsideDate{font-size:14px;justify-content:space-between;font-variant-numeric:tabular-nums;margin-top:4px}
+.outsideDate+.outsideDate{border-top:1px dashed #dce4ed}
+.outsideDate a{display:inline-flex;min-height:36px;align-items:center;font-size:13px;color:#265486}
 .jointGames .gameType{display:inline-block;border-radius:6px;background:#e4f6f3;color:#10635e;font-weight:700;font-size:14px;white-space:nowrap;padding:3px 9px}
 .jointGames [data-kind="譜面"]{background:#e5efff;color:#23528a}
 .jointGames :is([data-kind="DLC"],[data-kind="本編"]){background:#f1eafd;color:#674197}
@@ -2094,6 +2107,30 @@ main .jointSwitch button[aria-pressed=true]{background:white;color:#3836a3;box-s
 .jointMatrix .chosen{background:#efedff}
 .jointMatrix th a{color:#244d88;display:flex;align-items:center;justify-content:center;min-height:42px;text-decoration:underline;text-underline-offset:3px}
 .jointMatrix .noRecord{color:#74859f}
+.gameRelated{display:block;margin:16px 0;padding:13px 14px;background:#fff;border:1px solid #d9e2ee;border-radius:12px}
+.gameRelated div{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.gameRelated a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 10px;color:#244d88;background:#edf3ff;border-radius:8px;font-size:14px}
+.gameRelated small{display:block;color:#54647c;font-size:13px;line-height:1.5}
+.gameSongList{border:1px solid #d9e2ee;border-radius:12px;background:#fff;overflow:clip}
+.gameSongHeading,main a.gameSongHit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr) 16px;align-items:center;gap:12px;padding:12px 16px}
+.gameSongHeading{color:#394f6d;background:#edf2fa;font-size:14px}
+main a.gameSongHit{border-top:1px solid #e3e8f2;color:#203052;line-height:1.5;overflow-wrap:anywhere;text-decoration:none}
+main a.gameSongHit:hover,main a.gameSongHit:focus-visible{background:#f1f5ff}
+.gameSongHit>span:first-child{border-left:5px solid var(--unit,#96a9c7);padding-left:10px}
+.gameSongHit small{display:block;color:#51617a;margin-top:3px;line-height:1.5;font-size:13px}
+.gameSongHit svg{width:16px;color:#577395}
+.gameSongDates{display:flex;gap:5px 15px;flex-wrap:wrap;color:#435877;font-size:14px;font-variant-numeric:tabular-nums}
+.gameSongDates>span{white-space:nowrap}
+.gameSongDates b{color:#2e4f89}
+.jointMatrix th a .arrows{white-space:nowrap}
+@media(max-width:640px){
+ .gameSongHeading{display:none}
+ main a.gameSongHit{grid-template-columns:minmax(0,1fr) 15px;gap:5px;padding:12px}
+ .gameSongList a.gameSongHit:first-of-type{border-top:0}
+ .gameSongHit svg{grid-column:2;grid-row:1/3}
+ .gameSongDates{grid-column:1;padding-left:15px;font-size:13px}
+}
+@media(min-width:480px){.jointMatrix .narrowBreak{display:none}}
 @media(max-width:640px){
  .jointGames .gameFull{display:none}
  .jointBySong :is(th,td){padding:9px 8px;font-size:14px}
@@ -2102,10 +2139,17 @@ main .jointSwitch button[aria-pressed=true]{background:white;color:#3836a3;box-s
  .jointGames .gameWhen a{font-size:13px}
  .jointGames .gameType{padding:3px 5px;font-size:13px}
  .jointGames th small{display:table;margin:3px auto 0}
- .jointMatrix th:first-child{width:25%;font-size:clamp(11px,3.3vw,14px)}
- .jointMatrix :is(th,td){font-size:clamp(11px,3.2vw,14px);padding:7px 1px;line-height:1.4}
+ .jointMatrix th:first-child{width:21%;font-size:clamp(11px,3.3vw,14px)}
+ .jointMatrix :is(th,td){font-size:clamp(11px,3.1vw,14px);padding:7px 1px;line-height:1.4}
  .jointMatrix th a{line-break:strict;word-break:keep-all}
- .jointGames .jointMatrix .gameType{padding:3px 4px;font-size:clamp(12px,3.5vw,14px)}
+ .jointMatrix .gameFullPunct{display:none}
+ .jointGames .jointMatrix .gameType{padding:3px 1px;font-size:clamp(11px,3.3vw,14px)}
+ .jointMatrix th a span{min-width:0;line-break:strict;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.03em;font-size:inherit}
+ .jointMatrix th a span.arrows{display:inline-block;font-size:clamp(10px,3.1vw,14px);letter-spacing:-.11em}
+}
+@media(max-width:360px){
+ .jointMatrix th a span{letter-spacing:-.06em}
+ .jointMatrix th:first-child{width:20%}
 }
 
 .officialNews{margin:12px 0 0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;color:var(--ink)}
@@ -2146,7 +2190,7 @@ main .jointSwitch button[aria-pressed=true]{background:white;color:#3836a3;box-s
 }
 
 </style><main id="main"></main>
-<script src="data.js?v=646a93825e"></script><script src="app.js?v=7f7e068ff4"></script></html>
+<script src="data.js?v=7c23217964"></script><script src="app.js?v=35edf08d24"></script></html>
 
 
 
