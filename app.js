@@ -865,6 +865,7 @@ function songBody(x){
  (extra.length?'<section class="panel"><div class="flatTitle">配信・ソロコレなどの登録情報</div>'+extra.map(v=>'<p>'+esc(v)+'</p>').join('')+'</section>':'')
 }
 function releaseSource(v){
+ if(v.startsWith('https://starlit-season.idolmaster.jp/'))return 'スタマス公式'
  if(v.startsWith('https://columbia.jp/'))return '日本コロムビア'
  if(v.startsWith('https://catalog.bandainamcomusiclive.co.jp/'))return 'バンダイナムコミュージックライブ'
  if(v.startsWith('https://idolmaster-official.jp/'))return 'アイマスポータル'
@@ -877,7 +878,7 @@ function trackNameKey(text){return norm(text).replace(/[“”]/g,'"').replace(/
 // track, edition and a single matching source. Never borrow a base song's
 // player for a solo, remix, medley or another vocal lineup.
 function trackSource(a,t){
- if(t.media.length||a.project||t.titles.length!==1||!t.track)return ''
+ if(t.media.length||t.audioPage||a.project||t.titles.length!==1||!t.track)return ''
  const s=byTitle.get(t.titles[0])
  if(!s||!s.releaseAppearances.some(r=>r.disc===t.disc&&r.track===t.track&&r.kind===t.kind&&
    (r.album===a.title||a.aliases.includes(r.album))&&norm(r.officialTrackTitle)===norm(t.title)))return ''
@@ -945,7 +946,7 @@ function albumBody(a){
  const audioType=full?'release':edition?'version':stream?'stream':'song'
  const caption=stream?'配信版を再生'+(note?' · '+note:''):'音源を再生'
  const clips=source?player(source,caption,t.title+(note?'（'+note+'）':full?'（フル音源）':'')):
-  t.media.map(([name,v])=>player(v,name)).join('')
+  t.audioPage?outside(t.audioPage,'Apple Musicで見る'):t.media.map(([name,v])=>player(v,name)).join('')
  return '<div class="row discTrack">'+number+'<div'+(source?' class="trackAudio" data-audio="'+audioType+'"':'')+'>'+title+'<div class="discCredit">'+tags+(voice?'<div>'+voice+'</div>':'')+'</div>'+(names.length>1?names.map(n=>link('song',n)).join(' ／ '):'')+clips+'</div></div>'
  }).join('')
  const info=details(['商品情報',[a.product.catalogNumber,a.product.price,a.product.firstPress].filter(Boolean).join(' ／ ')],['公式分類',a.lantisCategories.join(' ／ ')],['掲載範囲',trackScope(a)])
@@ -2514,11 +2515,103 @@ function rankingOrigin(x){
  const interval=item.suffix==='日'?' ・ '+f.sort+' '+item.score+'日':''
  return '<p class="rankingOrigin"><small>ランキングの条件</small><strong>'+esc(rankDay(f))+'まで　'+item.rows.length+'回</strong><span>最終 '+esc(item.last)+esc(interval)+'</span><span>'+esc(fields.join(' ／ '))+'</span></p>'
 }
+const jointBrandColors={'合同':'#db3879','シャイニーカラーズ':'#52bbed','765PRO ALLSTARS':'#f34f6d','シンデレラガールズ':'#2681c8','ミリオンライブ！':'#ffc30b','SideM':'#0fbe94','学園アイドルマスター':'#f39800'}
+function jointAudioView(x,groups){
+ const claimed=new Set()
+ const opened=!!window.history.state?.otherBrands
+ const castLine=names=>names.map(n=>'<span>'+esc(n)+'</span>').join('')
+ function groupView(g){
+  const label=g.brand==='合同'?(groups.length-1)+'ブランド合同版':g.brand
+  const solos=Object.entries(g.solos||{})
+  function listen(title,url){
+   if(!url)return '<div class="editionLine"><span>'+esc(title)+'</span><small>CD収録</small></div>'
+   const id=playerId(url)
+   if(!id)return '<div class="editionLine"><span>'+esc(title)+'</span><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label+' '+title)+' をApple Musicで見る">Apple Music ↗</a></div>'
+   claimed.add(id)
+   return player(url,title,x.name+'　'+label+'　'+title)
+  }
+  const heading='<div class="editionHeading"><h3>'+esc(label)+'</h3>'+outside(g.source,'CD情報')+'</div>'
+  const names=g.credit?esc(g.credit):castLine(g.members)
+  const recording=listen(g.credit?'合同音源':g.members.length+'人版',g.audio)
+  const clips=(g.clips||[]).map(([t,v])=>listen(t,v)).join('')
+  let soloRows=''
+  if(solos.some(([,v])=>v)){
+   soloRows='<div class="editionSolo">ソロ版'+outside(g.soloSource,'ソロ収録盤')+'</div>'+solos.map(([n,v])=>listen(n,v)).join('')
+  }else if(solos.length){
+   const twins=solos.some(([n])=>n==='双海亜美・真美')
+   soloRows='<div class="editionSolo">ソロ版 '+solos.length+'音源'+(g.soloSource?outside(g.soloSource,'ソロ収録盤'):'<small>CD収録</small>')+'</div>'+
+    '<div class="editionNames">'+(twins?'双海亜美・真美は2人で1音源':'上記の'+solos.length+'人がそれぞれ歌唱')+'</div>'
+  }
+  return '<section class="editionGroup" style="--edition:'+jointBrandColors[g.brand]+'">'+heading+'<div class="editionNames">'+names+'</div>'+recording+clips+soloRows+'</section>'
+ }
+ const views=groups.map(groupView)
+ const supplements=groups.flatMap(g=>(g.supplements||[]).map(cd=>
+  '<section class="editionGroup" style="--edition:'+jointBrandColors[g.brand]+'"><div class="editionHeading"><h3>'+esc(cd.label)+'</h3>'+outside(cd.source,'CD情報')+'</div><div class="editionSolo">'+esc(cd.detail)+'</div><div class="editionNames">'+castLine(cd.members)+'</div></section>')).join('')
+ const more=x.media.filter(([,url])=>!claimed.has(playerId(url)))
+ const extra=more.length?'<div class="editionClips">'+more.map(([t,v])=>player(v,t)).join('')+'</div>':''
+ return '<div class="jointAudio"><div class="editionGrid">'+views.slice(0,2).join('')+'</div>'+
+  '<button type="button" class="editionToggle" aria-controls="otherBrandAudio" aria-expanded="'+opened+'"><span>'+(opened?'他ブランドの音源を閉じる':'他ブランドの音源を見る')+'</span><small>'+(groups.length-2)+'ブランド</small></button>'+
+  '<div id="otherBrandAudio" class="editionGrid"'+(opened?'':' hidden')+'>'+views.slice(2).join('')+supplements+'</div>'+extra+
+  '<p>▶ はこのページで再生できます。Apple Musicは曲別ページを開きます。サブスク対象外の音源もあります。</p></div>'
+}
+// Keep games with a closed service visible. A missing entry is never a negative.
+const jointGameList=[
+ ['prism','シャニソン','Song for Prism'],
+ ['enza','enza版','シャニマス'],
+ ['deresute','デレステ','スターライトステージ'],
+ ['theater','ミリシタ','シアターデイズ'],
+ ['starlit','スタマス','スターリットシーズン'],
+ ['tours','ツアマス','アイドルマスター TOURS'],
+ ['gakuen','学マス','学園アイドルマスター'],
+ ['stage','エムステ','SideM LIVE ON ST@GE!','2021-08-31'],
+ ['growing','サイスタ','SideM GROWING STARS','2023-07-31'],
+ ['poplinks','ポプマス','ポップリンクス','2022-07-21'],
+ ['mobam','モバM','SideM（Mobage）','2023-01-05'],
+ ['mobacg','モバマス','シンデレラガールズ（Mobage）','2023-03-30'],
+ ['spot','デレスポ','スターライトスポット','2025-08-21']
+]
+function jointGameView(x,compare){
+ const initial=s=>s.recordings.map(r=>r.sortDate).filter(Boolean).sort()[0]||'9999'
+ const songs=db.library.filter(s=>s.jointGames).sort((a,b)=>initial(a).localeCompare(initial(b)))
+ const current=byTitle.get(x.name)
+ const records=current.jointGames
+ const confirmed=jointGameList.filter(([id])=>records[id])
+ const gameLabel=([id,short,long,end])=>'<span title="'+esc(long)+'">'+esc(short)+'</span>'+(end?'<small title="'+esc(date(end))+' サービス終了">終了</small>':'')
+ const badge=kind=>'<span class="gameType" data-kind="'+esc(kind)+'">'+esc(kind)+'</span>'
+ const selector='<div class="jointSwitch" role="group" aria-label="ゲーム実装の表示"><button data-compare="0" aria-pressed="'+!compare+'">この曲の実装</button><button data-compare="1" aria-pressed="'+compare+'">合同'+songs.length+'曲を比較</button></div>'
+ const caption='<p class="jointNote">「終了」はサービス終了済みの作品です。実装を確認できない場合は「未確認」としています。</p>'
+ if(compare){
+  const titles=songs.map(s=>{
+   const text=s.title.split('（')[0]
+   const name=esc(text).replace('なんどでも笑おう','なんど<wbr>でも<wbr>笑おう').replace('GR@TITUDE','GR@<wbr>TITUDE').replace('VOY@GER','VOY@<wbr>GER')
+   const link='<a href="'+url('song',s.title)+'?view=games"'+(s===current?' data-current-game':'')+' aria-label="'+esc(s.title)+'の実装状況">'+name+'</a>'
+   return '<th scope="col"'+(s===current?' class="chosen"':'')+'>'+link+'</th>'
+  }).join('')
+  const rows=jointGameList.map(game=>{
+   const cells=songs.map(s=>{
+    const entry=s.jointGames[game[0]]
+    return '<td'+(s===current?' class="chosen"':'')+'>'+(entry?badge(entry[0]):'<span class="noRecord" aria-label="未確認">—</span>')+'</td>'
+   }).join('')
+   return '<tr><th scope="row">'+gameLabel(game)+'</th>'+cells+'</tr>'
+  }).join('')
+  return '<div class="jointGames">'+selector+'<p class="jointNote">曲名から実装日・収録内容へ。— は未確認です。</p>'+
+   '<table class="jointMatrix" aria-label="ブランド合同曲のゲーム別実装"><thead><tr><th scope="col">ゲーム</th>'+titles+'</tr></thead><tbody>'+rows+'</tbody></table>'+caption+'</div>'
+ }
+ const rows=confirmed.map(game=>{
+  const [id,,long,end]=game,[kind,day,note,source]=records[id]
+  return '<tr><th scope="row">'+gameLabel(game)+'<span class="gameFull">'+esc(long)+'</span></th><td><div class="gameWhen">'+badge(kind)+'<time datetime="'+esc(day)+'">'+esc(date(day))+'</time>'+outside(source,'出典')+'</div><div class="gameNote">'+esc(note)+'</div>'+(end?'<div class="gameEnd">'+esc(date(end))+' サービス終了</div>':'')+'</td></tr>'
+ }).join('')
+ const unknown=jointGameList.filter(([id])=>!records[id])
+ return '<div class="jointGames">'+selector+'<p class="gameTitle">'+esc(x.name)+'<small>'+confirmed.length+'作品に収録</small></p><table class="jointBySong" aria-label="ゲーム別の実装日と内容"><thead><tr><th scope="col">ゲーム</th><th scope="col">実装日・内容</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  (unknown.length?'<div class="noGameList"><b>実装未確認</b>'+unknown.map(game=>'<span>'+gameLabel(game)+'</span>').join('')+'</div>':'')+
+  '<p class="jointNote">譜面はリズムゲームで遊べる曲、選曲はライブに設定できる曲です。enza版は楽曲試聴の追加日を表示しています。</p>'+caption+'</div>'
+}
 function songView(x){
  const build=document.createElement('div')
  build.innerHTML=songBody(x)
  const media=build.querySelector('.media')
  if(media)media.remove()
+ const joint=byTitle.get(x.name)?.jointAudio
  const history=covers.historyFor(x.name)
  const filtered=history.filter(covers.included),used=filtered.length
  const delta=history.length-used
@@ -2534,12 +2627,42 @@ function songView(x){
  if(history.length)links.push('<a href="#covers?'+esc(new URLSearchParams({track:history[0].s}))+'">カバー・合同曲</a>')
  const related=links.length?'<div class="quick songRelated">'+links.join('')+'</div>':''
  main.innerHTML='<a href="#song">← 楽曲一覧</a><h1>'+esc(x.name)+'</h1>'+rankingOrigin(x)+credits.original+'<div class="songMetrics">'+[[x.category==='外部'?'収録盤発売日':'発売日',x.day||'—'],['初披露',filtered.at(-1)?.day||'—'],['最終披露',filtered[0]?.day||'—'],['共通設定の披露回数',used+'回']].map(([t,v])=>'<div><small>'+t+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+scope+tabFrame+related
- tabs(['楽曲情報','披露履歴','音源・映像'],i=>{
+ const view=new URLSearchParams(location.hash.split('?')[1]).get('view')
+ const hasGames=!!byTitle.get(x.name)?.jointGames
+ const names=['楽曲情報','披露履歴','音源・映像']
+ if(hasGames)names.push('ゲーム実装')
+ tabs(names,i=>{
  if(i===0)return credits.other+versionLinks(x)+build.innerHTML
+ if(i===3&&hasGames)return jointGameView(x,!!window.history.state?.gameCompare)
+ if(i===2&&joint)return jointAudioView(x,joint)+xPosts('song',x.name)
  if(i===2)return xPosts('song',x.name)+(media?'<section class="panel media"><div class="mediaHeading"><div class="mediaCount">全'+media.querySelectorAll('.clip').length+'件</div></div>'+[...media.querySelectorAll('.clip')].map(el=>el.outerHTML).join('')+'</section>':'YouTube動画は未登録です。')
  return covers.historyView(x.name,window.history.state?.vocal)
+ },joint&&view==='audio'?2:hasGames&&view==='games'?3:0)
+ if(hasGames)$('#tabMenu').addEventListener('click',e=>{
+  if(e.target.closest('[data-tab]')&&$('#tabBody').getBoundingClientRect().top<$('#tabMenu').offsetHeight)
+   $('#tabBody').scrollIntoView({block:'start',behavior:'instant'})
  })
  $('#tabBody').onclick=e=>{
+ const comparison=e.target.closest('.jointSwitch [data-compare],[data-current-game]')
+ if(comparison){
+  e.preventDefault()
+  const gameCompare=comparison.dataset.compare==='1'
+  remember({gameCompare})
+  $('#tabBody').innerHTML=jointGameView(x,gameCompare)
+  $('.jointSwitch [aria-pressed=true]').focus({preventScroll:true})
+  return
+ }
+ const toggle=e.target.closest('.editionToggle')
+ if(toggle){
+  const panel=$('#otherBrandAudio'),open=panel.hidden
+  if(!open)panel.querySelector('[data-play][aria-expanded=true]')?.click()
+  panel.hidden=!open
+  toggle.setAttribute('aria-expanded',String(open))
+  toggle.querySelector('span').textContent=open?'他ブランドの音源を閉じる':'他ブランドの音源を見る'
+  remember({otherBrands:open})
+  if(open&&toggle.getBoundingClientRect().bottom>window.innerHeight-220)toggle.scrollIntoView({block:'start'})
+  return
+ }
  const btn=e.target.closest('[data-vocal]')
  if(btn){
   remember({vocal:btn.dataset.vocal})

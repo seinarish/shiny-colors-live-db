@@ -2030,8 +2030,85 @@ main #discTracks .trackAudio button[data-play]:before{flex-basis:30px;height:30p
  main #discTracks .trackAudio:not(:has(iframe)) .clip{grid-area:1 / 2 / 3 / 3;margin-top:0;align-self:center}
 }
 main .mediaHeading .flatTitle{margin:0}
+main .jointAudio{margin:16px 0;color:#1c2d47}
+main .editionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+main .editionGrid[hidden]{display:none}
+main .editionGroup,main .editionClips{margin:0;padding:12px 18px 8px;min-width:0;border:1px solid #dce3ee;border-radius:14px;background:white;box-shadow:0 2px 6px #23365205}
+main .editionGroup{border-top:5px solid var(--edition)}
+main .editionHeading,main .editionSolo,main .editionLine{display:flex;align-items:center;gap:4px 10px;justify-content:space-between;flex-wrap:wrap;line-height:1.45}
+main .editionHeading h3{font-size:17px;font-weight:750;line-height:1.5;margin:0;color:#142843;overflow-wrap:anywhere}
+main .editionNames{font-size:14px;color:#425674;line-height:1.6;margin:1px 0 9px;overflow-wrap:anywhere}
+main .editionNames span{display:inline-block;margin-right:10px}
+main .editionSolo{font-size:14px;color:#455b77;font-weight:700;background:#f1f5fa;margin-top:5px;padding:5px 9px;border-radius:6px}
+main .jointAudio a{font-size:14px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap;color:#265783;font-weight:600}
+main .editionLine{min-height:50px;font-size:15px;font-weight:650}
+main .editionLine small{font-size:13px;color:#50607a}
+main .editionLine+.editionLine,main .editionLine+.clip{border-top:1px solid var(--line)}
+main .editionClips{margin-top:12px;padding-block:4px}
+main .editionToggle{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;width:100%;min-height:50px;margin:14px 0;padding:10px 8px;background:#e9f1ff;border:1px solid #b9ccea;color:#224b81;font-size:16px;font-weight:700;border-radius:12px}
+main .editionToggle small{font-size:13px;color:#385885}
+main .editionToggle:after{content:'';width:8px;height:8px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin:-4px 4px 0 0}
+main .editionToggle[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
+main .editionToggle:hover{background:#ddeafe}
+main .editionToggle{scroll-margin-top:76px}
+main .editionSolo+.editionNames{margin:8px 0}
+main .jointAudio>p{font-size:14px;color:#50607a;line-height:1.65;margin:12px 0}
+@media(max-width:760px){
+ main .editionGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ main .editionGroup,main .editionClips{padding-inline:12px}
+ main .editionToggle{gap:5px 8px;font-size:15px}
+ main .jointAudio .clip button[data-play]{gap:7px}
+ main .jointAudio .clip button[data-play]:before{flex-basis:30px;height:30px}
+}
+main[data-page=song] #tabMenu:has([data-tab="3"]){grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+main[data-page=song] #tabMenu:has([data-tab="3"]) button{padding:9px 0;min-height:44px;font-size:clamp(12px,3.55vw,16px);white-space:nowrap}
+main[data-page=song] #tabMenu:has([data-tab="3"])+#tabBody{scroll-margin-top:68px}
+.jointGames .gameTitle{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:16px;font-weight:700;line-height:1.55;margin:14px 0 10px}
+.jointGames .gameTitle small{color:#526483;font-size:13px;font-weight:600}
+.jointGames{margin:12px 0 20px;color:#203052;font-size:15px}
+.jointSwitch{display:flex;gap:4px;background:#e8edf8;padding:4px;border-radius:12px;margin:0 0 14px;width:min(100%,430px)}
+main .jointSwitch button{flex:1;min-height:42px;color:#465676;font-weight:650;font-size:15px;margin:0;padding:5px 3px;background:none;border:0;border-radius:9px}
+main .jointSwitch button[aria-pressed=true]{background:white;color:#3836a3;box-shadow:0 1px 5px #1d427124}
+.jointGames table{table-layout:fixed;width:100%;background:#fff;line-height:1.5;border:1px solid #d9e2ee;border-radius:12px;overflow:clip}
+.jointGames :is(th,td){border:0;border-bottom:1px solid #e3e8f2;min-width:0;max-width:none;position:static;color:#203052;background:white;padding:10px 14px;text-align:left;font-size:15px;overflow-wrap:anywhere}
+.jointGames thead th{background:#e9eff8;font-size:14px;color:#394f6d}
+.jointGames tbody tr:last-child>*{border:0}
+.jointGames th:first-child{width:27%;background:#f3f7fc}
+.jointGames th small{display:inline-block;margin-left:5px;font-size:11px;color:#715531;background:#f8efde;border-radius:4px;padding:1px 4px;vertical-align:1px}
+.jointGames .gameFull,.jointGames .gameEnd{display:block;margin-top:4px;font-size:13px;color:#53647c;font-weight:400}
+.jointGames .gameWhen,.noGameList{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}
+.jointGames .gameWhen time{font-variant-numeric:tabular-nums;font-weight:650}
+.jointGames .gameWhen a{display:inline-flex;align-items:center;min-height:36px;margin-left:auto;font-size:14px;color:#265486;white-space:nowrap}
+.jointGames .gameNote{line-height:1.65;color:#394c64}
+.jointGames .gameType{display:inline-block;border-radius:6px;background:#e4f6f3;color:#10635e;font-weight:700;font-size:14px;white-space:nowrap;padding:3px 9px}
+.jointGames [data-kind="譜面"]{background:#e5efff;color:#23528a}
+.jointGames :is([data-kind="DLC"],[data-kind="本編"]){background:#f1eafd;color:#674197}
+.jointGames :is([data-kind="フェス"],[data-kind="BGM"],[data-kind="試聴"]){background:#fff2d7;color:#80541a}
+.jointGames .jointNote,.noGameList{margin:10px 0;font-size:14px;line-height:1.65;color:#51617a}
+.noGameList{background:white;border:1px solid #dce4ed;border-radius:10px;padding:12px 14px}
+.noGameList b{color:#354661}
+.noGameList>span{display:inline-flex;align-items:center;gap:4px}
+.noGameList small{color:#7a622b;font-size:11px}
+.jointMatrix :is(td,th){text-align:center;padding:8px 2px;border-right:1px solid #e3e8f2}
+.jointMatrix th:first-child{width:20%;font-size:14px}
+.jointMatrix .chosen{background:#efedff}
+.jointMatrix th a{color:#244d88;display:flex;align-items:center;justify-content:center;min-height:42px;text-decoration:underline;text-underline-offset:3px}
+.jointMatrix .noRecord{color:#74859f}
+@media(max-width:640px){
+ .jointGames .gameFull{display:none}
+ .jointBySong :is(th,td){padding:9px 8px;font-size:14px}
+ .jointBySong th:first-child{width:30%;padding:9px 5px;text-align:center;font-size:13px}
+ .jointGames .gameWhen{gap:2px 6px}
+ .jointGames .gameWhen a{font-size:13px}
+ .jointGames .gameType{padding:3px 5px;font-size:13px}
+ .jointGames th small{display:table;margin:3px auto 0}
+ .jointMatrix th:first-child{width:25%;font-size:clamp(11px,3.3vw,14px)}
+ .jointMatrix :is(th,td){font-size:clamp(11px,3.2vw,14px);padding:7px 1px;line-height:1.4}
+ .jointMatrix th a{line-break:strict;word-break:keep-all}
+ .jointGames .jointMatrix .gameType{padding:3px 4px;font-size:clamp(12px,3.5vw,14px)}
+}
 </style><main id="main"></main>
-<script src="data.js?v=aa6c350f2f"></script><script src="app.js?v=a636641380"></script></html>
+<script src="data.js?v=646a93825e"></script><script src="app.js?v=7859ef3052"></script></html>
 
 
 
