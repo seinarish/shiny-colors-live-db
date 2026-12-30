@@ -3368,6 +3368,30 @@ div.lpbLine b {color:#92511a}
 .relLinks a {margin:8px 0}
 .relLinks a svg {width:18px}
 .relPair {margin:16px 0;gap:14px}
+.relProfiles {display:grid;grid-template-columns:1fr 1fr;gap:38px;margin:-9px 0 12px}
+.relFind,.relProfiles a,.relPeers article>a span {display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.relFind,.relProfiles a,.relPeers article div a,.relMembers a {padding:6px 10px;min-height:38px;border-radius:9px;text-decoration:none;color:#125963;background:#e1f3f3;font-weight:650;font-size:14px}
+.relFind[aria-current],.relProfiles a[aria-current] {background:#116871;color:#fff}
+.relPage :is(.relFind,.relProfiles,.relPeers) svg {width:17px;height:17px;flex-shrink:0}
+.relPeersFilter,.relPeers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.relPeersFilter>* {width:100%}
+.relPeers article {min-width:0;background:white;border:1px solid #dce4eb;border-left:5px solid var(--person);border-radius:11px;padding:0 14px 12px}
+.relPeers article>a {display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:6px;text-decoration:none;color:#152f46;font-size:17px}
+.relPeers article>a span {font-weight:600;color:#15596c;font-size:14px}
+.relPeers article div {display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.relPeers article div a {min-height:32px;font-size:13px}
+.relPage :is(.relPeers,.relMembers,.relProfiles) a:hover {text-decoration:underline}
+@media(max-width:760px) {
+  .relProfiles {margin:-4px 0 7px;gap:21px}
+  .relProfiles a {font-size:13px;text-align:center;gap:0;padding:6px 3px;min-height:42px;text-wrap:balance}
+  .relPeersFilter,.relPeers {grid-template-columns:minmax(0,1fr);gap:7px}
+  .relFind {padding:6px 8px;font-size:13px}
+}
+@media(max-width:370px) {
+  .relProfiles a svg,.relFind svg {display:none}
+  .relProfiles {gap:8px}
+  .relHead h1 {font-size:17px}
+}
 .relPair>span {font-size:22px;color:#5e758b}
 .relPerson {flex:1;min-width:0;background:#fff;border:1px solid #d6e1e9;border-radius:13px;padding:10px 14px;position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 12px}
 .relPerson::before {content:'';position:absolute;inset:0 auto 0 0;width:6px;background:var(--person)}
@@ -4666,8 +4690,55 @@ main .cwCatalog .ccGarment .ccRelated{padding-block:5px}
  .discover small{margin-top:1px}
 }
 
+.cpProfile{color:#142e46;min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.cpProfile>header{padding:15px 18px;border:1px solid #d7e2ed;border-left:6px solid var(--cpColor);border-radius:12px;background:white}
+main .cpProfile h2,main .cpProfile h3{margin:0;padding:0;background:none;border:0;color:inherit;line-height:1.5}
+main .cpProfile h2{font-size:21px}
+main .cpProfile h3{font-size:16px;font-weight:650}
+main .cpProfile header p{margin:4px 0 0;color:#425a72}
+main .cpProfile a{color:#115781;text-decoration:none}
+main .cpProfile a:hover{text-decoration:underline}
+.cpLinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+main .cpLinks a{display:inline-flex;align-items:center;font-size:14px;font-weight:650;background:#eaf4fa;border-radius:8px;min-height:39px;padding:6px 11px;max-width:100%}
+.cpProfile small{display:block;font-size:13px;color:#516782;margin-top:4px}
+.cpTabs,.cpFilter{display:grid;gap:7px}
+.cpTabs{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 10px}
+main .cpTabs button{padding:7px 3px;display:flex;gap:5px;align-items:center;justify-content:center;color:#23465b;font-size:15px;font-weight:650}
+main .cpTabs button b{font-size:13px;font-variant-numeric:tabular-nums}
+main .cpTabs button:disabled{color:#6c7988;background:#edf1f6;cursor:default}
+main .cpTabs button[aria-pressed=true]{background:#145e6d;border-color:#145e6d;color:white}
+.cpFilter{grid-template-columns:minmax(0,1fr) minmax(170px,30%)}
+.cpFilter :is(select,input){width:100%;min-width:0}
+main .cpFilter select{font-size:14px}
+main .cpSummary,main .cpFoot{margin:10px 0;font-size:13px;color:#52667e}
+.cpSummary b{color:#1a3b53;white-space:nowrap}
+.cpRows{background:white;border:1px solid #d7e2ed;border-radius:12px}
+.cpRows>article{padding:13px 17px;position:relative}
+.cpRows>article+article{border-top:1px solid #e2eaf1}
+.cpRows>article:has(.cpSource){padding-right:90px}
+.cpRows>p{padding:12px 16px}
+.cpRows .cpMeta,.cpRows time{font-size:13px;color:#435c74;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:3px}
+.cpRows .cpMeta time{margin-bottom:0}
+.cpMeta span:first-child{font-weight:650;color:#14606e}
+.cpSource{position:absolute;right:12px;top:12px}
+.cpSource a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:60px;border-radius:7px;font-size:14px;background:#eef4f8}
+@media(max-width:640px){
+ .cpProfile>header,.cpRows>article{padding:12px}
+ .cpTabs,.cpFilter{gap:5px}
+ main .cpTabs button{font-size:14px;gap:4px}
+ main .cpLinks a{font-size:13px;padding:6px 9px}
+ .cpRows>article:has(.cpSource){padding-right:76px}
+ .cpSource{right:8px}
+ .cpFilter{grid-template-columns:minmax(0,1fr) 42%}
+ main .cpFilter select{padding-inline:5px;font-size:13px}
+}
+@media(max-width:365px){
+ main .cpTabs button{font-size:13px;gap:3px}
+ .cpFilter{grid-template-columns:1fr}
+}
+
 </style><main id="main"></main>
-<script src="data.js?v=aaaf73800f"></script><script src="app.js?v=37d1de18ec"></script></html>
+<script src="data.js?v=aaaf73800f"></script><script src="app.js?v=3064cbd71f"></script></html>
 
 
 

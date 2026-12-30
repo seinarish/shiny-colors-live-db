@@ -4632,11 +4632,12 @@ const relLink = (first,second='',view='') => {
 }
 function castRelationLinks(names){
   return '<div class="relLinks">'+names.filter(n=>["関根瞳", "近藤玲奈", "峯田茉優", "礒部花凜", "菅沼千紗", "八巻アンナ", "成海瑠奈", "希水しお", "結名美月", "河野ひより", "白石晴香", "永井真里子", "丸岡和佳奈", "涼本あきほ", "黒木ほの香", "前川涼子", "芝崎典子", "田中有紀", "幸村恵理", "北原沙弥香", "和久井優", "土屋李央", "田嶌紗蘭", "岡咲美保", "紫月杏朱彩", "山根綺", "川口莉奈", "三川華月", "小澤麗那"].includes(n)).map(n=>
-    '<a href="'+relLink(n)+'">'+esc(n)+'の共演を見る '+icon('next')+'</a>').join('')+'</div>'
+    '<a href="'+relLink(n)+'">'+esc(n)+'の共演を見る '+icon('next')+'</a>'+
+    '<a href="'+relLink(n,'','profile')+'">'+esc(n)+'のプロフィール '+icon('next')+'</a>').join('')+'</div>'
 }
 // A date alone is not a link. In particular a festival and a different live
 // can share a date, and a broadcast can also be listed as a performance.
-const sectionFiles={"activities.js": "activities.js?v=a83158d6e68a", "partners.js": "partners.js?v=9fa052458bf2", "cards.js": "cards.js?v=3941890eb7fe"};
+const sectionFiles={"activities.js": "activities.js?v=a83158d6e68a", "partners.js": "partners.js?v=6b5d346b1f97", "cards.js": "cards.js?v=3941890eb7fe"};
 // Only public assets from the current build can become script URLs.
 const sectionLoads=new Map()
 let loadTicket=0
