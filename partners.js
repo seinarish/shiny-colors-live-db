@@ -112,23 +112,62 @@ function showCastRelations(params){
   const view=Object.hasOwn(views,params.get('view'))||['profile','partner','peers'].includes(params.get('view'))?params.get('view'):'history'
   const option=(value,text,current)=>'<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(text)+'</option>'
   const tone=n=>profiles.people[n]?.color||db.idolColors[personInfo(n)?.[0]]||'#677993'
-  function chooser(which,name,choices){
+  function options(name,choices){
     const groups=new Map()
     for(const n of choices){
       const unit=personInfo(n)?.[2]||'その他の出演者'
       if(!groups.has(unit))groups.set(unit,[])
       groups.get(unit).push(n)
     }
-    return '<label class="relPerson" style="--person:'+tone(name)+'"><span>'+which+'人目</span>'+
-      '<select aria-label="'+which+'人目のキャスト">'+[...groups].map(([u,names])=>
-        '<optgroup label="'+esc(u)+'">'+names.map(n=>option(n,n,name)).join('')+'</optgroup>').join('')+'</select>'+
-      '<small>'+esc(personInfo(name)?.[0]||'その他の出演者')+'</small></label>'
+    return [...groups].map(([u,names])=>
+      '<optgroup label="'+esc(u)+'">'+names.map(n=>option(n,n,name)).join('')+'</optgroup>').join('')
+  }
+  const filters=['scope','kind','year','q']
+  function pairRoute(target,source){
+    const q=new URLSearchParams({first:a,second:b,view:target})
+    if(Object.hasOwn(views,source))q.set('from',source)
+    if(source==='history'||target==='history'){
+      for(const k of filters)if(params.get(k))q.set(k,params.get(k))
+    }
+    return '#relationship?'+q
+  }
+  if(view==='profile'||view==='partner'){
+    const person=view==='profile'?a:b
+    const from=Object.hasOwn(views,params.get('from'))?params.get('from'):'history'
+    const idol=profiles.people[person]?.idol
+    const fromMember=!!idol&&view==='profile'&&!params.has('second')
+    const back=fromMember?url('member',idol)+'?credit='+encodeURIComponent(person):pairRoute(from)
+    const label=fromMember?'メンバー詳細':views[from]
+    main.innerHTML='<div class="relPage relSolo"><a class="relBack" href="'+esc(back)+'">← '+label+'に戻る</a>'+
+      '<div class="relHead"><h1>キャストプロフィール</h1>'+
+      '<select class="relSwitch" aria-label="プロフィールを切り替える"><option value="">キャストを変更</option>'+
+      options('',seconds)+'</select></div><div id="relBody"></div></div>'
+    main.querySelector('.relSwitch').onchange=e=>{
+      const next=e.target.value
+      e.target.value=''
+      if(!next||next===person)return
+      if(next===a||next===b&&!fromMember)location.hash=pairRoute(next===a?'profile':'partner',from)
+      else if(view==='partner'||!casts.includes(next))location.hash=relLink(a,next,'partner')
+      else location.hash=relLink(next,fromMember?'':b,'profile')
+    }
+    return renderCastProfile($('#relBody'),person)
+  }
+  if(view==='peers'){
+    main.innerHTML='<div class="relPage"><a class="relBack" href="'+relLink(a,b)+'">← 共演履歴に戻る</a>'+
+      '<div class="relHead"><h1>共演相手を探す</h1><select aria-label="基準のキャスト">'+options(a,casts)+'</select></div>'+
+      '<div id="relBody"></div></div>'
+    main.querySelector('.relHead select').onchange=e=>{location.hash=relLink(e.target.value,'','peers')}
+    return showPeers($('#relBody'),a,b,params,key,tone)
+  }
+  function chooser(which,name,choices){
+    const role=personInfo(name)?.[0]||profiles.people[name]?.character||'その他の出演者'
+    return '<div class="relPerson" style="--person:'+tone(name)+'"><small>'+esc(role)+'</small>'+
+      '<select aria-label="'+which+'人目のキャスト">'+options(name,choices)+'</select>'+
+      '<a class="relProfileLink" aria-label="'+esc(name)+'のプロフィール" href="'+esc(pairRoute(which===1?'profile':'partner',view))+'">プロフィール'+icon('next')+'</a></div>'
   }
   const agencyLabel=r=>'<span class="relCommon">'+esc(r.agency)+'　'+esc(r.status)+'</span>'
-  const subviews=[['profile',a],['partner',b]]
-  main.innerHTML='<div class="relPage"><div class="relHead"><h1>キャストの関係性</h1><a class="relFind" href="'+relLink(a,b,'peers')+'"'+(view==='peers'?' aria-current="page"':'')+'>'+icon('search')+'相手を探す</a></div>'+
+  main.innerHTML='<div class="relPage"><div class="relHead"><h1>キャストの関係性</h1><a class="relFind" href="'+relLink(a,b,'peers')+'">'+icon('search')+'相手を探す</a></div>'+
     '<div class="relPair">'+chooser(1,a,casts)+'<span aria-hidden="true">×</span>'+chooser(2,b,partners)+'</div>'+
-    '<div class="relProfiles">'+subviews.map(([k,n])=>'<a href="'+relLink(a,b,k)+'"'+(view===k?' aria-current="page"':'')+'>'+esc(n)+'のプロフィール '+icon('next')+'</a>').join('')+'</div>'+
     '<div class="relTabs">'+Object.entries(views).map(([name,label])=>
       '<a href="'+relLink(a,b,name)+'"'+(view===name?' aria-current="page"':'')+'>'+label+
       (name==='agencies'?'':' <b>'+(name==='history'?pair.sessions.length:pair.groups.length)+'</b>')+'</a>').join('')+'</div>'+
@@ -138,11 +177,6 @@ function showCastRelations(params){
   second.onchange=()=>{location.hash=relLink(a,second.value,view)}
   const body=$('#relBody')
   const chip=n=>'<span class="relName" style="--person:'+tone(n)+'">'+esc(n)+'</span>'
-  if(view==='profile'||view==='partner'){
-    const isFirst=view==='profile'
-    return renderCastProfile(body,isFirst?a:b,isFirst?b:a)
-  }
-  if(view==='peers')return showPeers(body,a,b,params,key,tone)
   if(view==='groups'){
     body.innerHTML='<h2>共通のユニット・企画</h2>'+
       (pair.groups.length?'<p>所属メンバーの記録です。担当した時期が異なる場合があります。</p>'+
@@ -219,6 +253,10 @@ function showCastRelations(params){
     const q=new URLSearchParams({first:a,second:b})
     for(const [k,v] of Object.entries({scope,kind:kind.value,year:year.value,q:search.value}))if(v)q.set(k,v)
     window.history.replaceState(window.history.state,'','#relationship?'+q)
+    params=q
+    main.querySelectorAll('.relProfileLink').forEach((link,i)=>{
+      link.href=pairRoute(i?'partner':'profile','history')
+    })
     draw()
   }
   buttons.forEach(btn=>btn.onclick=()=>{scope=btn.value;update()})
@@ -228,7 +266,7 @@ function showCastRelations(params){
 }
 
 // Only projected public facts are available here. All filters are per visit.
-function renderCastProfile(root,name,partner){
+function renderCastProfile(root,name){
   const {people,interviews,events,asOf,historyAsOf}=relSnapshot.profiles
   const person=people[name]
   if(!person){root.textContent='プロフィールの登録がありません。';return}
@@ -239,32 +277,45 @@ function renderCastProfile(root,name,partner){
   const link=(address,text)=>address?outside(address,text):esc(text)
   const labels={basic:'プロフィール',sns:'SNS',service:'サービス',unit:'ユニット',music:'音楽',program:'番組',community:'コミュニティ',video:'動画',blog:'ブログ'}
   const role=person.idol||person.character
-  const intro=[role&&role+' 役',person.unit,person.projectUnit&&'PJ: REFRAC7IONS　'+person.projectUnit].filter(Boolean)
-  const links=person.links.filter(([title])=>title!=='チョクメ！'||!ended)
-  const official=links.map(([title,u])=>{
-    const handle=new URL(u)
-    return outside(u,title+(['twitter.com','x.com'].includes(handle.hostname)?' @'+handle.pathname.split('/')[1]:''))
-  }).join('')
-  const closing=cutoff?'<small>'+link(announcement,'チョクメ！ '+cutoff.replaceAll('-','/')+(ended?' 配信終了':' 配信終了予定'))+'</small>':''
+  const roleText=person.idol?'<a href="'+esc(url('member',person.idol)+'?credit='+encodeURIComponent(name))+'">'+esc(role)+' ›</a>':esc(role||'')
+  const facts=[['担当',roleText],['ユニット',esc(person.unit)],['REFRAC7IONS',esc(person.projectUnit)]]
+    .filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
   const activity=a=>{
     const closing=a.title==='チョクメ！'&&a.end===cutoff
     const status=closing?(ended?'終了':'終了予定'):a.status
     const url=closing&&ended?'':a.url
-    const category=a.voice?'本人名義':a.group==='unit'?'その他の名義':labels[a.group]
+    const category=a.voice?'本人名義':a.group==='unit'?'その他の名義':a.group==='program'?status:labels[a.group]
+    const handle=url&&url.match(/^https:\/\/(?:twitter|x)\.com\/([\w]+)\/?$/)
+    const title=a.title+(handle?' @'+handle[1]:'')
     const period=a.start&&a.end?showDate(a.start)+' ～ '+showDate(a.end):a.start?showDate(a.start)+' 開始':a.end?showDate(a.end)+' 終了'+(closing&&!ended?'予定':''):''
     const peers=a.members.filter(n=>n!==name)
     const source=closing?announcement:a.source
-    const meta=[category,status!=='未確認'?status:'',period].filter(Boolean)
-    return {category,search:[a.title,category,status,a.start,a.end,...a.members],html:
-      '<article><div class="cpMeta">'+meta.map(m=>'<span>'+m+'</span>').join('')+'</div>'+
-      '<h3>'+link(url,a.title)+'</h3>'+
+    const meta=[a.group==='program'?'':category,status!=='未確認'?status:'',period].filter(Boolean)
+    return {category,search:[title,category,status,a.start,a.end,...a.members],html:
+      '<article>'+(meta.length?'<div class="cpMeta">'+meta.map(m=>'<span>'+esc(m)+'</span>').join('')+'</div>':'')+
+      '<h3>'+link(url,title)+'</h3>'+
       (peers.length?'<small>ほかの登録メンバー　'+peers.map(esc).join('、')+'</small>':'')+
       (source&&source!==url?'<div class="cpSource">'+outside(source,'出典')+'</div>':'')+'</article>'}
   }
   const shows=events.filter(e=>e.members.includes(name))
   const talks=interviews.filter(i=>i.people.includes(name))
   const units=person.activities.filter(a=>a.group==='unit').sort((a,b)=>Number(b.voice)-Number(a.voice))
-  const other=person.activities.filter(a=>a.group!=='unit')
+  const programs=person.activities.filter(a=>a.group==='program')
+  const offices=relSnapshot.agencies[name]||[]
+  const isOffice=a=>a.group==='basic'&&offices.some(r=>r.agency===a.title)
+  const affiliations=offices.map(r=>{
+    const a=person.activities.find(a=>isOffice(a)&&a.title===r.agency)
+    const period=[r.start||a?.start,r.end||a?.end].map(d=>d?showDate(d):'')
+    const meta=[esc(r.status),period.some(Boolean)?period.join(' 〜 '):''].filter(Boolean)
+    return {category:r.status,search:[r.agency,r.status,...period],html:'<article><div class="cpMeta">'+
+      meta.map(m=>'<span>'+m+'</span>').join('')+'</div><h3>'+link(a?.url,r.agency)+'</h3>'+
+      (a?.source&&a.source!==a.url?'<div class="cpSource">'+outside(a.source,'出典')+'</div>':'')+'</article>'}
+  })
+  const other=person.activities.filter(a=>!['unit','program'].includes(a.group)&&!isOffice(a))
+  for(const [title,address] of person.links){
+    if(!person.activities.some(a=>a.url===address)&&!(title==='チョクメ！'&&ended))
+      other.push({title,url:address,members:[],group:'basic',status:'未確認'})
+  }
   const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
   const concert=e=>{
     const day=date(e.date),title=norm(e.title)
@@ -276,16 +327,17 @@ function renderCastProfile(root,name,partner){
     '<article><div class="cpMeta"><time>'+showDate(i.date)+'</time><span>'+esc(i.medium)+'</span><span>'+esc(i.form)+'</span></div>'+
     '<h3>'+link(i.url,i.topic||i.media)+'</h3><small>'+esc(i.media)+'</small></article>'})
   const sections=[
-    ['名義',units.map(activity),'名義の区分','本人名義のユニットを先に表示します。掲載メンバーの参加時期は異なる場合があります。'],
-    ['活動',other.map(activity),'活動の種類','番組やサービスの掲載情報です。現在の出演・配信状況はリンク先をご確認ください。'],
-    ['公演',shows.map(concert),'公演年','出演記録のある公演です。公演名のリンクからセットリストを確認できます。'],
-    ['取材',talks.map(article),'掲載形式','誌面の取材は雑誌の紹介ページなどに移ります。']
+    ['ユニット',units.map(activity),'参加名義','メンバーごとに参加時期が異なる場合があります。'],
+    ['番組',programs.map(activity),'活動状況',''],
+    ['出演公演',shows.map(concert),'公演年','リンクのある公演はセトリを開けます。'],
+    ['取材',talks.map(article),'掲載形式',''],
+    ['所属履歴',affiliations,'所属状況',''],
+    ['SNS・リンク',other.map(activity),'種類','']
   ]
   let active=sections.findIndex(([,rows])=>rows.length)
   if(active<0)active=0
   root.innerHTML='<section class="cpProfile"><header style="--cpColor:'+(person.color||'#237484')+'">'+
-    '<h2>'+esc(name)+'</h2>'+(intro.length?'<p>'+intro.map(esc).join(' ／ ')+'</p>':'')+
-    (official?'<div class="cpLinks">'+official+'</div>':'')+closing+'</header>'+
+    '<h2>'+esc(name)+'</h2>'+(facts?'<dl class="cpFacts">'+facts+'</dl>':'')+'</header>'+
     '<div class="cpTabs" aria-label="プロフィールの表示項目">'+sections.map(([label,rows],i)=>
       '<button type="button" data-cp="'+i+'"'+(!rows.length?' disabled':'')+'>'+label+' <b>'+rows.length+'</b></button>').join('')+'</div>'+
     '<div class="cpFilter"><input type="search" placeholder="キーワードで検索" aria-label="記録内を検索"><select></select></div>'+
@@ -295,7 +347,7 @@ function renderCastProfile(root,name,partner){
   const draw=()=>{
     const [,items,,note]=sections[active],words=input.value.split(/\s+/).map(norm).filter(Boolean)
     const matches=items.filter(r=>(!select.value||select.value===r.category)&&words.every(w=>norm(r.search.join(' ')).includes(w)))
-    root.querySelector('.cpSummary').innerHTML='<b aria-live="polite">'+matches.length+'件</b>　'+note
+    root.querySelector('.cpSummary').innerHTML='<b aria-live="polite">'+sections[active][0]+'　'+matches.length+'件</b>'+(note?'　'+note:'')
     root.querySelector('.cpRows').innerHTML=matches.map(r=>r.html).join('')||'<p>該当する記録がありません。</p>'
   }
   const choose=i=>{
@@ -305,7 +357,9 @@ function renderCastProfile(root,name,partner){
     const choices=[...new Set(items.map(r=>r.category).filter(Boolean))]
     select.setAttribute('aria-label',filter)
     select.innerHTML='<option value="">'+filter+'・すべて</option>'+choices.map(v=>'<option value="'+esc(v)+'">'+esc(v)+(i===2?'年':'')+'</option>').join('')
-    select.disabled=choices.length<2
+    select.hidden=choices.length<2
+    input.placeholder=sections[i][0]+'を検索'
+    root.querySelector('.cpFilter').hidden=items.length<5
     input.value=''
     draw()
   }

@@ -2,7 +2,7 @@ const [planBrandData,planBrandSeries,planShinyReadings,planIdolColors,planUnits]
 const planCast={"天海春香":"中村繪里子","如月千早":"今井麻美","萩原雪歩":"浅倉杏美","高槻やよい":"仁後真耶子","秋月律子":"若林直美","三浦あずさ":"たかはし智秋","水瀬伊織":"釘宮理恵","菊地真":"平田宏美","星井美希":"長谷川明子","我那覇響":"沼倉愛美","四条貴音":"原由実","音無小鳥":"滝田樹里","玲音":"茅原実里","詩花":"高橋李依","奥空心白":"田中あいみ","亜夜":"日高里菜","相葉夕美":"木村珠莉","赤城みりあ":"黒沢ともよ","浅利七海":"井上ほの花","アナスタシア":"上坂すみれ","安部菜々":"三宅麻理恵","荒木比奈":"田辺留依","五十嵐響子":"種﨑敦美","一ノ瀬志希":"藍原ことみ","市原仁奈":"久野美咲","イヴ・サンタクロース":"松永あかね","上田鈴帆":"春野ななみ","及川雫":"のぐちゆり","大石泉":"大木咲絵子","大槻唯":"山下七海","緒方智絵里":"大空直美","乙倉悠貴":"中島由貴","片桐早苗":"和氣あず未","上条春菜":"長島光那","神谷奈緒":"松井恵理子","川島瑞樹":"東山奈央","神崎蘭子":"内田真礼","喜多日菜子":"深川芹亜","喜多見柚":"武田羅梨沙多胡","木村夏樹":"安野希世乃","桐生つかさ":"河瀬茉希","黒埼ちとせ":"佐倉薫","古賀小春":"小森結梨","輿水幸子":"竹達彩奈","小関麗奈":"長野佑紀","小早川紗枝":"立花理香","小日向美穂":"津田美波","西園寺琴歌":"安齋由香里","鷺沢文香":"M・A・O","佐久間まゆ":"牧野由依","櫻井桃華":"照井春佳","佐々木千枝":"今井麻夏","佐城雪美":"中澤ミナ","佐藤心":"花守ゆみり","椎名法子":"都丸ちよ","塩見周子":"ルゥ・ティン","渋谷凛":"福原綾香","島村卯月":"大橋彩香","城ヶ崎美嘉":"佳村はるか","城ヶ崎莉嘉":"山本希望","白菊ほたる":"天野聡美","白坂小梅":"桜咲千依","白雪千夜":"関口理咲","砂塚あきら":"富田美憂","関裕美":"会沢紗弥","高垣楓":"早見沙織","鷹富士茄子":"森下来奈","高森藍子":"金子有希","多田李衣菜":"青木瑠璃子","橘ありす":"佐藤亜美菜","辻野あかり":"梅澤めぐ","道明寺歌鈴":"新田ひより","十時愛梨":"原田ひとみ","中野有香":"下地紫野","ナターリア":"生田輝","南条光":"神谷早矢佳","難波笑美":"伊達朱里紗","新田美波":"洲崎綾","二宮飛鳥":"青木志貴","浜口あやめ":"田澤茉純","早坂美玲":"朝井彩加","速水奏":"飯田友子","久川凪":"立花日菜","久川颯":"長江里加","日野茜":"赤﨑千夏","姫川友紀":"杜野まこ","藤本里奈":"金子真由美","藤原肇":"鈴木みのり","双葉杏":"五十嵐裕美","北条加蓮":"渕上舞","星輝子":"松田颯水","堀裕子":"鈴木絵理","本田未央":"原紗友里","前川みく":"高森奈津美","松永涼":"千菅春香","的場梨沙":"集貝はな","水本ゆかり":"藤田茜","三船美優":"原田彩楓","三村かな子":"大坪由佳","宮本フレデリカ":"髙野麻美","向井拓海":"原優子","棟方愛海":"藤本彩花","村上巴":"花井美春","望月聖":"原涼子","森久保乃々":"高橋花林","諸星きらり":"松嵜麗","八神マキノ":"二ノ宮ゆい","大和亜季":"村中知","結城晴":"小市眞琴","遊佐こずえ":"花谷麻妃","夢見りあむ":"星希成奏","依田芳乃":"高田憂希","ライラ":"市ノ瀬加那","龍崎薫":"春瀬なつみ","脇山珠美":"嘉山未紗","伊吹翼":"Machico","エミリー":"郁原ゆう","大神環":"稲川英里","春日未来":"山崎はるか","北上麗花":"平山笑美","北沢志保":"雨宮天","木下ひなた":"田村奈央","高坂海美":"上田麗奈","桜守歌織":"香里有佐","佐竹美奈子":"大関英里","篠宮可憐":"近藤唯","島原エレナ":"角元明日香","ジュリア":"愛美","白石紬":"南早紀","周防桃子":"渡部恵子","高山紗代子":"駒形友梨","田中琴葉":"種田梨沙","天空橋朋花":"小岩井ことり","徳川まつり":"諏訪彩花","所恵美":"藤井ゆきよ","豊川風花":"末柄里恵","中谷育":"原嶋あかり","永吉昴":"斉藤佑圭","七尾百合子":"伊藤美来","二階堂千鶴":"野村香菜子","野々原茜":"小笠原早紀","箱崎星梨花":"麻倉もも","馬場このみ":"髙橋ミナミ","福田のり子":"浜崎奈々","舞浜歩":"戸田めぐみ","真壁瑞希":"阿部里果","松田亜利沙":"村川梨衣","宮尾美也":"桐谷蝶々","最上静香":"田所あずさ","望月杏奈":"夏川椎菜","百瀬莉緒":"山口立花子","矢吹可奈":"木戸衣吹","横山奈緒":"渡部優衣","ロコ":"中村温姫","天道輝":"仲村宗悟","桜庭薫":"内田雄馬","柏木翼":"八代拓","天ヶ瀬冬馬":"寺島拓篤","御手洗翔太":"松岡禎丞","伊集院北斗":"神原大地","都築圭":"土岐隼一","神楽麗":"永野由祐","鷹城恭二":"梅原裕一郎","ピエール":"堀江瞬","渡辺みのり":"高塚智人","蒼井悠介":"菊池勇成","蒼井享介":"山谷祥生","握野英雄":"熊谷健太郎","木村龍":"濱健人","信玄誠司":"増元拓也","猫柳キリオ":"山下大輝","華村翔真":"バレッタ裕","清澄九郎":"中田祐矢","秋山隼人":"千葉翔也","冬美旬":"永塚拓馬","榊夏来":"渡辺紘","若里春名":"白井悠介","伊瀬谷四季":"野上翔","紅井朱雀":"益山武明","黒野玄武":"深町寿成","神谷幸広":"狩野翔","東雲荘一郎":"天﨑滉平","アスラン=ベルゼビュートII世":"古川慎","卯月巻緒":"児玉卓也","水嶋咲":"小林大紀","岡村直央":"矢野奨吾","橘志狼":"古畑恵介","姫野かのん":"伊能幸輝","硲道夫":"伊東健人","舞田類":"榎木淳弥","山下次郎":"中島ヨシキ","大河タケル":"寺島惇太","円城寺道流":"濱野大輝","牙崎漣":"小松昌平","秋月涼":"三瓶由布子","兜大吾":"浦尾岳大","九十九一希":"比留間俊哉","葛之葉雨彦":"笠間淳","北村想楽":"汐谷文康","古論クリス":"駒田航","天峰秀":"伊瀬結陸","眉見鋭心":"大塚剛央","花園百々人":"宮﨑雅也","花海咲季":"長月あおい","月村手毬":"小鹿なお","藤田ことね":"飯田ヒカル","有村麻央":"七瀬つむぎ","葛城リーリヤ":"花岩香奈","倉本千奈":"伊藤舞音","紫雲清夏":"湊みや","篠澤広":"川村玲奈","姫崎莉波":"薄井友里","花海佑芽":"松田彩音","秦谷美鈴":"春咲暖","十王星南":"陽高真白","雨夜燕":"天音ゆかり","氷渡香名江":"安倍彩野夏","真城優":"村田綾香","双海亜美":"下田麻美","双海真美":"下田麻美","日高愛":"戸松遥","水谷絵理":"花澤香菜","秋月涼（876プロ）":"三瓶由布子","エミリー・スチュアート":"郁原ゆう","アスラン＝ベルゼビュートⅡ世":"古川慎","双海亜美・真美":"下田麻美","姫野かのん（初代）":"村瀬歩","萩原雪歩(初代)":"落合祐里香","九十九一希（初代）":"徳武竜也","プロデューサー（ぷちます）":"間島淳司","プロデューサー":"石川界人","高木順二朗":"大塚芳忠","山村賢":"河西健吾","齋藤孝司":"立木文彦","天海春香（井口裕香）":"井口裕香","高槻やよい（小清水亜美）":"小清水亜美"},planMemberReadings={"黛冬優子":"まゆずみふゆこ","風野灯織":"かざのひおり","鈴木羽那":"すずきはな","郁田はるき":"いくたはるき","西城樹里":"さいじょうじゅり","芹沢あさひ":"せりざわあさひ","緋田美琴":"あけたみこと","福丸小糸":"ふくまるこいと","白瀬咲耶":"しらせさくや","田中摩美々":"たなかまみみ","浅倉透":"あさくらとおる","櫻木真乃":"さくらぎまの","樋口円香":"ひぐちまどか","桑山千雪":"くわやまちゆき","杜野凛世":"もりのりんぜ","有栖川夏葉":"ありすがわなつは","月岡恋鐘":"つきおかこがね","斑鳩ルカ":"いかるがるか","幽谷霧子":"ゆうこくきりこ","市川雛菜":"いちかわひなな","小宮果穂":"こみやかほ","大崎甜花":"おおさきてんか","大崎甘奈":"おおさきあまな","園田智代子":"そのだちよこ","和泉愛依":"いずみめい","八宮めぐる":"はちみやめぐる","三峰結華":"みつみねゆいか","七草にちか":"ななくさにちか","アスラン=ベルゼビュートII世":"あすらんべるぜびゅーとにせい","アスラン＝ベルゼビュートⅡ世":"あすらんべるぜびゅーとにせい","アナスタシア":"あなすたしあ","イヴ・サンタクロース":"いゔさんたくろーす","エミリー":"えみりー","エミリー・スチュアート":"えみりーすちゅあーと","キャシー・グラハム":"きゃしーぐらはむ","クラリス":"くらりす","ケイト":"けいと","ジュリア":"じゅりあ","ナターリア":"なたーりあ","ピエール":"ぴえーる","プロデューサー":"ぷろでゅーさー","プロデューサー（ぷちます）":"ぷろでゅーさーぷちます","ヘレン":"へれん","メアリー・コクラン":"めありーこくらん","ライラ":"らいら","レトラ":"れとら","ロコ":"ろこ","一ノ瀬志希":"いちのせしき","七尾百合子":"ななおゆりこ","三好紗南":"みよしさな","三村かな子":"みむらかなこ","三浦あずさ":"みうらあずさ","三船美優":"みふねみゆ","上条春菜":"かみじょうはるな","上水流宇宙":"かみずるこすも","上田鈴帆":"うえだすずほ","並木芽衣子":"なみきめいこ","中谷育":"なかたにいく","中野有香":"なかのゆか","丹羽仁美":"にわひとみ","久川凪":"ひさかわなぎ","久川颯":"ひさかわはやて","乙倉悠貴":"おとくらゆうき","九十九一希":"つくもかずき","九十九一希（初代）":"つくもかずき","二宮飛鳥":"にのみやあすか","二階堂千鶴":"にかいどうちづる","五十嵐響子":"いがらしきょうこ","井村雪菜":"いむらせつな","亜夜":"あや","今井加奈":"いまいかな","仙崎恵磨":"せんざきえま","伊吹翼":"いぶきつばさ","伊瀬谷四季":"いせやしき","伊集院北斗":"いじゅういんほくと","伊集院惠":"いじゅういんめぐみ","佐々木千枝":"ささきちえ","佐久間まゆ":"さくままゆ","佐城雪美":"さじょうゆきみ","佐竹美奈子":"さたけみなこ","佐藤心":"さとうしん","依田芳乃":"よりたよしの","信玄誠司":"しんげんせいじ","倉本千奈":"くらもとちな","兜大吾":"かぶとだいご","八神マキノ":"やがみまきの","兵藤レナ":"ひょうどうれな","円城寺道流":"えんじょうじみちる","冬美旬":"ふゆみじゅん","冴島清美":"さえじまきよみ","前川みく":"まえかわみく","北上麗花":"きたかみれいか","北川真尋":"きたがわまひろ","北村想楽":"きたむらそら","北条加蓮":"ほうじょうかれん","北沢志保":"きたざわしほ","十時愛梨":"とときあいり","十王星南":"じゅうおうせな","南条光":"なんじょうひかる","卯月巻緒":"うづきまきお","原田美世":"はらだみよ","及川雫":"おいかわしずく","双海亜美":"ふたみあみ","双海亜美・真美":"ふたみあみまみ","双海真美":"ふたみまみ","双葉杏":"ふたばあんず","古澤頼子":"ふるさわよりこ","古論クリス":"ころんくりす","古賀小春":"こがこはる","吉岡沙紀":"よしおかさき","向井拓海":"むかいたくみ","周防桃子":"すおうももこ","和久井留美":"わくいるみ","喜多日菜子":"きたひなこ","喜多見柚":"きたみゆず","四条貴音":"しじょうたかね","土屋亜子":"つちやあこ","城ヶ崎美嘉":"じょうがさきみか","城ヶ崎莉嘉":"じょうがさきりか","堀裕子":"ほりゆうこ","塩見周子":"しおみしゅうこ","多田李衣菜":"ただりいな","夢見りあむ":"ゆめみりあむ","大原みちる":"おおはらみちる","大和亜季":"やまとあき","大槻唯":"おおつきゆい","大河タケル":"たいがたける","大沼くるみ":"おおぬまくるみ","大石泉":"おおいしいずみ","大神環":"おおがみたまき","大西由里子":"おおにしゆりこ","天ヶ瀬冬馬":"あまがせとうま","天峰秀":"あまみねしゅう","天海春香":"あまみはるか","天海春香（井口裕香）":"あまみはるか","天空橋朋花":"てんくうばしともか","天道輝":"てんどうてる","太田優":"おおたゆう","奥山沙織":"おくやまさおり","奥空心白":"おくぞらこはく","如月千早":"きさらぎちはや","姫崎莉波":"ひめさきりなみ","姫川友紀":"ひめかわゆき","姫野かのん":"ひめのかのん","姫野かのん（初代）":"ひめのかのん","安斎都":"あんざいみやこ","安部菜々":"あべなな","宮尾美也":"みやおみや","宮本フレデリカ":"みやもとふれでりか","小室千奈美":"こむろちなみ","小日向美穂":"こひなたみほ","小早川紗枝":"こばやかわさえ","小松伊吹":"こまついぶき","小関麗奈":"こせきれいな","山下次郎":"やましたじろう","山村賢":"やまむらけん","岡崎泰葉":"おかざきやすは","岡村直央":"おかむらなお","岸部彩華":"きしべあやか","島原エレナ":"しまばらえれな","島村卯月":"しまむらうづき","川島瑞樹":"かわしまみずき","工藤忍":"くどうしのぶ","市原仁奈":"いちはらにな","御手洗翔太":"みたらいしょうた","徳川まつり":"とくがわまつり","愛野渚":"あいのなぎさ","成宮由愛":"なるみやゆめ","我那覇響":"がなはひびき","所恵美":"ところめぐみ","持田亜里沙":"もちだありさ","握野英雄":"あくのひでお","斉藤洋子":"さいとうようこ","新田美波":"にったみなみ","日下部若葉":"くさかべわかば","日野茜":"ひのあかね","日高愛":"ひだかあい","早坂美玲":"はやさかみれい","星井美希":"ほしいみき","星輝子":"ほししょうこ","春日未来":"かすがみらい","最上静香":"もがみしずか","月宮雅":"つきみやみやび","月村手毬":"つきむらてまり","有村麻央":"ありむらまお","有浦柑奈":"ありうらかんな","服部瞳子":"はっとりとうこ","望月杏奈":"もちづきあんな","望月聖":"もちづきひじり","木下ひなた":"きのしたひなた","木場真奈美":"きばまなみ","木村夏樹":"きむらなつき","木村龍":"きむらりゅう","本田未央":"ほんだみお","杉坂海":"すぎさかうみ","村上巴":"むらかみともえ","村松さくら":"むらまつさくら","東郷あい":"とうごうあい","東雲荘一郎":"しののめそういちろう","松原早耶":"まつばらさや","松尾千鶴":"まつおちづる","松山久美子":"まつやまくみこ","松本沙理奈":"まつもとさりな","松永涼":"まつながりょう","松田亜利沙":"まつだありさ","柊志乃":"ひいらぎしの","柏木翼":"かしわぎつばさ","柳清良":"やなぎきよら","柳瀬美由紀":"やなせみゆき","栗原ネネ":"くりはらねね","桃井あずき":"ももいあずき","桐生つかさ":"きりゅうつかさ","桐野アヤ":"きりのあや","桜守歌織":"さくらもりかおり","桜庭薫":"さくらばかおる","梅木音葉":"うめきおとは","棟方愛海":"むなかたあつみ","森久保乃々":"もりくぼのの","椎名法子":"しいなのりこ","楊菲菲":"やおふぇいふぇい","榊原里美":"さかきばらさとみ","榊夏来":"さかきなつき","槙原志保":"まきはらしほ","横山千佳":"よこやまちか","横山奈緒":"よこやまなお","橘ありす":"たちばなありす","橘志狼":"たちばなしろう","櫻井桃華":"さくらいももか","氏家むつみ":"うじいえむつみ","水嶋咲":"みずしまさき","水木聖來":"みずきせいら","水本ゆかり":"みずもとゆかり","水瀬伊織":"みなせいおり","水谷絵理":"みずたにえり","水野翠":"みずのみどり","氷渡香名江":"ひわたりかなえ","永吉昴":"ながよしすばる","江上椿":"えがみつばき","池袋晶葉":"いけぶくろあきは","沢田麻理菜":"さわだまりな","浅利七海":"あさりななみ","浅野風香":"あさのふうか","浜口あやめ":"はまぐちあやめ","浜川愛結奈":"はまかわあゆな","海老原菜帆":"えびはらなほ","涼宮星花":"すずみやせいか","清澄九郎":"きよすみくろう","渋谷凛":"しぶやりん","渡辺みのり":"わたなべみのり","瀬名詩織":"せなしおり","灯里愛夏":"ともりまなか","片桐早苗":"かたぎりさなえ","牙崎漣":"きざきれん","猫柳キリオ":"ねこやなぎきりお","玲音":"れおん","田中琴葉":"たなかことは","白坂小梅":"しらさかこうめ","白石紬":"しらいしつむぎ","白菊ほたる":"しらぎくほたる","白雪千夜":"しらゆきちよ","百瀬莉緒":"ももせりお","的場梨沙":"まとばりさ","相原雪乃":"あいはらゆきの","相川千夏":"あいかわちなつ","相葉夕美":"あいばゆみ","相馬夏美":"そうまなつみ","眉見鋭心":"まゆみえいしん","真城優":"ましろゆう","真壁瑞希":"まかべみずき","真鍋いつき":"まなべいつき","矢口美羽":"やぐちみう","矢吹可奈":"やぶきかな","砂塚あきら":"すなづかあきら","硲道夫":"はざまみちお","神崎蘭子":"かんざきらんこ","神楽麗":"かぐられい","神谷奈緒":"かみやなお","神谷幸広":"かみやゆきひろ","福山舞":"ふくやままい","福田のり子":"ふくだのりこ","秋山隼人":"あきやまはやと","秋月律子":"あきづきりつこ","秋月涼":"あきづきりょう","秋月涼（876プロ）":"あきづきりょう","秦谷美鈴":"はたやみすず","箱崎星梨花":"はこざきせりか","篠原礼":"しのはられい","篠宮可憐":"しのみやかれん","篠澤広":"しのさわひろ","紅井朱雀":"あかいすざく","紫雲清夏":"しうんすみか","結城晴":"ゆうきはる","綾瀬穂乃香":"あやせほのか","緒方智絵里":"おがたちえり","脇山珠美":"わきやまたまみ","舞浜歩":"まいはまあゆむ","舞田類":"まいたるい","花園百々人":"はなぞのももひと","花海佑芽":"はなみうめ","花海咲季":"はなみさき","若林智香":"わかばやしともか","若里春名":"わかざとはるな","荒木比奈":"あらきひな","菊地真":"きくちまこと","華村翔真":"はなむらしょうま","萩原雪歩":"はぎわらゆきほ","萩原雪歩(初代)":"はぎわらゆきほ","葛之葉雨彦":"くずのはあめひこ","葛城リーリヤ":"かつらぎりーりや","蒼井享介":"あおいきょうすけ","蒼井悠介":"あおいゆうすけ","藤原肇":"ふじわらはじめ","藤居朋":"ふじいとも","藤本里奈":"ふじもとりな","藤田ことね":"ふじたことね","衛藤美紗希":"えとうみさき","西園寺琴歌":"さいおんじことか","西島櫂":"にしじまかい","西川保奈美":"にしかわほなみ","詩花":"しいか","諸星きらり":"もろぼしきらり","豊川風花":"とよかわふうか","財前時子":"ざいぜんときこ","赤城みりあ":"あかぎみりあ","赤西瑛梨華":"あかにしえりか","輿水幸子":"こしみずさちこ","辻野あかり":"つじのあかり","速水奏":"はやみかなで","遊佐こずえ":"ゆさこずえ","道明寺歌鈴":"どうみょうじかりん","都築圭":"つづきけい","野々原茜":"ののはらあかね","野々村そら":"ののむらそら","長富蓮実":"ながとみはすみ","間中美里":"まなかみさと","関裕美":"せきひろみ","難波笑美":"なんばえみ","雨夜燕":"あまやつばめ","音無小鳥":"おとなしことり","首藤葵":"しゅとうあおい","馬場このみ":"ばばこのみ","高坂海美":"こうさかうみ","高垣楓":"たかがきかえで","高山紗代子":"たかやまさよこ","高峯のあ":"たかみねのあ","高木順二朗":"たかぎじゅんじろう","高森藍子":"たかもりあいこ","高槻やよい":"たかつきやよい","高槻やよい（小清水亜美）":"たかつきやよい","高橋礼子":"たかはしれいこ","鷹城恭二":"たかじょうきょうじ","鷹富士茄子":"たかふじかこ","鷺沢文香":"さぎさわふみか","黒埼ちとせ":"くろさきちとせ","黒川千秋":"くろかわちあき","黒野玄武":"くろのげんぶ","齋藤孝司":"さいとうたかし","龍崎薫":"りゅうざきかおる"};
 // Public setlists only. The same data snapshot gives everyone the same pool,
 // regardless of their ranking preferences or the time zone of their device.
-function concertQuestions(add) {
+function concertQuestions(add, addDays=add) {
   const unitOf = new Map()
   for (const [idol, , unit] of db.people) {
     unitOf.set(idol, unit)
@@ -115,10 +115,59 @@ function concertQuestions(add) {
     }
     for (const t of rows) known.set(t.key, t)
   }
+
+  // Use the paired dates printed on the bills, never just two neighboring shows.
+  const pairs = new Map()
+  for (const set of sets) {
+    const match = label(set.e).match(/^(.+?)\s+DAY\s*([12])$/i)
+    if (!match || !set.e.venue || set.rows.length < 4) continue
+    const key = norm(match[1])+'\n'+venue(set.e)
+    if (!pairs.has(key)) pairs.set(key, [[], []])
+    pairs.get(key)[Number(match[2])-1].push(set)
+  }
+  for (const [key, pair] of pairs) {
+    if (!pair.every(side=>side.length===1)) continue
+    const two = pair.map(side=>side[0])
+    const days = two.map(s=>s.e)
+    if (quizDayNumber(days[1].day)-quizDayNumber(days[0].day)!==1) continue
+    const byTitle = new Map()
+    two.forEach(({rows}, side)=>{
+      for (const t of rows) {
+        // The song page already folds short/arranged names. Migratory Echoes
+        // keeps its unit editions, unlike the broader distractor key above.
+        const songKey = trackKey(t.name)
+        if (!songKey || t.row[5]==='企画パフォーマンス') continue
+        if (!byTitle.has(songKey)) byTitle.set(songKey, {track:t, rows:[[],[]]})
+        byTitle.get(songKey).rows[side].push(t.row)
+      }
+    })
+    const positions = new Map(), buckets = [[],[],[]]
+    for (const {track, rows} of byTitle.values()) {
+      positions.set(track.name, rows)
+      buckets[!rows[0].length?1:!rows[1].length?0:2].push(track)
+    }
+    if (!buckets[0].length || !buckets[1].length) continue
+    const title = label(days[0]).replace(/\s+DAY\s*1$/i,'')
+    for (const [which, candidates] of buckets.entries()) {
+      if (!candidates.length) continue
+      const t = candidates[Math.floor(candidates.length/2)]
+      const others = buckets.flatMap((tracks,i)=>i===which?[]:tracks.map(v=>v.name))
+      const rule = ['DAY1だけで','DAY2だけで','両日とも'][which]
+      const proofRows = positions.get(t.name).flat()
+      addDays({
+        kind:'DAY1・DAY2の違い', group:'live', days, positions, which, proofRows,
+        family:'days:'+key, prompt:rule+'歌われた曲はどれ？',
+        context:title+'\n'+days[0].day+'・'+days[1].day,
+        answer:t.name, others, units:t.units,
+        explanation:'「'+t.name+'」は'+rule+'歌われました。',
+        links:days.map((e,i)=>['DAY'+(i+1)+'のセトリ',href('event',e)])
+      })
+    }
+  }
 }
 
 // Questions use the published snapshot, never a visitor's local ranking preferences.
-function musicQuestions(add) {
+function musicQuestions(add, addArrangement=add, addShared=add) {
   const asOf = db.asOf.slice(0, 10)
   const validDay = day => /^\d{4}\/\d{2}\/\d{2}$/.test(day) && day <= asOf
   const unitOf = new Map()
@@ -128,13 +177,13 @@ function musicQuestions(add) {
   }
   const groupByUnit = new Map()
   const songs = songCatalog.filter(s => s.category === 'オリジナル' && regMap.has(s.name))
-  const writers = [0, 1].map(i => unique(songs.flatMap(s => s.staff[i])))
+  const writers = roles.map((_,i) => unique(songs.flatMap(s => s.staff[i])))
   const unitCredits = new Map()
   for(const s of songs){
     const groups=unique(s.primary.map(n=>unitOf.get(n)||n))
     for(const g of groups){
-      if(!unitCredits.has(g))unitCredits.set(g,[new Set(),new Set()])
-      for(const i of [0,1])for(const id of s.staff[i])unitCredits.get(g)[i].add(id)
+      if(!unitCredits.has(g))unitCredits.set(g,roles.map(()=>new Set()))
+      for(const [i,ids] of s.staff.entries())for(const id of ids)unitCredits.get(g)[i].add(id)
     }
   }
   const eventLabel = e => shortDisc(e.name).replace(/\s+/g, ' ').trim()
@@ -147,10 +196,10 @@ function musicQuestions(add) {
   for (const [index, song] of songs.entries()) {
     const units = unique(song.primary.map(n => unitOf.get(n)))
     const context = '「' + song.name + '」'
-    const issue = q => {
-      if (q.others.length >= 3) add({group:'music', units, context, ...q})
+    const issue = (q,emit=add) => {
+      if (q.others.length >= 3) emit({group:'music', units, context, ...q})
     }
-    for (const [i, role] of ['作詞', '作曲'].entries()) {
+    for (const [i, role] of roles.entries()) {
       // Only use a sole credited writer. Affiliation variants share a creator key.
       if (song.staff[i].length !== 1) continue
       const key = song.staff[i][0]
@@ -159,12 +208,12 @@ function musicQuestions(add) {
       const peers=unique(song.primary.flatMap(n=>[...(unitCredits.get(unitOf.get(n)||n)?.[i]||[])]))
         .filter(k=>k!==key).map(k=>authors.get(k).name)
       issue({
-        kind:role + '家', prompt:'この曲の' + role + 'を担当したのは？',
+        kind:role + '家', prompt:'この曲の' + role + 'を担当したのは？', staff:song.staff, role,
         answer, others:unique([...alternatives(wrong, index * 7),...peers]), peers,
         credits:songs.filter(s=>s.staff[i].includes(key)&&s.primary.some(n=>song.primary.includes(n))).length,
         explanation:context + 'の' + role + 'は' + answer + 'です。',
         links:[songLink(song), ['担当楽曲', url('creator', key)]]
-      })
+      },role==='編曲'?addArrangement:add)
     }
     // historyFor already groups short/arranged versions, keeps Migratory Echoes
     // editions distinct, and skips non-vocal rows. Dates are newest first.
@@ -231,6 +280,45 @@ function musicQuestions(add) {
       }
     }
   }
+  // A single credited writer per track and role keeps the intersection unique.
+  // Include collaborations as distractors only if the person is not on the clues.
+  const usedTrios = new Set()
+  for (const [index, role] of roles.entries()) {
+    const works = new Map()
+    for (const song of songs) {
+      if (song.staff[index].length!==1 || !validDay(song.day)) continue
+      const id = song.staff[index][0]
+      if (!works.has(id)) works.set(id, new Map())
+      const key = trackKey(song.name).replace(/\(.*(?:ver\.?|remix)\)$/i,'')
+      if (!works.get(id).has(key)) works.get(id).set(key,song)
+    }
+    for (const [id, titles] of works) {
+      if (titles.size<3) continue
+      const rows = [...titles.values()].sort((a,b)=>a.day.localeCompare(b.day))
+      const answer = authors.get(id).name
+      const count = Math.min(4,Math.floor(rows.length/3))
+      for (let j=0;j<count;j++) {
+        const clues = [0,1,2].map(i=>rows[Math.floor((i*count+j)*rows.length/(3*count))])
+        const signature = clues.map(t=>t.name).sort().join('\n')
+        if (usedTrios.has(signature)) continue
+        const units = unique(clues.flatMap(t=>t.primary.map(n=>unitOf.get(n))))
+        const present = new Set(clues.flatMap(t=>t.staff.flat()))
+        const names = ids=>unique(ids.filter(k=>!present.has(k)).map(k=>authors.get(k).name))
+        const peers = names(units.flatMap(u=>[...(unitCredits.get(u)?.[index]||[])]))
+        const others = unique([...peers,...names(writers[index])]).slice(0,20)
+        if (others.length<3) continue
+        usedTrios.add(signature)
+        addShared({
+          group:'music',kind:'3曲の共通作家',role,songs:clues,units,answer,others,
+          family:'staff:'+id,peers:others.filter(n=>peers.includes(n)),credits:rows.length,
+          prompt:'3曲すべての'+role+'を担当したのは？',
+          context:clues.map(s=>s.name).join('\n'),
+          explanation:'3曲とも'+role+'は'+answer+'です。',
+          links:[['担当楽曲をもっと見る',url('creator',id)]]
+        })
+      }
+    }
+  }
 }
 
 // Keep cast credits separate from idol names and distinguish successive voice actors.
@@ -260,7 +348,7 @@ function castQuestions(add){
   ask('シャニラジ出演者','この回に出演した、あと1人は誰？',
    'シャニラジ 第'+r.id+'回（'+r.day.slice(0,10)+'）　'+rest.join('、')+'と…',
    answer,others,'第'+r.id+'回の出演者は'+names.join('、')+'の'+names.length+'人です。',
-   [['放送の詳細',href('radio',r)]],[team(answer)])
+   [['放送の詳細',href('radio',r)]],names.map(team))
  }
  for(const [person,hits] of pairs){
   const ranks=[...hits].sort((a,b)=>b[1]-a[1])
@@ -480,7 +568,9 @@ function makeQuizProgression(bank) {
       if(easyHit)info.score=Math.min(info.score,10+Math.floor(info.score/6))
       else {
         const filterOut=info.wrong.filter(n=>!popular.has(n))
-        if(filterOut.length>=size-1)info.wrong=filterOut
+        // A comparison names the actual runner-up in the explanation and
+        // links to that song. Never drop that choice to avoid a popular song.
+        if(filterOut.length>=size-1&&!q.comparison)info.wrong=filterOut
         if(hit||info.wrong.some(n=>popular.has(n)))info.score=Math.min(info.score,82)
         else if(regular.some(n=>q.context.includes('「'+n+'」')))info.score=Math.min(info.score,64)
       }
@@ -495,6 +585,8 @@ const liveQuiz = (() => {
   const groups = {all:'おまかせ',live:'公演',music:'楽曲',cast:'出演・衣装'}
   const units = unique(db.people.map(r=>r[2]))
   const bank = []
+  const compatibleSizes = new Set()
+  const practiceFilters = new WeakMap()
   const sessionKey = 'sc.livequiz.session.1', recordKey = 'sc.livequiz.scores.1'
   const levels={rise:'だんだん難しく',easy:'やさしめ',normal:'ふつう',hard:'難しめ',expert:'難問'}
   const guides={
@@ -546,7 +638,16 @@ const liveQuiz = (() => {
       if (others.length>=3) bank.push({...q,others,id:bank.length})
     }
     if (!ready){
-      for(const generate of [concertQuestions,musicQuestions,castQuestions])generate(add)
+      // Keep the existing question numbers for rounds already in progress.
+      const arrangements=[],specials=[]
+      concertQuestions(add,q=>specials.push(q))
+      musicQuestions(add,q=>arrangements.push(q),q=>specials.push(q))
+      castQuestions(add)
+      compatibleSizes.add(bank.length)
+      arrangements.forEach(add)
+      compatibleSizes.add(bank.length)
+      specials.forEach(add)
+      compatibleSizes.add(bank.length)
       makeQuizProgression(bank)
     }
     ready = true
@@ -558,7 +659,7 @@ const liveQuiz = (() => {
     // A broken temporary round must never erase the separate score history.
     try {
       const saved = JSON.parse(sessionStorage.getItem(sessionKey)||'null')
-      if (saved?.snapshot!==db.asOf || saved.n!==bank.length) return
+      if (saved?.snapshot!==db.asOf || !compatibleSizes.has(saved.n)) return
       if (validRound(saved.daily)&&saved.daily.mode==='daily') daily=saved.daily
       if (validRound(saved.practice)&&saved.practice.mode==='practice') practice=saved.practice
       if (validRound(saved.round)) round=saved.round
@@ -609,20 +710,28 @@ const liveQuiz = (() => {
     // Use a different slice of the bank each day. No play history is needed.
     return draw(defaults,seeded(date),quizDayNumber(date)%7)
   }
-  function draw(filters,random,slot) {
-    const rows=pool(filters),size=filters.size
+  function draw(filters,random,slot,previous) {
+    const all=pool(filters),size=filters.size
+    const prior=new Set(previous?.items.map(item=>item.id))
+    const unseen=prior.size?all.filter(q=>!prior.has(q.id)):all
+    const rows=unseen.length>=filters.count?unseen:all
     const count=Math.min(rows.length,filters.count)
     const gradual=!filters.level||filters.level==='rise'
     const rating=q=>q.curve[size].score
-    const kinds=new Set(),used=new Set(),answers=new Set(),selected=[]
+    const kinds=new Set(),used=new Set(),answers=new Set(),selected=[],families=new Set()
     // Reserve the closest comparisons first. Give every theme a turn before
     // repeating one and relax the target when a narrow filter leaves few rows.
     for(let i=count-1;i>=0;i--){
       const target=count===1?58:Math.round(20+77*i/(count-1))
-      let candidates=rows.filter(q=>!used.has(q)&&!kinds.has(q.kind))
+      const remaining=rows.filter(q=>!used.has(q))
+      const next=unseen.length<filters.count&&prior.size?remaining.filter(q=>!prior.has(q.id)):remaining
+      const eligible=next.length?next:remaining
+      const varied=families.size?eligible.filter(q=>!q.family||!families.has(q.family)):eligible
+      const available=varied.length?varied:eligible
+      let candidates=available.filter(q=>!kinds.has(q.kind))
       if(!candidates.length){
         kinds.clear()
-        candidates=rows.filter(q=>!used.has(q))
+        candidates=available
       }
       const gap=q=>Math.abs(rating(q)-target)
       let min=Infinity
@@ -654,6 +763,7 @@ const liveQuiz = (() => {
       const options=types[Math.floor(random()*types.length)]
       const question=options[Math.floor(random()*options.length)]
       used.add(question);kinds.add(question.kind);answers.add(question.answer)
+      if(question.family)families.add(question.family)
       selected.push(question)
     }
     return selected.reverse().sort((a,b)=>rating(a)-rating(b)).map(q=>{
@@ -661,32 +771,32 @@ const liveQuiz = (() => {
       return {id:q.id,choices:shuffle([q.answer,...wrong],random)}
     })
   }
-  function begin(mode) {
+  function begin(mode,filters=prefs) {
     const date=day()
     if(mode==='daily' && daily?.day===date)round=daily
     else {
       const review=mode==='review'
       const items=review?round.items.filter((item,i)=>round.answers[i]!==bank[item.id].answer)
         .map(item=>({...item,choices:shuffle(item.choices,Math.random)})):
-        mode==='daily'?dailyItems(date):draw(prefs,Math.random)
+        mode==='daily'?dailyItems(date):draw(filters,Math.random,undefined,practice)
       if(!items.length)return
-      const name=prefs.kind||groups[prefs.group]+'練習'
+      const name=filters.kind||groups[filters.group]+'練習'
       const title=mode==='daily'?'今日の5問':review?'まちがい復習':
-        name+(prefs.level==='rise'?'':' ・ '+levels[prefs.level])
+        name+(filters.level==='rise'?'':' ・ '+levels[filters.level])
       round={mode,day:date,title,items,index:0,answers:[]}
+      if(mode==='practice')practiceFilters.set(round,{...filters})
       if(mode==='daily')daily=round
     }
     show('play')
   }
   const correct = (r,i)=>r.answers[i]===bank[r.items[i].id].answer
-  const marks = r=>r.items.map((_,i)=>correct(r,i)?'🟩':'⬜').join('')
   function choose(answer) {
     if(!round||complete(round)||round.answers.length!==round.index)return
     round.answers.push(answer)
     show('play',false)
     const next=one('[data-quiz="next"]')
     next.focus({preventScroll:true})
-    if(next.getBoundingClientRect().bottom>innerHeight-78)one('.lqFeedback').scrollIntoView({block:'center'})
+    if(next.getBoundingClientRect().bottom>innerHeight-78)one('.lqFeedback').scrollIntoView({block:'start'})
   }
   function advance() {
     if(!round||complete(round)||round.index===round.answers.length)return
@@ -702,6 +812,16 @@ const liveQuiz = (() => {
   const groupButtons = ()=>Object.entries(groups).map(([k,t])=>'<button data-group="'+k+'" aria-pressed="'+(prefs.group===k)+'">'+t+'</button>').join('')
   const head = (title,back=false)=>'<div class="lqHead"><h1>'+(back?'<button data-quiz="home" aria-label="クイズの設定に戻る">'+icon('next')+'</button>':'<i class="pageIcon">'+icon('quiz')+'</i>')+esc(title)+'</h1>'+
     (!back?'<button class="lqRecords" data-quiz="scores">'+icon('history')+'成績</button>':'')+'</div>'
+  function featured() {
+    const items=[
+      ['DAY1・DAY2の違い','片方だけで歌った曲は？','event'],
+      ['3曲の共通作家','作詞・作曲・編曲を当てる','song']
+    ].filter(([kind])=>pool({...defaults,kind}).length>=5)
+    if(!items.length)return ''
+    return '<div class="lqFeatured" role="group" aria-label="テーマ別の4択5問">'+items.map(([kind,text,symbol])=>
+      '<button data-feature="'+kind+'"><span class="lqSpot">'+icon(symbol)+'4択・5問</span>'+
+      '<b>'+kind+'</b><small>'+text+'</small>'+icon('next')+'</button>').join('')+'</div>'
+  }
   function homeView() {
     if(daily?.day!==day())daily=null
     const done=daily&&complete(daily)
@@ -715,13 +835,13 @@ const liveQuiz = (() => {
     }).join('')
     const iso=day().replaceAll('/','-')
     const shortDate=new Intl.DateTimeFormat('ja-JP',{month:'long',day:'numeric',weekday:'short',timeZone:'Asia/Tokyo'}).format(new Date(iso))
-    return head('2択・4択クイズ')+
+    return head('2択・4択クイズ')+recallTabs('quiz')+
       '<section class="lqHero" aria-labelledby="todayHeading"><div class="lqIssue"><div><time datetime="'+iso+'">'+shortDate+'</time><small>日替わり 4択</small></div>'+
       '<h2 id="todayHeading">今日の<em>5</em>問</h2><p>'+(done?'5問中 <strong>'+points(daily)+'問正解</strong>':daily?daily.answers.length+'問回答済み':'答え合わせで公演や楽曲の記録も確認できます')+'</p></div>'+
       '<ol class="lqToday" aria-label="今日の出題テーマ">'+list+'</ol>'+
       '<button class="lqPrimary" data-quiz="daily">'+cta+icon('next')+'</button></section>'+
       (practice&&!complete(practice)?'<button class="lqResume" data-quiz="resume">途中の'+esc(practice.title)+'を再開　'+(practice.index+1)+' / '+practice.items.length+icon('next')+'</button>':'')+
-      '<section class="lqPractice"><div class="lqTitle"><h2>テーマを選んで練習</h2><span id="lqPool"></span></div>'+
+      featured()+'<section class="lqPractice"><div class="lqTitle"><h2>テーマを選んで練習</h2><span id="lqPool"></span></div>'+
       '<div role="group" aria-label="ジャンル" class="lqGroups">'+groupButtons()+'</div>'+
       '<div class="lqExample" hidden><b>問題例</b><span></span></div>'+
       '<div class="lqSettings">'+
@@ -742,25 +862,36 @@ const liveQuiz = (() => {
     const preferred={all:'作詞家',music:'作曲家',live:'最初・最後の曲',cast:'カバー歌唱者'}[prefs.group]
     const featured=questions.filter(q=>q.kind===preferred)
     const samples=(featured.length?featured:questions).map(q=>{
+      if(q.days)return q.context.split('\n')[0]+'　'+q.prompt
+      if(q.songs)return q.songs.map(s=>s.name).join('、')+'　'+q.prompt
       if(q.trio)return q.trio.join(' → ')+'　'+q.prompt
       if(['会場当て','最初・最後の曲','公演の披露曲','セットリストの空欄','シャニラジ出演者'].includes(q.kind))
         return q.context.replace(/\n/g,'　')+'　'+q.prompt
-      if(['作詞家','作曲家','初披露の公演'].includes(q.kind))return q.prompt.replace('この曲',()=>q.context.split('　全公演')[0])
+      if(q.role||q.kind==='初披露の公演')return q.prompt.replace('この曲',()=>q.context.split('　全公演')[0])
       if(q.kind==='衣装と楽曲'||q.kind==='本人の初歌唱')return q.context.split('\n')[0]+'　'+q.prompt
       return q.prompt
     })
     return samples.reduce((a,b)=>!a||b.length<a.length?b:a,'')
   }
   function setup() {
+    for(const btn of main.querySelectorAll('[data-feature]'))btn.onclick=()=>{
+      if(practice&&!complete(practice)&&!confirm('途中の練習を終了して、新しい問題を始めますか？'))return
+      begin('practice',{...defaults,kind:btn.dataset.feature})
+    }
     const chooseKind=one('#lqKind'),unit=one('#lqUnit'),size=one('#lqSize'),count=one('#lqCount')
     const difficulty=one('#lqDifficulty'),status=one('#lqGuide'),reset=one('#lqResetLevel')
     function update(){
       // Keep both the requested theme and the level when another filter changes.
       // A shortage is shown explicitly. Never silently add easier questions.
       const available={...prefs,level:'rise'}
-      const kinds=unique(pool(available,true).map(q=>q.kind))
-      if(!kinds.includes(prefs.kind))available.kind=prefs.kind=''
-      chooseKind.innerHTML=options([['','すべてのテーマ'],...kinds.map(k=>[k,k])],prefs.kind)
+      const byKind=new Map()
+      for(const q of pool(available,true))byKind.set(q.kind,(byKind.get(q.kind)||0)+1)
+      if(prefs.kind&&!byKind.has(prefs.kind)){
+        if(prefs.unit&&pool({...available,unit:''}).length)byKind.set(prefs.kind,0)
+        else available.kind=prefs.kind=''
+      }
+      const kinds=[...byKind.keys()]
+      chooseKind.innerHTML=options([['','すべてのテーマ'],...kinds.map(k=>[k,k+'　'+(byKind.get(k)||0)+'問'])],prefs.kind)
       const questions=pool(available)
       const counts={rise:questions.length,easy:0,normal:0,hard:0,expert:0}
       for(const q of questions)counts[q.curve[prefs.size].level]++
@@ -775,13 +906,17 @@ const liveQuiz = (() => {
       start.disabled=start.hidden=!n
       start.innerHTML=n?prefs.size+'択で'+limit+'問に挑戦'+icon('next'):'条件に合う問題がありません'
       one('#lqPool').textContent=n?n.toLocaleString('ja-JP')+'問から出題':'該当なし'
-      status.textContent=!n?'この条件には「'+levels[prefs.level]+'」の問題がありません。':
+      status.textContent=!questions.length?'このテーマに「'+prefs.unit+'」の問題はありません。':!n?'この条件には「'+levels[prefs.level]+'」の問題がありません。':
         n<prefs.count?'条件に合う全'+n+'問を、重複なしで出題します。':guides[prefs.level]
-      reset.hidden=!!n||prefs.level==='rise'
+      reset.hidden=!!n
+      reset.textContent=questions.length?'全難易度に戻す':'全ユニットに戻す'
+      reset.onclick=()=>{
+        if(questions.length){prefs.level='rise';update();difficulty.focus()}
+        else {prefs.unit=unit.value='';update();unit.focus()}
+      }
       unit.style.borderLeft=prefs.unit?'6px solid '+unitPalette[prefs.unit]:''
       save()
     }
-    reset.onclick=()=>{prefs.level='rise';update();difficulty.focus()}
     for(const b of main.querySelectorAll('.lqGroups button'))b.onclick=()=>{
       prefs.group=b.dataset.group;prefs.kind=''
       for(const tab of main.querySelectorAll('.lqGroups button'))tab.setAttribute('aria-pressed',tab===b)
@@ -794,9 +929,14 @@ const liveQuiz = (() => {
     update()
   }
 
-  function links(q) {
+  function links(q,item) {
     return '<div class="lqLinks">'+q.links.filter(([,path])=>path.startsWith('#')).map(([text,path])=>{
       const show=path.startsWith('#event/')&&events.get(decodeURIComponent(path.slice(7)))
+      if(show&&q.days){
+        const side=q.days.indexOf(show)
+        const rows=[q.answer,...item.choices.filter(n=>n!==q.answer)].flatMap(n=>q.positions.get(n)[side])
+        return quizShows.button(show,text,rows)
+      }
       return show?quizShows.button(show,text,q.proofRows):
         '<a href="'+esc(path)+'">'+esc(text)+icon('next')+'</a>'
     }).join('')+'</div>'
@@ -811,7 +951,29 @@ const liveQuiz = (() => {
       return show?quizShows.button(show,liveMoments.label(show),takes):esc(key)
     }).join('')+'</dd>'
   }
-  function comparison(q,item) {
+  function comparison(q,item,picked) {
+    if(q.days){
+      const rows=item.choices.map(name=>{
+        const slots=q.positions.get(name).map(takes=>takes.length?
+          '<td>'+takes.map(r=>esc(quizShows.songNumber(setNumber(r)))).join('・')+'</td>':
+          '<td class="lqAbsent" aria-label="歌唱なし">—</td>').join('')
+        const yourPick=name===picked&&name!==q.answer?'<span class="lqPicked">あなたの回答</span>':''
+        return '<tr'+(name===q.answer?' class="lqDayAnswer"':'')+'><th scope="row">'+esc(name)+yourPick+'</th>'+slots+'</tr>'
+      }).join('')
+      return '<table class="lqDays"><caption>セトリの曲番（ショートを含む）</caption><thead><tr><th scope="col">楽曲</th>'+
+        '<th scope="col">DAY1</th><th scope="col">DAY2</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    }
+    if(q.songs){
+      const key=q.songs[0].staff[roles.indexOf(q.role)][0]
+      return '<div class="lqProof"><div>'+esc(q.role)+'　'+creatorCredit(key)+'</div>'+
+        q.songs.map(song=>'<a href="'+esc(href('song',song))+'">'+esc(song.name)+icon('next')+'</a>').join('')+'</div>'
+    }
+    if(q.staff){
+      const rows=roles.map((role,i)=>q.staff[i].length?
+        '<div'+(q.role===role?' class="lqDebut"':'')+'><dt>'+role+'</dt><dd>'+
+        q.staff[i].map(creatorCredit).join(' ／ ')+'</dd></div>':'').join('')
+      return '<div class="lqFirst lqCredits"><dl>'+rows+'</dl></div>'
+    }
     const values=q.evidence||q.firstDates||q.comparison
     if(!values||item.choices.some(n=>values.get(n)==null))return ''
     const count=typeof values.get(q.answer)==='number'
@@ -827,7 +989,8 @@ const liveQuiz = (() => {
     const gap=Math.min(...rows.filter(t=>t!==answer).map(t=>Math.abs(t.order-answer.order)))
     const caption=label==='公演日'?'一番近い公演と':q.kind==='本人の初歌唱'?'次に新しい曲と':'次点と'
     return '<div class="lqFirst"><div class="lqMeasure"><b>'+esc(label)+'</b><span>'+caption+gap+(count?'回':'日')+'差</span></div><dl>'+
-      rows.map(t=>'<div'+(t===answer?' class="lqDebut"':'')+'><dt>'+esc(t.name)+'</dt><dd>'+esc(t.value)+'</dd>'+comparisonShows(q,t.name)+'</div>').join('')+'</dl></div>'
+      rows.map(t=>'<div'+(t===answer?' class="lqDebut"':'')+'><dt>'+esc(t.name)+
+        (t!==answer&&t.name===picked?'<span class="lqPicked">あなたの回答</span>':'')+'</dt><dd>'+esc(t.value)+'</dd>'+comparisonShows(q,t.name)+'</div>').join('')+'</dl></div>'
   }
   function level(q,size){
     const key=q.curve[size].level
@@ -843,28 +1006,36 @@ const liveQuiz = (() => {
     const choices=item.choices.map((v,j)=>{
       const key=v===q.answer, picked=v===round.answers[i]
       const state=answered?(key?'right':picked?'wrong':''):''
-      return '<button data-option="'+j+'" class="'+state+'"'+(answered?' disabled':'')+'><i>'+
+      return '<button data-option="'+j+'" class="'+state+'"'+(answered?' disabled':' aria-keyshortcuts="'+'ABCD'[j]+' '+(j+1)+'"')+'><i>'+
         (state?key?'✓':'×':'ABCD'[j])+'</i><span>'+esc(v)+'</span></button>'
     }).join('')
     return head(round.mode==='daily'&&round.day!==day()?round.day+' の5問':round.title,true)+'<div class="lqProgress"><b>Q '+(i+1)+' / '+round.items.length+'</b><div>'+progress+'</div><span>'+points(round)+'問正解</span></div>'+
       '<section class="lqQuestion">'+level(q,item.choices.length)+'<h2 tabindex="-1">'+esc(q.prompt)+'</h2>'+
-      '<p>'+esc(q.context)+'</p><div class="lqChoices">'+choices+'</div></section>'+
+      (q.songs?'<ol class="lqClues">'+q.songs.map(s=>'<li>'+esc(s.name)+'</li>').join('')+'</ol>':'<p>'+esc(q.context)+'</p>')+
+      '<div class="lqChoices">'+choices+'</div>'+
+      (answered?'':'<small class="lqKeys">キーボードの A〜'+'ABCD'[item.choices.length-1]+' または 1〜'+item.choices.length+' でも回答できます</small>')+'</section>'+
       (answered?'<section role="status" class="lqFeedback '+(good?'right':'wrong')+'"><h2>'+
         (good?'正解！':'正解は「'+esc(q.answer)+'」')+'</h2><p>'+esc(q.explanation)+'</p>'+
-        comparison(q,item)+links(q)+'<button class="lqPrimary" data-quiz="next">'+(i+1===round.items.length?'結果を見る':'次の問題')+icon('next')+'</button></section>':'')
+        comparison(q,item,round.answers[i])+links(q,item)+'<button class="lqPrimary" data-quiz="next">'+(i+1===round.items.length?'結果を見る':'次の問題')+icon('next')+'</button></section>':'')
   }
   function resultView() {
     const n=round.items.length,score=points(round)
+    const jumps=round.items.map(({id},i)=>{
+      const ok=correct(round,i)
+      return '<button class="'+(ok?'right':'wrong')+'" data-lq-jump="'+i+'" aria-label="第'+(i+1)+'問 '+esc(bank[id].kind)+(ok?' 正解':' 不正解')+'の解説へ">'+
+        '<span>Q'+(i+1)+'</span><b>'+(ok?'○':'×')+'</b></button>'
+    }).join('')
     const list=round.items.map(({id},i)=>{
       const q=bank[id], good=correct(round,i)
-      return '<li><strong class="'+(good?'right':'wrong')+'">'+(good?'✓ 正解':'× 不正解')+'</strong>　Q'+(i+1)+' ・ '+esc(q.kind)+
+      return '<li tabindex="-1"><strong class="'+(good?'right':'wrong')+'">'+(good?'✓ 正解':'× 不正解')+'</strong>　Q'+(i+1)+' ・ '+esc(q.kind)+
         '<h3>'+esc(q.prompt)+'</h3><p>'+esc(q.context)+'</p>'+
         (!good?'<p>選んだ答え　'+esc(round.answers[i])+'</p>':'')+
-        '<b>'+esc(q.explanation)+'</b>'+comparison(q,round.items[i])+links(q)+'</li>'
+        '<b>'+esc(q.explanation)+'</b>'+comparison(q,round.items[i],round.answers[i])+links(q,round.items[i])+'</li>'
     }).join('')
     return head(currentTitle(),true)+'<section class="lqResult"><div class="lqDate">'+esc(round.day)+'　'+round.items[0].choices.length+'択　'+(score===n?'全問正解！':'クイズ結果')+'</div>'+
-      '<h2><strong>'+score+'</strong> / '+n+' 問正解</h2><div class="lqMarks">'+marks(round)+'</div></section>'+
+      '<h2><strong>'+score+'</strong> / '+n+' 問正解</h2><p>問題番号を選ぶと解説に移動します</p><div class="lqMarks" role="group" aria-label="問題別の解説">'+jumps+'</div></section>'+
       '<div class="lqActions">'+(score<n?'<button class="lqPrimary" data-quiz="review">まちがえた'+(n-score)+'問を復習</button>':'')+
+      (practiceFilters.has(round)?'<button data-quiz="again">同じ条件でもう一度</button>':'')+
       '<button data-quiz="home">クイズに戻る</button></div>'+
       '<section class="quizText" aria-label="結果の投稿文"></section><h2 class="lqSub">答え合わせ</h2><ol class="lqReview">'+list+'</ol>'
   }
@@ -882,6 +1053,7 @@ const liveQuiz = (() => {
     const actions={
       home:()=>show('home'),scores:()=>show('scores'),daily:()=>begin('daily'),
       next:advance,review:()=>begin('review'),
+      again:()=>begin('practice',practiceFilters.get(round)),
       resume:()=>{round=practice;show('play')},
       practice:()=>{
         if(!practice||complete(practice)||confirm('途中の練習を終了して、新しい問題を始めますか？'))begin('practice')
@@ -898,6 +1070,22 @@ const liveQuiz = (() => {
     if(phase==='home')setup()
     if(phase==='play'&&complete(round)){
       quizText.live(one('.quizText'),round,resultTitle(),round.items.map((_,i)=>correct(round,i)))
+      const rows=main.querySelectorAll('.lqReview li')
+      for(const button of main.querySelectorAll('[data-lq-jump]'))button.onclick=()=>{
+        const row=rows[+button.dataset.lqJump]
+        row.focus({preventScroll:true})
+        row.scrollIntoView({block:'start'})
+      }
+    }
+    const question=one('.lqQuestion')
+    if(question){
+      const buttons=question.querySelectorAll('[data-option]:enabled')
+      question.onkeydown=e=>{
+        if(e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.key.length!==1)return
+        const key=e.key.toUpperCase()
+        const i=/^[1-4]$/.test(key)?Number(key)-1:'ABCD'.indexOf(key)
+        if(buttons[i]){e.preventDefault();buttons[i].click()}
+      }
     }
     for(const b of main.querySelectorAll('[data-quiz]'))b.onclick=actions[b.dataset.quiz]
     for(const b of main.querySelectorAll('[data-option]'))b.onclick=()=>choose(round.items[round.index].choices[b.dataset.option])
@@ -920,6 +1108,19 @@ const liveQuiz = (() => {
 
 const trialSharing=(()=>{
   const site = 'https://seinarish.github.io/shiny-colors-live-db/'
+  const posterCredit = 'SHINY COLORS LIVE DATABASE'
+  // One default tag per activity. The post remains editable before sharing.
+  const tags = Object.freeze({
+    planner: '#シャニマス理想のセトリ',
+    duolive: '#シャニマス理想の対バン',
+    bestlive: '#シャニマスベストライブ盤',
+    coverwish: '#シャニマスカバー希望リスト',
+    memories: '#シャニマスライブ年表',
+    quiz: '#シャニマスライブクイズ',
+    orderquiz: '#シャニマス順番クイズ',
+    recall: '#シャニマス全曲チャレンジ',
+    cardquiz: '#シャニマスカードクイズ'
+  })
   const live = location.origin+location.pathname.replace(/index\.html$/,'')===site
   const shareLink=(key,action)=>'\n'+action+(live?'':'（仮）')+' → '+site+'#'+key
   function intent(text){
@@ -927,7 +1128,7 @@ const trialSharing=(()=>{
     url.searchParams.set('text',text)
     return url.href
   }
-  return {shareLink,live,intent}
+  return {shareLink,live,intent,posterCredit,tags}
 })()
 
 // X accepts text in an intent. Web Share (when available) carries the actual files.
@@ -954,7 +1155,9 @@ function attachPostIntent(modal,getFile,getLabel) {
   const available=!!(navigator.clipboard?.write && window.ClipboardItem)
   const paste=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘V':'Ctrl+V'
   const instruction=matchMedia('(pointer: coarse)').matches?'Xの投稿欄を長押しして「貼り付け」を選びます。':'Xの投稿欄で '+paste+' を押して画像を貼り付けます。'
+  let revision=0
   function reset() {
+    revision++
     const label=getLabel(),multi=label!=='画像'
     copy.textContent=label+'をコピー'
     open.textContent=label+'をコピーしてXを開く ↗'
@@ -964,18 +1167,19 @@ function attachPostIntent(modal,getFile,getLabel) {
       multi?'画像を1枚ずつ保存し、Xの投稿画面で添付してください。':'「画像を保存」で保存し、Xの投稿画面で添付してください。'
   }
   async function write(andOpen) {
-    const label=getLabel()
+    const label=getLabel(),started=revision
     copy.disabled=open.disabled=true
     modal.querySelector('.lqMessage').textContent=''
     try {
       // Write while focused. Opening a tab before write() completes can cancel it.
       const file=getFile().then(blob=>{if(!blob)throw Error('PNG');return blob})
       await navigator.clipboard.write([new ClipboardItem({'image/png':file})])
-      if(!modal.open||label!==getLabel())return
+      if(!modal.open||started!==revision)return
       hint.textContent=label+'をコピーしました。'+instruction
       link.hidden=false
       if(andOpen)link.click()
     } catch {
+      if(!modal.open||started!==revision)return
       hint.textContent='コピーできませんでした。「画像を保存」で保存し、Xで添付してください。'
       link.hidden=false
     } finally {
@@ -989,7 +1193,7 @@ function attachPostIntent(modal,getFile,getLabel) {
 
 // Quiz posts are plain text. No screenshots, files or answers enter the composer.
 const quizText=(()=>{
- const tag='#シャニマスライブクイズ'
+ const {tags}=trialSharing
  // Edits stay in memory for the current round, outside the saved score/session.
  const drafts=new WeakMap()
  function attach(host,owner,entries,note){
@@ -1047,13 +1251,13 @@ const quizText=(()=>{
   const marks=correct.map(v=>v?'🟩':'⬜').join('')
   const heading='シャニマス '+round.items[0].choices.length+'択クイズ'+(round.mode==='practice'?'\n':'　')+title.replace(' ・ ','・').replace(/（[24]択）$/,'')
   const text=heading+'\n'+round.day+'　'+correct.filter(Boolean).length+' / '+correct.length+'問正解\n'+
-    marks+'\n'+tag+trialSharing.shareLink('quiz','クイズに挑戦')
+    marks+'\n'+tags.quiz+trialSharing.shareLink('quiz','クイズに挑戦')
   attach(host,round,[{key:'result',label:'結果の投稿文',text}],'問題と答えは含めていません。')
  }
  function order(host,game,mode,question,route,points){
   // Never share personal timeline entries, witnesses, dates or note text.
   const header='シャニマス 順番クイズ　'+mode+'\n'+(route?game.source.name+'\n':'')
-  const tail='\n'+tag+trialSharing.shareLink(route||'memories',route?'同じ問題に挑戦':'自分の年表を作る')
+  const tail='\n'+tags.orderquiz+trialSharing.shareLink(route||'memories',route?'同じ問題に挑戦':'自分の年表を作る')
   const entries=[{key:'prompt',label:game.checked?'出題用':'出題用の投稿文',text:header+question+tail}]
   if(game.checked){
    const hint=game.hints.size?'　ヒント '+game.hints.size+'件':''
@@ -1061,13 +1265,21 @@ const quizText=(()=>{
   }
   attach(host,game,entries,route?'正解の順番は含めていません。':'年表の公演・曲名・メモは含めていません。')
  }
- return {live,order}
+ function recall(host,game,text,route){
+  const result=text+'\n'+tags.recall+trialSharing.shareLink(route,'同じ条件で挑戦')
+  attach(host,game,[{key:'result',label:'結果の投稿文',text:result}],'曲名や入力した文字は含みません。')
+ }
+ function duo(host,game,text){
+  const post=text+trialSharing.shareLink('duolive','自分の対バンライブを作る')
+  attach(host,game,[{key:'result',label:'投稿文',text:post}],'画像は保存してから投稿画面で添付してください。')
+ }
+ return {live,order,recall,duo}
 })()
 
 // Create the share sheet entirely in this browser. No remote artwork or uploads.
 ;(() => {
   const {live,shareLink}=trialSharing
-  const tag = '#シャニマス理想のセトリ'
+  const tag = trialSharing.tags.planner
   // All measurements use a 1440-unit grid, independent of the display size.
   const font='"Yu Gothic","Meiryo",sans-serif'
   const ink='#142d45',blue='#234969',green='#00656a'
@@ -1123,7 +1335,7 @@ const quizText=(()=>{
     measure.font=face(58)
     return measure.measureText(title).width<=1355?[title]:linesFor(title,1355,47)
   }
-  function paper(height,pages) {
+  function paper(height,pages,{surface='#ffffff',wash,head}={}) {
     const image=document.createElement('canvas')
     image.width=Math.min(pages>5?1800:3840,Math.floor(4096*1440/height))
     const scale=image.width/1440
@@ -1131,7 +1343,18 @@ const quizText=(()=>{
     const ctx=image.getContext('2d')
     ctx.scale(scale,scale)
     ctx.textBaseline='middle'
-    const box=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+    function box(x,y,w,h,color,r=0){
+      ctx.fillStyle=color
+      if(!r||!ctx.roundRect)return ctx.fillRect(x,y,w,h)
+      ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()
+    }
+    box(0,0,1440,height,surface)
+    // Leave the title on paper. Fade the chosen tint into the page above the first row.
+    if(wash){
+      const fade=ctx.createLinearGradient(0,0,0,head)
+      fade.addColorStop(0,wash);fade.addColorStop(1,surface)
+      box(0,0,1440,head,fade)
+    }
     function text(value,x,y,size,color,width,align='left',bold=true){
       ctx.font=face(size,bold)
       ctx.fillStyle=color;ctx.textAlign=align
@@ -1145,28 +1368,19 @@ const quizText=(()=>{
   }
   // These colors apply to the sheet itself. Each singing credit keeps its own color.
   const presets=[
-    {name:'標準',sky:['#122840','#1b4269','#086276'],spark:'#72e2ed',main:blue,encore:green,band:'#e1eefb',extra:'#dbf4f0'},
-    {name:'夕焼け',sky:['#522445','#9e3452','#b34722'],spark:'#ffd89b',main:'#8a2c50',encore:'#9c4214',band:'#fce5ec',extra:'#ffecd8'},
-    {name:'夜空',sky:['#1f1c52','#433299','#763489'],spark:'#ddd4ff',main:'#443395',encore:'#853077',band:'#ebe8ff',extra:'#fae6f5'},
-    {name:'モノトーン',sky:['#19191b','#303033','#49494d'],spark:'#ffffff',main:'#28282a',encore:'#555558',band:'#e5e5e7',extra:'#f1f1f2',ink:'#212124'}
+    {name:'標準',main:blue,encore:green,band:'#dceffc',extra:'#daf5ee'},
+    {name:'夕焼け',main:'#853755',encore:'#8e431c',band:'#fbe3ea',extra:'#ffecd8'},
+    {name:'夜空',main:'#4b428d',encore:'#803570',band:'#e6e4fc',extra:'#f8e5f4'},
+    {name:'モノトーン',main:'#35353c',encore:'#515156',band:'#e7e7eb',extra:'#f1f1f3',ink:'#2c2c32'}
   ]
   function mix(a,b,t){
     const n=(color,i)=>parseInt(color.slice(i,i+2),16)
     return '#'+[1,3,5].map(i=>Math.round(n(a,i)*(1-t)+n(b,i)*t).toString(16).padStart(2,'0')).join('')
   }
   function memberPalette(name,color){
-    // Keep the exact color in the swatch and stripe, then adjust the header for legibility.
-    const luminance=color.slice(1).match(/../g).reduce((sum,p,i)=>{
-      const c=parseInt(p,16)/255
-      return sum+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
-    },0)
-    const light=luminance>.179
-    const contrast=light?'#ffffff':'#111522'
-    const main=mix(color,'#16182a',light ? .62 : .16)
-    const center=mix(color,contrast,luminance>.12&&luminance<.32 ? .24 : 0)
-    return {name,color,sky:[mix(color,contrast,.4),center,mix(color,contrast,.36)],
-      text:light?'#101321':'#ffffff',spark:light?mix(main,'#101321',.25):mix(color,'#ffffff',.89),
-      main,encore:'#334057',band:mix(color,'#ffffff',light ? .65 : .85),extra:'#e8edf5'}
+    // Keep the exact color in the swatch and small rules, never behind large text.
+    return {name,color,main:mix(color,'#192139',.70),encore:'#394962',
+      band:mix(color,'#ffffff',.86),extra:'#e8edf5'}
   }
   const themeGroups=[
     {name:'基本',list:presets},
@@ -1194,11 +1408,12 @@ const quizText=(()=>{
       tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)))
       choices.replaceChildren()
       if(!group){
-        presets.forEach(({name,sky},i)=>{
+        presets.forEach(({name,band,extra,main},i)=>{
           const button=document.createElement('button')
           button.type='button'
           button.textContent=name
-          button.style.backgroundImage='linear-gradient(110deg,'+sky.join(',')+')'
+          button.style.backgroundImage='linear-gradient(110deg,'+band+','+extra+')'
+          button.style.color=main
           button.setAttribute('aria-pressed',String(i===selected[group]))
           button.onclick=()=>{if(i!==selected[group])choose(i)}
           choices.append(button)
@@ -1230,46 +1445,39 @@ const quizText=(()=>{
     draw()
     return panel
   }
-  function setlistSheet(height,title,meta,index,count,theme,head){
-    const {image,ctx,text,box}=paper(height,count)
-    const sky=ctx.createLinearGradient(0,0,1440,0)
-    sky.addColorStop(0,theme.sky[0])
-    sky.addColorStop(.6,theme.sky[1])
-    sky.addColorStop(1,theme.sky[2])
-    box(0,0,1440,height,'#fff')
-    box(0,0,1440,head,sky)
-    // The five bars and diagonal beams are drawn, not external artwork.
-    for(const x of [1040,1120,1148,1270,1335]){
-      ctx.fillStyle=theme.text==='#101321'?'rgba(0,0,0,.04)':'rgba(255,255,255,.055)'
-      ctx.beginPath()
-      ctx.moveTo(x,head);ctx.lineTo(x+head*.65,0)
-      ctx.lineTo(x+head*.65+22,0);ctx.lineTo(x+22,head);ctx.fill()
+  function setlistSheet(height,title,meta,day,index,count,theme,head) {
+    const {image,text,box}=paper(height,count,{wash:mix(theme.band,'#ffffff',.38),head})
+    const fg=theme.ink||ink
+    // A day tab remains in the same place on every page of a two-day set.
+    if(day){
+      box(48,26,144,54,theme.band,27)
+      text(day,120,53,31,theme.main,122,'center')
     }
-    if(theme.color)box(0,head-6,1440,6,theme.color)
-    const y=title.length?40:head/2,fg=theme.text||'#ffffff'
-    ;[12,25,34,19,10].forEach((h,i)=>box(44+i*10,y-h/2,6,h,theme.spark))
-    text('MY SETLIST',110,y,title.length?26:44,title.length?theme.spark:fg,340)
-    text(meta,1398,y,title.length?25:28,fg,918,'right')
-    const size=titleSize(title)
-    title.forEach((line,i)=>text(line,42,104+57*i,size,fg,1355))
-    text(tag,42,height-36,25,theme.main,690)
-    if(count>1)text((index+1)+' / '+count,1398,height-36,23,theme.main,580,'right')
+    const labelX=day?216:48
+    if(title.length)text('MY SETLIST',labelX,53,31,theme.main,310)
+    text(meta,1392,53,31,theme.main,1440-labelX-370,'right')
+    const size=title.length?titleSize(title):58
+    ;(title.length?title:['MY SETLIST']).forEach((line,i)=>text(line,46,126+61*i,size,fg,1348))
+    box(0,height-80,1440,80,mix(theme.band,'#ffffff',.42))
+    text(trialSharing.posterCredit,48,height-40,28,theme.main,870)
+    if(count>1)text((index+1)+' / '+count,1392,height-40,30,theme.main,330,'right')
     return {image,text,box}
   }
   function buildPosters(title,entries,roster,type,showRoster,theme,details,day){
-    const credits=showRoster?wrap(roster,1230,22):[]
+    const credits=showRoster?wrap(roster,1200,25):[]
     const header=title&&title!=='MY SETLIST'?headline(title):[]
-    const head=header.length?154+(header.length-1)*57:104
-    const top=head+24+details.reduce((h,d)=>h+d.lines.length*36+8,0)
-    const stripe=mix(theme.band,'#ffffff',.66),border=mix(theme.main,'#ffffff',.83)
-    const bodyInk=theme.ink||ink
-    const rosterHeight=credits.length?18+credits.length*31:0
-    const capacity=1830-top-rosterHeight-74
+    const head=184+Math.max(0,header.length-1)*61
+    const top=head+14+details.reduce((h,d)=>h+d.lines.length*39+8,0)+(details.length?12:0)
+    const border=mix(theme.main,'#ffffff',.83)
+    const bodyInk=theme.ink||ink,creditInk=mix(bodyInk,'#ffffff',.12)
+    const rosterHeight=credits.length?34+credits.length*36:0
+    const footer=96,bandHeight=76,capacity=1860-top-rosterHeight-footer
     const pages=[]
     let page,prefix='M',num=0,total=0
-    const bandHeight=56
+    const minRow=entries.length<8?108:88
+    const titleStep=45,nameStep=41
     function push(song,code,blocks,height) {
-      const extra=Math.max(0,song.lines.length*34+14-height)
+      const extra=Math.max(0,song.lines.length*(song.mc?38:titleStep)+20-height)
       if(extra){
         for(const block of blocks)block.h+=extra/blocks.length
         height+=extra
@@ -1286,29 +1494,29 @@ const quizText=(()=>{
       if(t.encore){prefix='EN';num=0;continue}
       if(t.mc){
         const label=caption(t.title,50)
-        const lines=label?linesFor(label,1200,26):[]
-        push({mc:true,lines,size:26},'MC',[],56)
+        const lines=label?linesFor(label,1180,30):[]
+        push({mc:true,lines,size:30},'MC',[],66)
         continue
       }
       total++
       let code=prefix+String(++num).padStart(2,'0')
-      measure.font=face(31)
-      const size=measure.measureText(t.title).width<=540?31:26
-      const song={lines:linesFor(t.title,540,size),size}
+      measure.font=face(39)
+      const size=measure.measureText(t.title).width<=580?39:34
+      const song={lines:linesFor(t.title,580,size),size}
       const source=t.parts?.length?t.parts:[t]
       let blocks=[],height=0
       for(const block of source){
         const label=block.label||''
-        measure.font=face(22)
-        const offset=label&&measure.measureText(label).width<=124?136:0
-        const labels=label&&!offset?linesFor(label,606,22):[]
+        measure.font=face(26)
+        const offset=label&&measure.measureText(label).width<=120?134:0
+        const labels=label&&!offset?linesFor(label,574,26):[]
         const people=block.everyone?[roster.length?'出演者全員':'シャイニーカラーズ']:
           block.artist.split(/[、，／]|,\s+|\s+\/\s+/).map(name=>name.trim()).filter(Boolean)
-        const lines=wrap(people.length?people:['歌唱者未定'],611-offset,26)
-        const limit=Math.max(1,Math.floor((capacity-bandHeight-20)/37)-labels.length)
+        const lines=wrap(people.length?people:['歌唱者未定'],574-offset,32)
+        const limit=Math.max(1,Math.floor((capacity-bandHeight-24)/nameStep)-labels.length)
         for(let pos=0;pos<lines.length;pos+=limit){
           const names=lines.slice(pos,pos+limit)
-          const h=Math.max(source.length===1?70:55,20+(names.length+labels.length)*37)
+          const h=Math.max(source.length===1?minRow:64,24+(names.length+labels.length)*nameStep)
           if(blocks.length&&height+h+bandHeight>capacity){
             push(song,code,blocks,height)
             blocks=[];height=0;code='続き'
@@ -1319,7 +1527,7 @@ const quizText=(()=>{
       }
       push(song,code,blocks,height)
     }
-    // Avoid a second sheet for only one or two songs, unless it's the encore.
+    // Balance facing pages while keeping the encore together.
     const used=rows=>rows.reduce((h,r,i)=>h+r.height+(i===0||rows[i-1].prefix!==r.prefix?bandHeight:0),0)
     for(let i=pages.length-1;i>0;i--){
       const a=pages[i-1],b=pages[i]
@@ -1332,59 +1540,56 @@ const quizText=(()=>{
       }
     }
     return pages.map(({rows,used},i)=>()=>{
-      const meta=[day,type,'全'+total+'曲',!i&&roster.length?'出演 '+roster.length+'人':''].filter(Boolean).join('　｜　')
+      const meta=[type,'全'+total+'曲',roster.length?'出演 '+roster.length+'人':''].filter(Boolean).join('　｜　')
       const last=i===pages.length-1
-      const height=top+used+(last?rosterHeight:0)+74
-      const {image,text,box}=setlistSheet(height,header,meta,i,pages.length,theme,head)
-      let y=head+32
+      const height=top+used+(last?rosterHeight:0)+footer
+      const {image,text,box}=setlistSheet(height,header,meta,day,i,pages.length,theme,head)
+      let y=head+44
       for(const detail of details){
-        text(detail.label,42,y,24,theme.main,145)
-        detail.lines.forEach((line,k)=>text(line,206,y+36*k,28,bodyInk,1192))
-        y+=detail.lines.length*36+8
+        text(detail.label,48,y,25,theme.main,140)
+        detail.lines.forEach((line,k)=>text(line,202,y+39*k,28,bodyInk,1192))
+        y+=detail.lines.length*39+8
       }
       y=top
       for(const [j,row] of rows.entries()){
         const encore=row.prefix==='EN',accent=encore?theme.encore:theme.main
+        const tint=encore?theme.extra:theme.band
         if(j===0||row.prefix!==rows[j-1].prefix){
-          box(42,y,1356,bandHeight,encore?theme.extra:theme.band)
-          box(42,y,110,bandHeight,accent)
-          text('曲順',98,y+28,24,'#fff',95,'center')
-          text('楽曲',176,y+28,25,accent,540)
-          text('歌唱',766,y+28,25,accent,280)
-          text(encore?'アンコール　ENCORE':'本編　MAIN SET',1378,y+28,24,accent,305,'right')
+          box(48,y+12,1344,58,tint,14)
+          if(theme.color)box(48,y+21,9,40,theme.color,4)
+          text(encore?'アンコール':'本編',74,y+41,31,accent,360)
+          text('歌唱',818,y+41,27,accent,200)
           y+=bandHeight
         }
         const h=row.height,mid=y+h/2
         const {lines,size,mc}=row.song
         if(mc){
-          box(42,y,1356,h,encore?theme.extra:theme.band)
-          box(42,y+8,6,h-16,accent)
-          text('MC',98,mid,25,accent,98,'center')
-          lines.forEach((v,k)=>text(v,176,mid+(k-(lines.length-1)/2)*34,size,accent,1200))
+          box(48,y+3,1344,h-6,mix(tint,'#ffffff',.4))
+          text('MC',104,mid,29,accent,92,'center')
+          lines.forEach((v,k)=>text(v,178,mid+(k-(lines.length-1)/2)*38,size,accent,1180))
           y+=h
           continue
         }
-        box(42,y,1356,h,j%2?stripe:'#fff')
-        text(row.code,98,mid,28,accent,98,'center')
-        lines.forEach((v,k)=>text(v,176,mid+(k-(lines.length-1)/2)*34,size,bodyInk,540))
+        text(row.code,104,mid,34,accent,112,'center')
+        lines.forEach((v,k)=>text(v,178,mid+(k-(lines.length-1)/2)*titleStep,size,bodyInk,580))
         let start=y
         for(const b of row.blocks){
-          const first=start+(b.h-(b.names.length-1+b.labels.length)*37)/2
-          if(start!==y)box(736,start,662,1,border)
-          const bands=b.stripes||[b.color]
-          bands.forEach((color,i)=>box(736,start+1+i*(b.h-2)/bands.length,9,(b.h-2)/bands.length,color))
-          if(b.offset)text(b.label,766,first,22,accent,b.offset-12)
-          b.labels.forEach((v,k)=>text(v,766,first+k*37,22,accent,606))
-          b.names.forEach((v,k)=>text(v,766+b.offset,first+(k+b.labels.length)*37,26,bodyInk,611-b.offset))
+          const first=start+(b.h-(b.names.length-1+b.labels.length)*nameStep)/2
+          if(start!==y)box(788,start,604,1,border)
+          const colors=b.stripes?.length?b.stripes:[b.color||accent]
+          const stripeHeight=Math.max(36,b.h-36)
+          colors.forEach((color,k)=>box(786,start+(b.h-stripeHeight)/2+k*stripeHeight/colors.length,12,stripeHeight/colors.length,color))
+          if(b.offset)text(b.label,818,first,26,accent,b.offset-14)
+          b.labels.forEach((v,k)=>text(v,818,first+k*nameStep,26,accent,574))
+          b.names.forEach((v,k)=>text(v,818+b.offset,first+(k+b.labels.length)*nameStep,32,creditInk,574-b.offset))
           start+=b.h
         }
-        for(const x of [151,735])box(x,y,1,h,border)
         y+=h
-        box(42,y-1,1356,1,border)
+        box(48,y-1,1344,1.5,border)
       }
       if(last&&credits.length){
-        text('出演者',42,y+30,22,theme.main,105)
-        credits.forEach((line,k)=>text(line,156,y+30+k*31,22,bodyInk,1230,'left',false))
+        text('出演者',48,y+34,25,theme.main,115)
+        credits.forEach((line,k)=>text(line,182,y+34+k*36,25,bodyInk,1200,'left',false))
       }
       return image
     })
@@ -1403,7 +1608,23 @@ const quizText=(()=>{
       '</div></div>'
     const find=sel=>modal.querySelector(sel)
     find('textarea').value=body
-    if(review){
+    if(review?.eventTitles){
+      const titles=document.createElement('div')
+      titles.className='lqEventTitles'
+      titles.setAttribute('role','group')
+      titles.setAttribute('aria-label','画像の公演名')
+      titles.innerHTML='<strong>公演名</strong><button type="button" aria-pressed="true">略称</button>'+
+        '<button type="button" aria-pressed="false">正式名</button>'
+      const buttons=titles.querySelectorAll('button')
+      buttons.forEach((button,i)=>{
+        button.onclick=()=>{
+          if(button.getAttribute('aria-pressed')==='true')return
+          buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+          replacePages(review.eventTitles(i===1))
+        }
+      })
+      find('.lqPreview').prepend(titles)
+    }else if(review){
       const summary=document.createElement('div')
       summary.className='lqSummary'
       const count=document.createElement('span')
@@ -1416,11 +1637,8 @@ const quizText=(()=>{
       summary.append(count)
       let showRoster=false
       function redraw(goLast=false){
-        images=review.posters(showRoster)
-        multi=images.length>1
-        files.length=0
+        replacePages(review.posters(showRoster),goLast)
         updateCount()
-        select(goLast?images.length-1:Math.min(page,images.length-1))
       }
       find('.lqPreview').append(themePicker(redraw))
       if(review.hasRoster){
@@ -1446,6 +1664,13 @@ const quizText=(()=>{
     const save=find('a[download]'),pager=find('.lqPager'),message=find('.lqMessage')
     let page=0,url='',current,multi=images.length>1
     const files=[]
+    function replacePages(next,goLast=false){
+      // A long show title can change the page count and every page break.
+      images=next
+      multi=images.length>1
+      files.length=0
+      select(goLast?images.length-1:Math.min(page,images.length-1))
+    }
     // Keep only the visible high-resolution canvas. Reuse encoded files for
     // download, clipboard and native sharing, even after a page change.
     function fileAt(i) {
@@ -4060,6 +4285,8 @@ const liveMoments=(()=>{
  const limit=(t,n)=>Array.from(typeof t==='string'?t.trim().replace(/[\r\n]+/g,' '):'').slice(0,n).join('')
  const key=(e,n,t)=>JSON.stringify([e,n,t])
  const label=show=>shortDisc(show.name).replace(/\s+/g,' ').trim()
+ const posterNames=eventShortNames
+ const posterLabel=show=>posterNames[show.name]||label(show)
  const isXR=show=>show.kinds.includes('XR')
  const coverTypes=new Set(['シャニマス内カバー','外部カバー','他作品楽曲カバー'])
  // Keep the show format separate from the vocal credit. Both can apply to one take.
@@ -4100,7 +4327,7 @@ const liveMoments=(()=>{
     lookup.set(id,t)
    }
    const aliases=venueByLabel.get(db.venues[show.venue]||show.venue)?.aliases||[]
-   const text=norm([show.day,show.name,show.venue,show.kind,...aliases,...show.topics,...tracks.map(t=>t.text)].join(' '))
+   const text=norm([show.day,show.name,show.venue,show.kind,show.eventKeys,...aliases,...show.topics,...tracks.map(t=>t.text)].join(' '))
    return {show,tracks,text,xr}
   })
   return catalog
@@ -4168,7 +4395,8 @@ const liveMoments=(()=>{
   const positions=new Set([...orderRows(show).playable].map(r=>quizShows.songNumber(setNumber(r))))
   return '<div class="momentLinks"><a href="#memories?'+q+'">'+icon('memories')+'この公演を年表に追加'+icon('next')+'</a>'+
    '<a href="#bestlive?'+q+'">'+icon('bestlive')+'この公演からベスト盤に追加'+icon('next')+'</a>'+
-   (positions.size>=3?'<a href="#orderquiz?'+q+'">'+icon('orderquiz')+'この公演の曲順クイズ'+icon('next')+'</a>':'')+'</div>'
+   (positions.size>=3?'<a href="#orderquiz?'+q+'">'+icon('orderquiz')+'この公演の曲順クイズ'+icon('next')+'</a>':'')+
+   (positions.size?'<a href="#recall?mode=show&amp;'+q+'">'+icon('recall')+'この公演の曲名を全部答える'+icon('next')+'</a>':'')+'</div>'
  }
  function searchMatch(row,q){
   const terms=q.trim().split(/[\s　]+/).filter(Boolean)
@@ -4366,7 +4594,7 @@ const liveMoments=(()=>{
   $('#moShare').onclick=()=>{
    const include=$('#moInclude').checked
    const items=entries().map(({track:t,note,attend,outfit})=>({
-    day:t.show.day,song:t.raw,show:label(t.show),venue:t.show.venue,tags:tagText(t),
+    day:t.show.day,song:t.raw,show:t.show.name,posterName:posterLabel(t.show),venue:t.show.venue,tags:tagText(t),
     outfit:outfit?outfitLabel(t.show.name,outfit,t.show.rows.find(r=>r[1]===t.no)?.[3]||''):'',
     credit:t.credit,color:t.color,note:include?note:'',attend:include?attend:''
    }))
@@ -4381,7 +4609,7 @@ const liveMoments=(()=>{
    else flash('この公演には追加できる歌唱記録がありません')
   }
  }
-  return {open,entries,links,orderRows,catalog:catalogHits,label,searchMatch,badges,tagText}
+ return {open,entries,links,orderRows,catalog:catalogHits,label,posterLabel,searchMatch,badges,tagText}
 })()
 
 // Public question evidence only. Never copy a draft, a hint or a user's answers
@@ -4477,7 +4705,8 @@ const orderQuiz=(()=>{
  const letters='ABCDE'
  let shows,sharedShows,venues
  let mode='show',size=4,filter='',target=null,game
- let castOnly=true
+ let castOnly=true,spacing='any'
+ const spacingNames={any:'おまかせ',wide:'間隔広め',near:'間隔狭め'}
  const isCast=x=>x.show.kinds.includes('キャストライブ')
  const showKind=x=>x.show.kind==='XR'?'XRライブ':x.show.kind
  let sequence=0
@@ -4585,17 +4814,25 @@ const orderQuiz=(()=>{
    chooser.onchange=()=>{target=chooser.value===''?null:matches[Number(chooser.value)];refresh()}
   }
   const max=Math.max(0,...(target?[target]:matches).map(x=>x.pool.length))
-  if(size>max)size=Math.max(3,Math.min(max,5))
+  // A temporary empty search (including IME input) must not reset the size.
+  if(max>=3&&size>max)size=max
   for(const b of main.querySelectorAll('[data-oqsize]')){
    b.disabled=Number(b.dataset.oqsize)>max
    b.setAttribute('aria-pressed',String(!b.disabled&&Number(b.dataset.oqsize)===size))
    b.textContent=b.dataset.oqsize+(isShow?'曲':isMemory?'日':'会場')
   }
   $('#oqStart').disabled=max<size
-  $('#oqHintText').textContent=!matches.length?(isShow&&castOnly?'一致するキャストライブがありません。「全公演」でも探せます。':'一致する候補がありません。検索条件を変えてください。'):target?target.sub:'候補からランダムに出題します。'
+  const eligible=matches.filter(t=>t.pool.length>=size).length
+  $('#oqHintText').textContent=!matches.length?(isShow&&castOnly?'一致するキャストライブがありません。「全公演」でも探せます。':'一致する候補がありません。検索条件を変えてください。'):target?target.sub:eligible+countLabel+'からランダムに出題します。'
   $('#oqMemoCount').hidden=!isMemory
   const needDates=isMemory&&max<3
   $('.oqSizes').hidden=$('#oqStart').hidden=needDates
+  $('#oqSpacing').hidden=max<=size
+  for(const b of main.querySelectorAll('[data-oqspacing]'))b.setAttribute('aria-pressed',String(b.dataset.oqspacing===spacing))
+  $('#oqSpacingHint').textContent=spacing==='wide'?
+   (isShow?'セトリの前半から後半まで、まんべんなく選びます。':'記録の初めから終わりまで、まんべんなく選びます。'):
+   spacing==='near'?(isShow?'出題対象の中で、曲順が隣り合う曲を選びます。':'出題対象を日付順に並べ、隣り合う記録を選びます。'):
+   (isShow?'曲順の間隔を問わず選びます。':'日付の間隔を問わず選びます。')
   $('#oqAddDates').hidden=!needDates
   $('.oqRoot .momentLinks a[href="#memories"]').hidden=needDates
   if(isMemory)$('#oqMemoCount').textContent=needDates
@@ -4607,7 +4844,7 @@ const orderQuiz=(()=>{
   // written to browser storage or added to the shared challenge URL.
   if(personal.private||game?.checked||game?.mode==='memories')game=null
   const field=mode
-  main.innerHTML='<div class="moRoot oqRoot"><h1>'+icon('orderquiz')+'順番クイズ</h1>'+
+  main.innerHTML='<div class="moRoot oqRoot"><h1>'+icon('orderquiz')+'順番クイズ</h1>'+recallTabs('orderquiz')+
    (message?'<p role="status" class="oqNotice">'+esc(message)+'</p>':'')+
    (game?'<button id="oqResume" class="moOutline">続きから　'+modes[game.mode]+'　'+game.selected.length+' / '+game.choices.length+' 選択済み'+
      '<small>'+esc(game.source.name)+'</small></button>':'')+
@@ -4619,11 +4856,14 @@ const orderQuiz=(()=>{
    '<select id="oqTarget"></select></div><p class="moStatus" id="oqHintText" role="status"></p>'+
    '<p id="oqMemoCount" class="moStatus"></p><div class="oqSizes" role="group" aria-label="選択肢の数">'+
    [3,4,5].map(n=>'<button data-oqsize="'+n+'"></button>').join('')+'</div>'+
+   '<div id="oqSpacing"><div role="group" aria-label="出題の間隔" aria-describedby="oqSpacingHint">'+
+    Object.entries(spacingNames).map(([key,name])=>'<button data-oqspacing="'+key+'">'+name+'</button>').join('')+
+   '</div><p id="oqSpacingHint" class="moStatus" role="status"></p></div>'+
    '<button class="moPrimary" id="oqStart">スタート</button>'+
    '<a id="oqAddDates" href="#memories" hidden>年表に公演を追加する '+icon('next')+'</a></section>'+links()+'</div>'
   if(game)$('#oqResume').onclick=()=>{
    mode=game.mode;size=game.choices.length
-   target=game.target;filter=game.filter;castOnly=game.castOnly
+   target=game.target;filter=game.filter;castOnly=game.castOnly;spacing=game.spacing
    present()
   }
   for(const b of main.querySelectorAll('[data-oqmode]'))b.onclick=()=>{
@@ -4632,6 +4872,7 @@ const orderQuiz=(()=>{
    $('#oqQuery').value='';refresh()
   }
   for(const b of main.querySelectorAll('[data-oqsize]'))b.onclick=()=>{size=Number(b.dataset.oqsize);refresh()}
+  for(const b of main.querySelectorAll('[data-oqspacing]'))b.onclick=()=>{spacing=b.dataset.oqspacing;refresh()}
   for(const b of main.querySelectorAll('[data-oqscope]'))b.onclick=()=>{castOnly=b.dataset.oqscope==='cast';refresh()}
   $('#oqQuery').oninput=e=>{filter=e.target.value;target=null;refresh()}
   $('#oqStart').onclick=()=>{
@@ -4645,14 +4886,35 @@ const orderQuiz=(()=>{
   return '<div class="momentLinks"><a href="#memories">'+icon('memories')+'自分のライブ年表'+icon('next')+'</a>'+
    '<a href="#quiz">'+icon('quiz')+'2択・4択クイズ'+icon('next')+'</a></div>'
  }
+ // Work with eligible positions, not raw song numbers. Omitted numbers and
+ // several titles in a single medley must not produce duplicate positions.
+ function pickPositions(source){
+  const pool=source.pool,n=pool.length
+  const previous=new Set(game?.source===source?game.choices.map(x=>x.answer):[])
+  const pick=rows=>rows[Math.floor(Math.random()*rows.length)]
+  const repeat=rows=>rows.every(x=>previous.has(x.answer))
+  if(spacing==='near'){
+   const windows=Array.from({length:n-size+1},(_,i)=>pool.slice(i,i+size))
+   const fresh=windows.filter(w=>!repeat(w))
+   return shuffle(pick(fresh.length?fresh:windows))
+  }
+  const groups=spacing==='wide'?Array.from({length:size},(_,i)=>pool.slice(Math.floor(i*n/size),Math.floor((i+1)*n/size))):null
+  const rows=groups?groups.map(pick):shuffle(pool).slice(0,size)
+  if(n>size&&repeat(rows)){
+   const other=pick(pool.filter(x=>!previous.has(x.answer)))
+   rows[groups?groups.findIndex(group=>group.includes(other)):Math.floor(Math.random()*size)]=other
+  }
+  return groups?shuffle(rows):rows
+ }
  function start(source,items){
-  const choices=items||shuffle(source.pool).slice(0,size).map(x=>{
+  const choices=items||pickPositions(source).map(x=>{
    const slot=source.slots?.get(x.answer)
    return slot?.length>1?slot[Math.floor(Math.random()*slot.length)]:x
   })
   const answer=(source.sharedPool||source.pool).filter(x=>choices.includes(x))
-  if(!items&&choices.every((x,i)=>x===answer[i]))choices.push(choices.shift())
-  game={mode,source,choices,answer,selected:[],hints:new Set(),checked:false,slot:++sequence,target,filter,castOnly}
+  // A sorted draw is valid too. Rotating it made one permutation twice as likely.
+  // Shared challenges keep their original choices verbatim.
+  game={mode,source,choices,answer,selected:[],hints:new Set(),checked:false,slot:++sequence,target,filter,castOnly,spacing}
   present()
  }
  function present(){
@@ -4706,26 +4968,41 @@ const orderQuiz=(()=>{
    $('#oqRetry').onclick=()=>start(source,choices)
    $('#oqNext').onclick=()=>{
     const pool=available().filter(t=>t!==source&&t.pool.length>=size)
-    start(target||!pool.length?source:pool[Math.floor(Math.random()*pool.length)])
+    if(!target&&pool.length)return start(pool[Math.floor(Math.random()*pool.length)])
+    if(source.pool.length>=size)return start(source)
+    // A past shared link can still include a pre-show or a tied position.
+    config()
    }
   }else{
    main.innerHTML=root+'<p class="oqPrompt">'+descriptions[mode]+'</p>'+
-    '<div class="oqSequence" role="status" aria-live="polite"></div>'+
+    '<div class="oqSequence" role="group" aria-label="選んだ順"><small>選んだ順</small>'+
+     choices.map((_,i)=>'<button data-oqslot="'+i+'" aria-describedby="oqSwap"></button>').join('')+
+     '<span id="oqSwap" role="status"></span></div>'+
     '<div class="oqChoices">'+choices.map((x,i)=>'<button data-oqpick="'+i+'" style="--oqMark:'+x.color+'">'+
      '<i>'+letters[i]+'</i><span><b>'+esc(x.title)+'</b>'+(x.detail?'<small>'+esc(x.detail)+'</small>':'')+'</span><em></em></button>').join('')+'</div>'+
     '<div class="oqAction"><button id="oqPrev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 6 6v3"/></svg>1つ戻す</button>'+
     '<button id="oqHint" aria-controls="oqHelp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8ZM9 19h6m-5 3h4"/></svg>ヒント</button>'+
     '<button class="moPrimary" id="oqSubmit">答え合わせ</button></div>'+
-    '<div id="oqHelp" role="status"></div><small class="moStatus">もう一度押すと選択を外せます。'+(notes?'':rules[mode])+'</small>'+post+'</div>'
+    '<div id="oqHelp" role="status"></div><small class="moStatus">'+(notes?'':rules[mode])+'</small>'+post+'</div>'
+   const slots=[...main.querySelectorAll('[data-oqslot]')]
+   let swap=-1
    const update=()=>{
-    $('.oqSequence').innerHTML='<small>選んだ順</small>'+answer.map((x,i)=>'<b>'+(selected[i]?letter(selected[i]):'–')+'</b>').join('')
+    slots.forEach((b,i)=>{
+     const x=selected[i]
+     b.textContent=x?letter(x):'–'
+     b.disabled=!x||selected.length<2
+     b.setAttribute('aria-pressed',String(i===swap))
+     b.setAttribute('aria-label',(i+1)+'番目　'+(x?letter(x)+' '+x.title:'未選択'))
+    })
+    $('#oqSwap').textContent=swap>=0?letter(selected[swap])+' と入れ替える文字を選択（同じ文字で取消）':
+     selected.length>=2?'上の文字を2つ押すと順番を入れ替えられます':'選択肢をもう一度押すと選択を外せます'
     for(const b of main.querySelectorAll('[data-oqpick]')){
      const x=choices[Number(b.dataset.oqpick)],index=selected.indexOf(x)
      b.setAttribute('aria-pressed',String(index!==-1))
      b.querySelector('em').textContent=index===-1?'':(index+1)+'番'
     }
     $('#oqPrev').disabled=!selected.length
-    $('#oqSubmit').disabled=selected.length!==choices.length
+    $('#oqSubmit').disabled=selected.length!==choices.length||swap>=0
     $('#oqHelp').innerHTML=Array.from(hints,i=>{
      if(mode==='venue')return '<div class="oqShowHint"><small>'+(i+1)+'番目の会場で初披露した公演</small>'+esc(venueHint(answer[i]))+'</div>'
      const options=tied?answer.filter(x=>x.answer===answer[i].answer):[answer[i]]
@@ -4733,19 +5010,28 @@ const orderQuiz=(()=>{
     }).join('')
     $('#oqHint').disabled=hints.size>=choices.length-1
    }
+   slots.forEach((b,i)=>b.onclick=()=>{
+    if(swap<0)swap=i
+    else{
+     ;[selected[i],selected[swap]]=[selected[swap],selected[i]]
+     swap=-1
+    }
+    update()
+   })
    for(const b of main.querySelectorAll('[data-oqpick]'))b.onclick=()=>{
+    swap=-1
     const x=choices[Number(b.dataset.oqpick)],i=selected.indexOf(x)
     if(i<0)selected.push(x)
     else selected.splice(i,1)
     update()
    }
-   $('#oqPrev').onclick=()=>{selected.pop();update()}
+   $('#oqPrev').onclick=()=>{swap=-1;selected.pop();update()}
    $('#oqHint').onclick=()=>{
     // A venue clue should never reveal which of the selected places was right.
     const i=mode==='venue'?hints.size:answer.findIndex((x,j)=>!hints.has(j)&&selected[j]!==x)
     hints.add(i<0?answer.findIndex((x,j)=>!hints.has(j)):i)
     update()
-    if(mode==='venue')$('#oqHelp').lastElementChild?.scrollIntoView({block:'nearest'})
+    $('#oqHelp').lastElementChild?.scrollIntoView({block:'nearest'})
    }
    $('#oqSubmit').onclick=()=>{if(selected.length===choices.length){game.checked=true;render()}}
    update()
@@ -4771,7 +5057,7 @@ const orderQuiz=(()=>{
     }))return render()
    }else if(spec&&challenge()==='orderquiz?mode='+mode+'&game='+spec)return render()
   }
-  target=null;filter='';castOnly=true
+  target=null;filter='';castOnly=true;spacing='any'
   if(params.has('event')){
    mode='show'
    target=showOptions().find(x=>x.show.name===params.get('event'))||null
@@ -4799,100 +5085,151 @@ const orderQuiz=(()=>{
  return {open}
 })()
 
-// Build each poster from text and data only. Widths are measured in export.js
-// before a page is allocated, so long show names stay attached to their track.
+// Build each poster from text and data only. Keep each performance with its
+// date and venue even when the same show spans several images.
 function installMomentExports({paper,linesFor,showShare,shareLink}){
  const palettes=[
-  {ink:'#112e3e',accent:'#086763',quiet:'#405e6c',tint:'#e7f4ef',surface:'#fbfdfb',line:'#bfd7d4'},
-  {ink:'#182847',accent:'#413d95',quiet:'#405679',tint:'#edeefb',surface:'#fdfdff',line:'#cbd2ec'},
-  {ink:'#452637',accent:'#923559',quiet:'#74485b',tint:'#ffeef3',surface:'#fffdfb',line:'#ead2da'}
+  {ink:'#213743',accent:'#176862',quiet:'#47616a',tint:'#dcf3ec',surface:'#f5fbf9',line:'#c5e0d9'},
+  {ink:'#26324e',accent:'#494b93',quiet:'#4d5a77',tint:'#e7e8fb',surface:'#f7f8fe',line:'#d2d7ef'},
+  {ink:'#40303e',accent:'#943e60',quiet:'#734f5e',tint:'#fce4ee',surface:'#fff8fa',line:'#efdae2'}
  ]
- function drawDot(ctx,x,y,r,c){
-  ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
- }
- function header(doc,title,caption,tag,palette){
-  const {box,text}=doc,{ink,accent,surface}=palette
-  box(0,0,1440,16,accent)
-  box(0,16,1440,80,surface)
-  text(tag,76,68,26,accent,700)
-  text(caption,1364,68,26,accent,600,'right')
-  let y=143
-  for(const line of title){
-   text(line,76,y,57,ink,1288)
-   y+=76
-  }
-  return y-12
- }
- function foot(doc,h,label,page,theme){
-  doc.box(76,h-88,1288,2,theme.line)
-  doc.text(label,76,h-46,24,theme.quiet,1098)
-  doc.text(page,1364,h-46,24,theme.quiet,185,'right')
- }
  const lines=(t,w,size)=>t?linesFor(String(t),w,size):[]
+ function circle(ctx,x,y,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ }
+ function rect(ctx,x,y,w,h,r,color){
+  ctx.fillStyle=color;ctx.beginPath()
+  if(ctx.roundRect)ctx.roundRect(x,y,w,h,r)
+  else ctx.rect(x,y,w,h)
+  ctx.fill()
+ }
+ // Prefer a break between credits, keeping punctuation and full names intact.
+ function creditLines(value,width,size){
+  const parts=String(value||'').match(/[^・、／]*[・、／]|[^・、／]+$/g)||[]
+  const out=[]
+  let current=''
+  for(const name of parts){
+   if(current&&lines(current+name,width,size).length>1){out.push(current);current=''}
+   current+=name
+  }
+  return [...out,current].flatMap(v=>lines(v,width,size))
+ }
  window.exportMemories=(title,theme,items)=>{
-  const palette=palettes[theme]||palettes[0]
-  const {ink,accent,quiet,tint,line,surface}=palette
-  const titleLines=lines(title,1288,57)
-  const head=154+titleLines.length*76
-  const word=(value,size,step,color,bold,margin=0,offset=0)=>({parts:lines(value,1020-offset,size),size,step,color,bold,margin,offset})
-  const rows=items.map(t=>{
-   const fields=[
-    word(t.song,46,61,ink,true),
-    word([t.credit,t.attend].filter(Boolean).join('　·　'),30,42,accent,true),
-    word([t.tags,t.show].filter(Boolean).join('　'),33,45,ink,true,10),
-    word(t.venue,29,42,quiet,false),
-    word(t.outfit?'衣装　'+t.outfit:'',29,42,quiet,false),
-    word(t.note,32,48,ink,false,12,30)
-   ].filter(r=>r.parts.length)
-   return {t,fields,height:Math.max(178,fields.reduce((h,r)=>h+r.margin+r.step*r.parts.length,0)+53)}
-  })
-  const pages=[]
-  let used=0
-  for(const row of rows){
-   if(!pages.length||(used&&used+row.height+head+120>1970)){
-    pages.push([]);used=0
-   }
-   pages.at(-1).push(row);used+=row.height
-  }
-  if(pages.length>1&&pages.at(-1).length===1&&pages.at(-2).length>2&&pages.at(-1)[0].height+pages.at(-2).at(-1).height+head+120<=1970){
-   pages.at(-1).unshift(pages.at(-2).pop())
-  }
+  if(!items.length)return
   const nShows=new Set(items.map(t=>t.day+'\n'+t.show)).size
   const summary=nShows+'公演　'+items.length+'曲'
-  const images=pages.map((page,i)=>()=>{
-   const h=Math.max(810,head+page.reduce((n,r)=>n+r.height,0)+115)
-   const doc=paper(h,pages.length)
-   const {image,ctx,text,box}=doc
-   box(0,0,1440,h,surface)
-   header(doc,titleLines,summary,'SHINY COLORS    /    LIVE MEMORIES',palette)
-   box(76,head-4,1288,2,line)
-   let y=head
-   for(const {t,fields,height} of page){
-    box(278,y,3,height,line)
-    drawDot(ctx,279,y+53,25,surface)
-    drawDot(ctx,279,y+53,19,accent)
-    drawDot(ctx,279,y+53,11,t.color)
-    text(t.day.slice(0,4),77,y+43,30,accent,168)
-    text(t.day.slice(5).replace('/','.'),76,y+98,49,ink,172)
-    let top=y+21
-    for(const {parts,size,step,color,bold,margin,offset} of fields){
-     top+=margin
-     if(offset){
-      box(331,top-3,1033,step*parts.length+6,tint)
-      box(331,top-3,5,step*parts.length+6,accent)
-     }
-     for(const value of parts){
-      text(value,343+offset/2,top+step/2,size,color,1020-offset,'left',bold)
-      top+=step
-     }
-    }
-    y+=height
-    if(page.at(-1).t!==t)box(332,y-2,1032,2,line)
+  const eventTitles=full=>renderTimeline(title,theme,items,summary,full)
+  const body=title+'　'+summary+'\n'+trialSharing.tags.memories+shareLink('memories','自分の年表を作る')
+  showShare('memories',eventTitles(false),body,{eventTitles})
+ }
+ function renderTimeline(title,theme,items,summary,full){
+  const {ink,accent,quiet,tint,line,surface}=palettes[theme]||palettes[0]
+  const titleLines=lines(title,1312,62)
+  const head=111+titleLines.length*82
+  const shows=[]
+  for(const t of items){
+   let group=shows.at(-1)
+   if(!group||group.day!==t.day||group.show!==t.show||group.venue!==t.venue){
+    const name=lines(full?t.show:t.posterName||t.show,1092,42),place=lines(t.venue,1092,35)
+    group={day:t.day,show:t.show,venue:t.venue,name,place,rows:[],
+     height:Math.max(118,56*name.length+46*place.length+20)}
+    shows.push(group)
    }
-   foot(doc,h,'シャイニーカラーズ ライブデータベース',pages.length>1?(i+1)+'  /  '+pages.length:'',palette)
+   const fields=[
+    {parts:lines(t.song,1020,49),size:49,step:65,color:ink},
+    {parts:creditLines(t.credit,1020,38),size:38,step:52,color:accent},
+    {parts:lines([t.tags,t.attend].filter(Boolean).join('　'),1020,33),size:33,step:46,color:accent},
+    {parts:lines(t.outfit?'衣装　'+t.outfit:'',1020,33),size:33,step:46,color:quiet},
+    {parts:lines(t.note,980,34),size:34,step:48,color:ink,note:true}
+   ].filter(f=>f.parts.length)
+   const height=fields.reduce((h,f)=>h+f.parts.length*f.step+(f.note?30:0),52)
+   group.rows.push({fields,height,color:t.color||accent})
+  }
+  // A date, show name and at least one complete track must fit together.
+  // Keep small groups whole and repeat the heading on any continuation.
+  const pages=[],space=1970-head-140
+  for(const group of shows){
+   const start=group.height+40
+   const total=group.rows.reduce((h,r)=>h+r.height,start)
+   let section=null
+   for(const row of group.rows){
+    let page=pages.at(-1)
+    const need=section?row.height:total<=space?total:start+row.height
+    if(!page||page.used+need>space){
+     page={sections:[],used:0};pages.push(page);section=null
+    }
+    if(!section){
+     section={group,rows:[]};page.sections.push(section);page.used+=start
+    }
+    section.rows.push(row);page.used+=row.height
+   }
+  }
+  // Share spare space across adjacent sheets without changing track order.
+  for(let i=pages.length-1;i>0;i--){
+   const prev=pages[i-1],next=pages[i]
+   while(prev.used>next.used){
+    const last=prev.sections.at(-1),first=next.sections[0]
+    const same=last.group===first.group
+    if(same?last.rows.length<2:prev.sections.length<2)break
+    const shift=same?last.rows.at(-1).height:last.rows.reduce((h,r)=>h+r.height,last.group.height+40)
+    if(shift>=prev.used-next.used||next.used+shift>space)break
+    if(same)first.rows.unshift(last.rows.pop())
+    else next.sections.unshift(prev.sections.pop())
+    prev.used-=shift;next.used+=shift
+   }
+  }
+  return pages.map(({sections,used},i)=>()=>{
+   const h=Math.max(810,head+used+140)
+   const {image,ctx,text,box}=paper(h,pages.length,{surface,wash:'#ffffff',head})
+   const caption=title==='自分のライブ年表'?'シャイニーカラーズ':'自分のライブ年表'
+   const label=caption.length*32+52
+   box(64,30,label,58,tint,29)
+   text(caption,64+label/2,59,32,accent,label-44,'center')
+   text(summary,1376,59,34,quiet,510,'right')
+   titleLines.forEach((v,j)=>text(v,64,140+j*82,62,ink,1312))
+   box(64,head-2,1312,2,line)
+
+   let y=head+Math.max(40,(h-head-used-60)/2)
+   let previous=0
+   for(const {group,rows} of sections){
+    const dot=y+28
+    if(previous)box(235,previous+20,4,dot-previous-40,line)
+    circle(ctx,237,dot,19,accent);circle(ctx,237,dot,8,surface)
+    previous=dot
+    const date=/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/.exec(group.day)
+    if(date){
+     text(date[1],195,y+20,34,accent,150,'right')
+     text(date[2].padStart(2,'0')+'.'+date[3].padStart(2,'0'),195,y+75,51,ink,175,'right')
+    }else text(group.day||'日付未定',195,dot,30,accent,178,'right')
+    let top=y
+    for(const v of group.name){text(v,284,top+28,42,ink,1092);top+=56}
+    for(const v of group.place){text(v,284,top+23,35,quiet,1092,'left',false);top+=46}
+    y+=group.height
+    for(const {fields,height,color} of rows){
+     rect(ctx,284,y,1092,height-14,20,line)
+     rect(ctx,286,y+2,1088,height-18,18,'#ffffff')
+     rect(ctx,285,y+17,10,height-48,5,color)
+     top=y+17
+     for(const f of fields){
+      if(f.note){
+       top+=12
+       rect(ctx,307,top,1046,f.step*f.parts.length+16,12,tint)
+       top+=8
+      }
+      for(const s of f.parts){
+       text(s,f.note?340:322,top+f.step/2,f.size,f.color,f.note?980:1020,'left',!f.note)
+       top+=f.step
+      }
+     }
+     y+=height
+    }
+    y+=40
+   }
+   box(64,h-93,1312,2,line)
+   text(trialSharing.posterCredit,64,h-48,28,quiet,1098)
+   if(pages.length>1)text((i+1)+'  /  '+pages.length,1376,h-48,30,accent,190,'right')
    return image
   })
-  showShare('memories',images,title+'　'+summary+'\n#シャニマスライブ年表'+shareLink('memories','自分の年表を作る'))
  }
 }
 
@@ -5069,7 +5406,8 @@ const livePicks=(()=>{
      }catch{}
      return {lost:true,title}
     }
-    return {title:t.raw,artist:liveLabel(t),context:showName(t.show),meta:t.show.day+'　'+position(t),note:item.note,
+    return {title:t.raw,artist:liveLabel(t),context:showName(t.show),fullName:t.show.name,posterName:liveMoments.posterLabel(t.show),
+     meta:t.show.day+'　'+position(t),note:item.note,
      color:t.color,ref:href('event',t.show),details:t.show.venue,xr:t.xr,cover:t.cover,tags:liveMoments.tagText(t)}
    }
    const song=data.songs.get(item.id)
@@ -5512,93 +5850,884 @@ const livePicks=(()=>{
 
 // Only render the selected titles, credits, takes and explicitly opted-in notes.
 function installPickExports({paper,linesFor,showShare,shareLink}){
- const bestTheme={ink:'#102d42',top:'#0e3048',accent:'#07677a',light:'#6fe0d8',note:'#e4f5f6',line:'#c8dde4'}
- const wishTheme={ink:'#301d39',top:'#38203f',accent:'#92385b',light:'#ffb5c8',note:'#fff0f4',line:'#e9d5df'}
- const faint='#506073'
- function record(ctx,box,palette){
-  ctx.save()
-  ctx.beginPath();ctx.rect(0,0,1440,116);ctx.clip()
-  for(let i=0;i<9;i++){
-   ctx.beginPath()
-   ctx.arc(1236,138,64+i*14,0,Math.PI*2)
-   ctx.lineWidth=i===2?5:2
-   ctx.strokeStyle=palette.light
-   ctx.globalAlpha=i===2 ? .42 : .19
-   ctx.stroke()
+ const bestTheme={ink:'#213743',accent:'#176865',tint:'#d7f2ea',note:'#eff9f6',rule:'#d1e5e1',small:'#49636b'}
+ const wishTheme={ink:'#40303e',accent:'#943e60',tint:'#ffe3ec',note:'#fff3f6',rule:'#efdae2',small:'#705662'}
+ const pad=64,start=188,end=1440-pad,titleWidth=end-pad
+ // Try a modest reduction first; then balance the lines instead of leaving
+ // the end of a Japanese title alone on a nearly empty line.
+ function headline(title,width,max,min){
+  const lines=linesFor(title,width,min).length
+  let size=max
+  while(size>min&&linesFor(title,width,size).length>lines)size-=2
+  let content=linesFor(title,width,size)
+  for(let w=width-32;content.length>1&&w>=width*.56;w-=32){
+   const next=linesFor(title,w,size)
+   if(next.length!==lines)break
+   content=next
   }
-  ctx.restore()
-  box(0,0,19,116,palette.light)
+  return {content,size}
+ }
+ // Keep singer names together when a collaboration spans several lines.
+ function names(value,width,size){
+  if(!/[、・]/.test(value)||linesFor(value,width,size).length===1)return linesFor(value,width,size)
+  const parts=value.match(/[^、・]+[、・]?|[、・]/g),out=[]
+  let line=''
+  for(const part of parts){
+   if(line&&linesFor(line+part,width,size).length>1){out.push(line);line=''}
+   const split=linesFor(line+part,width,size)
+   line=split.pop()||''
+   out.push(...split)
+  }
+  if(line)out.push(line)
+  return out
+ }
+ function header({box,text},pal,caption,summary,title,height){
+  const label=caption.length*34+52
+  box(pad,34,label,62,pal.tint,31)
+  text(caption,pad+label/2,65,34,pal.accent,label-44,'center')
+  text(summary,end,65,34,pal.small,610,'right')
+  title.content.forEach((line,i)=>text(line,pad,156+84*i,title.size,pal.ink,titleWidth))
+  box(pad,height-2,titleWidth,2,pal.rule)
  }
  window.exportLivePicks=(key,title,items,byCast)=>{
   if(!items.length)return
   const best=key==='bestlive'
-  const pal=best?bestTheme:wishTheme
-  const theme=best?'ベストライブ盤':'カバー希望リスト'
   const summary=best?items.length+'曲　'+new Set(items.map(i=>i.ref)).size+'公演':
     items.length+'件　'+(byCast?'キャスト名':'アイドル名')
-  const lines=linesFor(title,1288,59)
-  const firstY=166+lines.length*77+23
-  function field(value,size,step,color,bold=true,space=0,offset=0){
-   return {content:value?linesFor(value,1100-offset,size):[],size,step,color,bold,space,offset}
-  }
+  const tag=trialSharing.tags[key]
+  const body=title+'　'+summary+'\n'+tag+shareLink(key,best?'自分のベスト盤を作る':'歌ってほしい曲を選ぶ')
+  const eventTitles=full=>renderPicks(title,items,summary,best,full)
+  showShare(key,eventTitles(false),body,best?{eventTitles}:undefined)
+ }
+ function renderPicks(title,items,summary,best,full){
+  const pal=best?bestTheme:wishTheme
+  const theme=best?'ベストライブ盤':'カバー希望リスト'
+  const caption=theme===title||title==='自分のベストライブ盤'?'シャイニーカラーズ':theme
+  const heading=headline(title,titleWidth,72,56)
+  const head=228+84*(heading.content.length-1),foot=100
   const rows=items.map((x,i)=>{
-   const live=best?[
-    field(x.artist,34,48,pal.accent),
-    field([x.meta,x.tags,x.context].filter(Boolean).join('　'),31,45,faint,false,5)
-   ]:[
-    field('歌ってほしい人　'+x.artist,36,51,pal.accent,true,4),
-    field(x.context,30,43,faint,false,3)
-   ]
-   const entries=[field(x.title,46,62,pal.ink),...live,field(x.note,32,50,pal.ink,false,14,36)].filter(v=>v.content.length)
-   return {index:i+1,entries,colors:x.colors||[x.color],height:entries.reduce((v,k)=>v+k.step*k.content.length+k.space,0)+49}
+   const entries=[]
+   let y=34
+   function field(value,size,step,color,space,offset=0,kind=''){
+    if(!value)return
+    const width=end-start-offset-(kind==='note'?24:0)
+    let content
+    if(kind==='song')({content,size}=headline(value,width,size,50))
+    else if(kind==='request'||kind==='singers')content=names(value,width,size)
+    else content=linesFor(value,width,size)
+    if(!content.length)return
+    y+=space
+    const height=content.length*step
+    entries.push({kind,content,size,step,color,width,height,x:start+offset,y})
+    y+=height
+   }
+   field(x.title,56,73,pal.ink,0,0,'song')
+   if(best){
+    field(x.artist,44,59,pal.accent,6,0,'singers')
+    const eventName=(full?x.fullName:x.posterName)||x.context
+    field([x.meta,x.tags,eventName].filter(Boolean).join('　'),36,50,pal.small,9)
+   }else{
+    field(x.artist,45,61,pal.accent,11,288,'request')
+    field(x.context,36,50,pal.small,10,0,'singers')
+   }
+   if(x.note){
+    field(x.note,39,56,pal.ink,31,86,'note')
+    y+=14
+   }
+   return {index:i+1,entries,colors:x.colors?.length?x.colors:[x.color||pal.accent],height:y+34}
   })
-  const pages=[]
+  // Keep one take, its credit and any personal comment together. Balance
+  // the final pair of pages without reordering tracks or splitting a row.
+  const pages=[],available=1930-head-foot
   for(const row of rows){
-   if(!pages.length||pages.at(-1).height+row.height+firstY+103>1930)pages.push({rows:[],height:0})
+   if(!pages.length||pages.at(-1).height+row.height>available)pages.push({rows:[],height:0})
    const p=pages.at(-1)
    p.rows.push(row);p.height+=row.height
   }
   if(pages.length>1){
-   const final=pages.at(-1),before=pages.at(-2),row=before.rows.at(-1)
-   if(final.rows.length===1&&before.rows.length>2&&final.height+row.height+firstY+103<=1930){
+   const final=pages.at(-1),before=pages.at(-2)
+   while(before.rows.length>1){
+    const row=before.rows.at(-1)
+    if(final.height+row.height>available||before.height-final.height<=row.height)break
     before.height-=row.height;final.height+=row.height;final.rows.unshift(before.rows.pop())
    }
   }
-  const images=pages.map((page,i)=>()=>{
-   const h=Math.max(808,firstY+page.height+103)
-   const {image,box,text,ctx}=paper(h,pages.length)
-   box(0,0,1440,h,'#ffffff')
-   box(0,0,1440,116,pal.top)
-   record(ctx,box,pal)
-   text(theme===title||title==='自分のベストライブ盤'?'シャイニーカラーズ':theme,76,56,36,'#ffffff',845)
-   text(summary,1364,58,31,'#ffffff',430,'right')
-   for(const [j,s] of lines.entries())text(s,76,188+j*77,59,pal.ink,1288)
-   box(76,firstY-2,1288,3,pal.top)
-   let y=firstY
-   for(const p of page.rows){
-    const {colors,height}=p
-    text(String(p.index).padStart(2,'0'),77,y+52,48,pal.accent,102)
-    const barHeight=height-56
-    colors.forEach((c,k)=>box(202,y+26+barHeight*k/colors.length,12,barHeight/colors.length+0.5,c))
-    let top=y+21
-    for(const f of p.entries){
-     top+=f.space
-     if(f.offset)box(248,top-3,1116,f.step*f.content.length+6,pal.note)
-     for(const line of f.content){
-      text(line,253+f.offset*.5,top+f.step*.5,f.size,f.color,1100-f.offset,'left',f.bold)
-      top+=f.step
+  return pages.map((page,i)=>()=>{
+   const h=Math.max(756,head+page.height+foot)
+   const sheet=paper(h,pages.length,{wash:pal.note,head})
+   const {image,box,text}=sheet
+   header(sheet,pal,caption,summary,heading,head)
+   let y=head+(h-head-page.height-foot)/2
+   for(const row of page.rows){
+    const {colors,height}=row
+    text(String(row.index).padStart(2,'0'),pad+42,y+69,51,pal.accent,86,'center')
+    colors.forEach((color,k)=>box(pad+1+k*82/colors.length,y+119,82/colors.length+.2,13,color))
+    for(const f of row.entries){
+     const top=y+f.y
+     if(f.kind==='request'){
+      const mid=top+f.step/2
+      box(start,mid-28,258,56,pal.tint,14)
+      text('歌ってほしい人',start+129,mid,32,pal.accent,230,'center')
      }
+     if(f.kind==='note'){
+      box(start,top-14,end-start,f.height+28,pal.note,16)
+      text('“',start+19,top+36,76,pal.accent,58)
+     }
+     f.content.forEach((line,j)=>text(line,f.x,top+(j+.5)*f.step,f.size,f.color,f.width,'left',f.kind!=='note'))
     }
     y+=height
-    if(p!==page.rows.at(-1))box(76,y,1288,2,pal.line)
+    if(row!==page.rows.at(-1))box(pad,y,end-pad,2,pal.rule)
    }
-   box(76,h-97,1288,2,pal.line)
-   text('シャイニーカラーズ ライブデータベース',76,h-48,27,faint,1030)
-   if(pages.length>1)text((i+1)+' / '+pages.length,1364,h-48,28,pal.accent,260,'right')
+   box(0,h-foot,1440,foot,pal.note)
+   box(0,h-foot,1440,2,pal.rule)
+   text(trialSharing.posterCredit,pad,h-51,31,pal.small,1030)
+   if(pages.length>1)text((i+1)+' / '+pages.length,end,h-51,34,pal.accent,260,'right')
    return image
   })
-  const tag=best?'#シャニマスベストライブ盤':'#シャニマスカバー希望'
-  showShare(key,images,title+'　'+summary+'\n'+tag+shareLink(key,best?'自分のベスト盤を作る':'歌ってほしい曲を選ぶ'))
  }
 }
+
+const recallTracks=[{"name":"Spread the Wings!!","aliases":["すぷれっどざうぃんぐす"],"series":"BRILLI@NT WING","credit":"シャイニーカラーズ","unit":"","date":"2018/06/06"},{"name":"Multicolored Sky","aliases":["まるちからーどすかい"],"series":"BRILLI@NT WING","credit":"シャイニーカラーズ","unit":"","date":"2018/06/06"},{"name":"ヒカリのdestination","aliases":["ひかりのですてぃねーしょん"],"series":"BRILLI@NT WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2018/07/04"},{"name":"虹になれ","aliases":["にじになれ"],"series":"BRILLI@NT WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2018/07/04"},{"name":"バベルシティ・グレイス","aliases":["ばべるしてぃぐれいす"],"series":"BRILLI@NT WING","credit":"アンティーカ","unit":"アンティーカ","date":"2018/08/01"},{"name":"幻惑SILHOUETTE","aliases":["げんわくしるえっと"],"series":"BRILLI@NT WING","credit":"アンティーカ","unit":"アンティーカ","date":"2018/08/01"},{"name":"夢咲きAfter school","aliases":["ゆめさきあふたーすくーる"],"series":"BRILLI@NT WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2018/09/05"},{"name":"太陽キッス","aliases":["たいようきっす"],"series":"BRILLI@NT WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2018/09/05"},{"name":"アルストロメリア","aliases":["あるすとろめりあ"],"series":"BRILLI@NT WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2018/10/03"},{"name":"ハピリリ","aliases":["はぴりり"],"series":"BRILLI@NT WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2018/10/03"},{"name":"SNOW FLAKES MEMORIES","aliases":["すのふれ","すのーふれーくすめもりーず"],"series":"その他","credit":"シャイニーカラーズ","unit":"","date":"2018/12/19"},{"name":"Let's get a chance","aliases":["れっつげったちゃんす","れっつてんかちゃん","れっつげっとあちゃんす"],"series":"その他","credit":"シャイニーカラーズ","unit":"","date":"2018/12/19"},{"name":"Ambitious Eve","aliases":["あんびしゃすいゔ","あんびしゃすいぶ","あんびしゃす いゔ"],"series":"FR@GMENT WING","credit":"シャイニーカラーズ","unit":"","date":"2019/04/10"},{"name":"いつか Shiny Days","aliases":["いつかしゃいにーでいず"],"series":"FR@GMENT WING","credit":"シャイニーカラーズ","unit":"","date":"2019/04/10"},{"name":"We can go now!","aliases":["うぃーきゃんごーなう","うぃきゃんごなう","うぃー きゃん ごー なう"],"series":"FR@GMENT WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2019/05/08"},{"name":"トライアングル","aliases":["とらいあんぐる"],"series":"FR@GMENT WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2019/05/08"},{"name":"NEO THEORY FANTASY","aliases":["ねおせおりーふぁんたじー"],"series":"FR@GMENT WING","credit":"アンティーカ","unit":"アンティーカ","date":"2019/06/12"},{"name":"ラビリンス・レジスタンス","aliases":["らびりんすれじすたんす"],"series":"FR@GMENT WING","credit":"アンティーカ","unit":"アンティーカ","date":"2019/06/12"},{"name":"ビーチブレイバー","aliases":["びーちぶれいばー"],"series":"FR@GMENT WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2019/07/10"},{"name":"よりみちサンセット","aliases":["よりみちさんせっと"],"series":"FR@GMENT WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2019/07/10"},{"name":"Bloomy!","aliases":["ぶるーみー"],"series":"FR@GMENT WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2019/08/21"},{"name":"Love Addiction","aliases":["らぶあでぃくしょん"],"series":"FR@GMENT WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2019/08/21"},{"name":"Wandering Dream Chaser","aliases":["わんだりんぐどりーむちぇいさー"],"series":"FR@GMENT WING","credit":"ストレイライト","unit":"ストレイライト","date":"2019/09/11"},{"name":"Transcending The World","aliases":["とらんせんでぃんぐざわーるど"],"series":"FR@GMENT WING","credit":"ストレイライト","unit":"ストレイライト","date":"2019/09/11"},{"name":"FUTURITY SMILE","aliases":["fs","ふゅーちゃりてぃすまいる"],"series":"単曲リリース","credit":"シャイニーカラーズ","unit":"","date":"2019/12/18"},{"name":"SWEET♡STEP","aliases":["すいすて","ss","すいーとすてっぷ"],"series":"単曲リリース","credit":"シャイニーカラーズ","unit":"","date":"2020/02/12"},{"name":"シャイノグラフィ","aliases":["しゃいのぐらふぃ"],"series":"GR@DATE WING","credit":"シャイニーカラーズ","unit":"","date":"2020/04/08"},{"name":"Dye the sky.","aliases":["だいざすかい"],"series":"GR@DATE WING","credit":"シャイニーカラーズ","unit":"","date":"2020/04/08"},{"name":"絶対正義 EVERY DAY","aliases":["ぜったいせいぎえぶりでい"],"series":"その他","credit":"小宮果穂","unit":"","date":"2020/07/29"},{"name":"デビ太郎のうた","aliases":["でびたろうのうた"],"series":"その他","credit":"大崎甜花","unit":"","date":"2020/07/29"},{"name":"Hide & Attack","aliases":["はいどあんどあたっく"],"series":"GR@DATE WING","credit":"ストレイライト","unit":"ストレイライト","date":"2020/08/19"},{"name":"Destined Rival","aliases":["ですてぃんどらいばる"],"series":"GR@DATE WING","credit":"ストレイライト","unit":"ストレイライト","date":"2020/08/19"},{"name":"いつだって僕らは","aliases":["いつだってぼくらは","いつぼく"],"series":"GR@DATE WING","credit":"ノクチル","unit":"ノクチル","date":"2020/09/16"},{"name":"あの花のように","aliases":["あのはなのように"],"series":"GR@DATE WING","credit":"ノクチル","unit":"ノクチル","date":"2020/09/16"},{"name":"なんどでも笑おう","aliases":["なんどでもわらおう"],"series":"ブランド合同","credit":"櫻木真乃・風野灯織・八宮めぐる","unit":"","date":"2020/09/30"},{"name":"Twinkle way","aliases":["とぅいんくるうぇい"],"series":"GR@DATE WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2020/10/14"},{"name":"Happy Funny Lucky","aliases":["はっぴーふぁにーらっきー"],"series":"GR@DATE WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2020/10/14"},{"name":"Black Reverie","aliases":["ぶらいくれゔぇりー","ぶらいく","れゔぇりー","れべりー","ぶらっく れゔぇりー"],"series":"GR@DATE WING","credit":"アンティーカ","unit":"アンティーカ","date":"2020/11/04"},{"name":"純白トロイメライ","aliases":["じゅんぱくとろいめらい"],"series":"GR@DATE WING","credit":"アンティーカ","unit":"アンティーカ","date":"2020/11/04"},{"name":"五ツ座流星群","aliases":["いつつざりゅうせいぐん"],"series":"GR@DATE WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2020/11/18"},{"name":"学祭革命夜明け前","aliases":["がくさいかくめいよあけまえ"],"series":"GR@DATE WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2020/11/18"},{"name":"ダブル・イフェクト","aliases":["だぶるいふぇくと"],"series":"GR@DATE WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2020/12/09"},{"name":"Anniversary","aliases":["あにばーさりー"],"series":"GR@DATE WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2020/12/09"},{"name":"プラニスフィア ～planisphere～","aliases":["ぷらにすふぃあ","プラニスフィア"],"series":"COLORFUL FE@THERS","credit":"Team.Stella","unit":"","date":"2021/01/20"},{"name":"ありったけの輝きで","aliases":["ありったけのかがやきで"],"series":"COLORFUL FE@THERS","credit":"櫻木真乃","unit":"","date":"2021/01/20"},{"name":"星をめざして","aliases":["ほしをめざして"],"series":"COLORFUL FE@THERS","credit":"芹沢あさひ","unit":"","date":"2021/01/20"},{"name":"夢見鳥","aliases":["ゆめみどり"],"series":"COLORFUL FE@THERS","credit":"樋口円香","unit":"","date":"2021/01/20"},{"name":"アポイント・シグナル","aliases":["あぽいんとしぐなる"],"series":"COLORFUL FE@THERS","credit":"月岡恋鐘","unit":"","date":"2021/01/20"},{"name":"チョコデート・サンデー","aliases":["月曜日","ちょこでーとさんでー"],"series":"COLORFUL FE@THERS","credit":"園田智代子","unit":"","date":"2021/01/20"},{"name":"Sweet Memories","aliases":["sm","すいーとめもりーず"],"series":"COLORFUL FE@THERS","credit":"大崎甘奈","unit":"","date":"2021/01/20"},{"name":"ハナマルバッジ","aliases":["はなまるばっじ"],"series":"COLORFUL FE@THERS","credit":"小宮果穂","unit":"","date":"2021/01/20"},{"name":"リフレクトサイン","aliases":["りふれくとさいん"],"series":"COLORFUL FE@THERS","credit":"Team.Luna","unit":"","date":"2021/02/17"},{"name":"誰ソ彼アイデンティティー","aliases":["たそがれあいでんてぃてぃー"],"series":"COLORFUL FE@THERS","credit":"田中摩美々","unit":"","date":"2021/02/17"},{"name":"わたしの主人公はわたしだから！","aliases":["わたわた","わたしのしゅじんこうはわたしだから"],"series":"COLORFUL FE@THERS","credit":"福丸小糸","unit":"","date":"2021/02/17"},{"name":"また明日","aliases":["またあした"],"series":"COLORFUL FE@THERS","credit":"大崎甜花","unit":"","date":"2021/02/17"},{"name":"常咲の庭","aliases":["とこさきのにわ"],"series":"COLORFUL FE@THERS","credit":"杜野凛世","unit":"","date":"2021/02/17"},{"name":"プラスチック・アンブレラ","aliases":["ぷらすちっくあんぶれら"],"series":"COLORFUL FE@THERS","credit":"三峰結華","unit":"","date":"2021/02/17"},{"name":"Going my way","aliases":["gmy","ごーいんぐまいうぇい"],"series":"COLORFUL FE@THERS","credit":"和泉愛依","unit":"","date":"2021/02/17"},{"name":"雪・月・風・花","aliases":["せつげつふうか","ゆきつきかぜはな"],"series":"COLORFUL FE@THERS","credit":"幽谷霧子","unit":"","date":"2021/02/17"},{"name":"スローモーション","aliases":["すろーもーしょん"],"series":"COLORFUL FE@THERS","credit":"風野灯織","unit":"","date":"2021/02/17"},{"name":"千夜アリア","aliases":["せんやありあ"],"series":"COLORFUL FE@THERS","credit":"白瀬咲耶","unit":"","date":"2021/03/10"},{"name":"Damascus Cocktail","aliases":["だますかすかくてる"],"series":"COLORFUL FE@THERS","credit":"有栖川夏葉","unit":"","date":"2021/03/10"},{"name":"Darling you!","aliases":["だーりんゆー"],"series":"COLORFUL FE@THERS","credit":"桑山千雪","unit":"","date":"2021/03/10"},{"name":"あおぞらサイダー","aliases":["あおぞらさいだー"],"series":"COLORFUL FE@THERS","credit":"市川雛菜","unit":"","date":"2021/03/10"},{"name":"SOS","aliases":["えすおーえす"],"series":"COLORFUL FE@THERS","credit":"黛冬優子","unit":"","date":"2021/03/10"},{"name":"過純性ブリーチ","aliases":["かじゅんせいぶりーち"],"series":"COLORFUL FE@THERS","credit":"西城樹里","unit":"","date":"2021/03/10"},{"name":"HAREBARE!!","aliases":["はればれ"],"series":"COLORFUL FE@THERS","credit":"八宮めぐる","unit":"","date":"2021/03/10"},{"name":"statice","aliases":["すたーちす"],"series":"COLORFUL FE@THERS","credit":"浅倉透","unit":"","date":"2021/03/10"},{"name":"SOLAR WAY","aliases":["そーらーうぇい"],"series":"COLORFUL FE@THERS","credit":"Team.Sol","unit":"","date":"2021/03/10"},{"name":"Resonance⁺","aliases":["れぞぷら","R+","r+","れぞなんすぷらす"],"series":"L@YERED WING","credit":"シャイニーカラーズ","unit":"","date":"2021/04/14"},{"name":"Color Days","aliases":["からーでいず"],"series":"L@YERED WING","credit":"シャイニーカラーズ","unit":"","date":"2021/04/14"},{"name":"PRISISM","aliases":["ぷりずいずむ","ぷりずむ"],"series":"L@YERED WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2021/05/19"},{"name":"スマイルシンフォニア","aliases":["すましん","すまいるしんふぉにあ"],"series":"L@YERED WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2021/05/19"},{"name":"abyss of conflict","aliases":["あびすおぶこんふりくと"],"series":"L@YERED WING","credit":"アンティーカ","unit":"アンティーカ","date":"2021/06/09"},{"name":"革命進化論","aliases":["かくめいしんかろん"],"series":"L@YERED WING","credit":"アンティーカ","unit":"アンティーカ","date":"2021/06/09"},{"name":"クライマックスアイランド","aliases":["くらいまっくすあいらんど"],"series":"L@YERED WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2021/07/14"},{"name":"拝啓タイムカプセル","aliases":["はいけいたいむかぷせる"],"series":"L@YERED WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2021/07/14"},{"name":"VOY@GER","aliases":["ぼいじゃー"],"series":"ブランド合同","credit":"有栖川夏葉・黛冬優子・浅倉透","unit":"","date":"2021/08/04"},{"name":"パステルカラー パスカラカラー","aliases":["ぱすぱす","ぱすてるからーぱすからからー"],"series":"L@YERED WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2021/08/18"},{"name":"ラブ・ボナペティート","aliases":["らぶぼなぺてぃーと"],"series":"L@YERED WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2021/08/18"},{"name":"Another Rampage","aliases":["あならん","あなざーらんぺーじ"],"series":"L@YERED WING","credit":"ストレイライト","unit":"ストレイライト","date":"2021/09/08"},{"name":"Timeless Shooting Star","aliases":["tss","たいむれすしゅーてぃんぐすたー"],"series":"L@YERED WING","credit":"ストレイライト","unit":"ストレイライト","date":"2021/09/08"},{"name":"僕らだけの未来の空","aliases":["ぼくらだけのみらいのそら"],"series":"L@YERED WING","credit":"ノクチル","unit":"ノクチル","date":"2021/10/13"},{"name":"今しかない瞬間を","aliases":["いましかないしゅんかんを"],"series":"L@YERED WING","credit":"ノクチル","unit":"ノクチル","date":"2021/10/13"},{"name":"OH MY GOD","aliases":["おーまいごっど"],"series":"L@YERED WING","credit":"シーズ","unit":"シーズ","date":"2021/11/10"},{"name":"Fly and Fly","aliases":["ふらいあんどふらい"],"series":"L@YERED WING","credit":"シーズ","unit":"シーズ","date":"2021/11/10"},{"name":"虹の行方","aliases":["にじのゆくえ"],"series":"PANOR@MA WING","credit":"シャイニーカラーズ","unit":"","date":"2022/04/13"},{"name":"Daybreak Age","aliases":["あげ","でいぶれいくえいじ"],"series":"PANOR@MA WING","credit":"シャイニーカラーズ","unit":"","date":"2022/04/13"},{"name":"Killer×Mission","aliases":["きらみ","k×m","きらーみっしょん"],"series":"Synthe-Side","credit":"アンティーカ・ストレイライト","unit":"","date":"2022/04/23"},{"name":"相合学舎","aliases":["あいあいがくしゃ"],"series":"Synthe-Side","credit":"放課後クライマックスガールズ・ノクチル","unit":"","date":"2022/04/23"},{"name":"Secret utopIA","aliases":["しくれ","しあ","sia","しーくれっとゆーとぴあ"],"series":"Synthe-Side","credit":"イルミネーションスターズ・アルストロメリア・シーズ","unit":"","date":"2022/04/23"},{"name":"FELICE","aliases":["ふぇりーちぇ"],"series":"PANOR@MA WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2022/05/11"},{"name":"イルミネイトコンサート","aliases":["いるみねいとこんさーと"],"series":"PANOR@MA WING","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2022/05/11"},{"name":"浮動性イノセンス","aliases":["ふどうせいいのせんす"],"series":"PANOR@MA WING","credit":"アンティーカ","unit":"アンティーカ","date":"2022/06/15"},{"name":"愚者の独白","aliases":["ぐしゃのどくはく"],"series":"PANOR@MA WING","credit":"アンティーカ","unit":"アンティーカ","date":"2022/06/15"},{"name":"一閃は君が導く","aliases":["いっせんはきみがみちびく"],"series":"PANOR@MA WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2022/07/13"},{"name":"キャットスクワッド","aliases":["きゃっとすくわっど"],"series":"PANOR@MA WING","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2022/07/13"},{"name":"VERY BERRY LOVE","aliases":["べりべり","べりーべりーらぶ"],"series":"PANOR@MA WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2022/08/10"},{"name":"Give me some more...","aliases":["ぎみさも","ぎみぎみ","ぎぶみーさむもあ"],"series":"PANOR@MA WING","credit":"アルストロメリア","unit":"アルストロメリア","date":"2022/08/10"},{"name":"283体操","aliases":["つばさたいそう","283たいそう","にーはちさんたいそう"],"series":"その他","credit":"八宮めぐる・月岡恋鐘・西城樹里・桑山千雪・芹沢あさひ・福丸小糸・七草にちか","unit":"","date":"2022/08/13"},{"name":"シャイニーエクササイズ","aliases":["しゃにーえくささいず"],"series":"その他","credit":"八宮めぐる・月岡恋鐘・西城樹里・桑山千雪・芹沢あさひ・福丸小糸・七草にちか","unit":"","date":"2022/08/13"},{"name":"Tracing Defender","aliases":["td","とれーしんぐでぃふぇんだー"],"series":"PANOR@MA WING","credit":"ストレイライト","unit":"ストレイライト","date":"2022/09/14"},{"name":"Overdrive Emotion","aliases":["おばどら","おえ","oe","おーばーどらいぶえもーしょん"],"series":"PANOR@MA WING","credit":"ストレイライト","unit":"ストレイライト","date":"2022/09/14"},{"name":"Catch the Breeze","aliases":["きゃっちざぶりーず"],"series":"PANOR@MA WING","credit":"ノクチル","unit":"ノクチル","date":"2022/10/12"},{"name":"アスファルトを鳴らして","aliases":["あすふぁるとをならして"],"series":"PANOR@MA WING","credit":"ノクチル","unit":"ノクチル","date":"2022/10/12"},{"name":"Fashionable","aliases":["ふぁっしょねいぶる","ふぁっしょなぶる"],"series":"PANOR@MA WING","credit":"シーズ","unit":"シーズ","date":"2022/11/16"},{"name":"Bouncy Girl","aliases":["ばうんしーがーる"],"series":"PANOR@MA WING","credit":"シーズ","unit":"シーズ","date":"2022/11/16"},{"name":"Forward March！！！","aliases":["ふぉわーどまーち"],"series":"CANVAS","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2023/04/12"},{"name":"星が流れて","aliases":["ほしがながれて"],"series":"CANVAS","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2023/04/12"},{"name":"BRIGHTEST WHITE","aliases":["ぶらいてすとほわいと"],"series":"CANVAS","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2023/04/12"},{"name":"とある英雄たちの物語","aliases":["とあるえいゆうたちのものがたり"],"series":"CANVAS","credit":"アンティーカ","unit":"アンティーカ","date":"2023/05/10"},{"name":"Unsung Heroes","aliases":["あんさんぐひーろーず","あんそんぐひーろーず"],"series":"CANVAS","credit":"アンティーカ","unit":"アンティーカ","date":"2023/05/10"},{"name":"有彩色ユリイカ","aliases":["ゆうさいしょくゆりいか"],"series":"CANVAS","credit":"アンティーカ","unit":"アンティーカ","date":"2023/05/10"},{"name":"ハナサカサイサイ","aliases":["はなさかさいさい"],"series":"CANVAS","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2023/06/14"},{"name":"全力アンサー","aliases":["ぜんりょくあんさー"],"series":"CANVAS","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2023/06/14"},{"name":"ひめくりモザイク","aliases":["ひめくりもざいく"],"series":"CANVAS","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2023/06/14"},{"name":"メッセージ","aliases":["めっせーじ"],"series":"CANVAS","credit":"アルストロメリア","unit":"アルストロメリア","date":"2023/07/12"},{"name":"Love Letter","aliases":["らぶれたー"],"series":"CANVAS","credit":"アルストロメリア","unit":"アルストロメリア","date":"2023/07/12"},{"name":"グラデーション","aliases":["ぐらでーしょん"],"series":"CANVAS","credit":"アルストロメリア","unit":"アルストロメリア","date":"2023/07/12"},{"name":"フェアリー・ガール","aliases":["ふぇありーがーる"],"series":"COLORFUL FE@THERS","credit":"七草にちか","unit":"","date":"2023/07/26"},{"name":"Look up to the sky","aliases":["るかっぷとぅーざすかい","るっくあっぷとぅーざすかい"],"series":"COLORFUL FE@THERS","credit":"緋田美琴","unit":"","date":"2023/07/26"},{"name":"Shiny Stories","aliases":["ss","しゃいにーすとーりーず"],"series":"その他","credit":"櫻木真乃・七草にちか・斑鳩ルカ","unit":"","date":"2023/07/26"},{"name":"Imitation Ghost","aliases":["いごいご","いみご","いみてーしょんごーすと"],"series":"CANVAS","credit":"ストレイライト","unit":"ストレイライト","date":"2023/08/09"},{"name":"BURN BURN","aliases":["ばんばん","ばーんばーん"],"series":"CANVAS","credit":"ストレイライト","unit":"ストレイライト","date":"2023/08/09"},{"name":"Start up Stand up","aliases":["すたすた","すたーとあっぷすたんどあっぷ"],"series":"CANVAS","credit":"ストレイライト","unit":"ストレイライト","date":"2023/08/09"},{"name":"Reflection","aliases":["りふれくしょん"],"series":"CANVAS","credit":"ノクチル","unit":"ノクチル","date":"2023/09/13"},{"name":"夢が夢じゃなくなるその日まで","aliases":["ゆめゆめ","ゆめがゆめじゃなくなるそのひまで"],"series":"CANVAS","credit":"ノクチル","unit":"ノクチル","date":"2023/09/13"},{"name":"青とオレンジ","aliases":["あおとおれんじ"],"series":"CANVAS","credit":"ノクチル","unit":"ノクチル","date":"2023/09/13"},{"name":"Forbidden Paradise","aliases":["ふぉーびどぅんぱらだいす"],"series":"CANVAS","credit":"シーズ","unit":"シーズ","date":"2023/10/11"},{"name":"SWEETEST BITE","aliases":["すいーてすとばいと","すうぃーてすとばいと"],"series":"CANVAS","credit":"シーズ","unit":"シーズ","date":"2023/10/11"},{"name":"White Story","aliases":["ほわいとすとーりー"],"series":"CANVAS","credit":"シーズ","unit":"シーズ","date":"2023/10/11"},{"name":"星の声","aliases":["ほしのこえ"],"series":"Song for Prism1周目","credit":"シャイニーカラーズ","unit":"","date":"2023/10/18"},{"name":"無自覚アプリオリ","aliases":["むじかくあぷりおり"],"series":"CANVAS","credit":"コメティック","unit":"コメティック","date":"2023/11/08"},{"name":"くだらないや","aliases":[],"series":"CANVAS","credit":"コメティック","unit":"コメティック","date":"2023/11/08"},{"name":"平行線の美学","aliases":["へいこうせんのびがく"],"series":"CANVAS","credit":"コメティック","unit":"コメティック","date":"2023/11/08"},{"name":"裸足じゃイラレナイ","aliases":["はだしじゃいられない"],"series":"Song for Prism1周目","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2024/01/24"},{"name":"明日もBeautiful Day","aliases":["あしたもびゅーてぃふるでい"],"series":"Song for Prism1周目","credit":"アルストロメリア","unit":"アルストロメリア","date":"2024/01/24"},{"name":"ホムラインビテーション","aliases":["ほむらいんびてーしょん"],"series":"コラボ","credit":"ストレイライト・シーズ","unit":"","date":"2024/02/23"},{"name":"青空","aliases":["あおぞら"],"series":"Song for Prism1周目","credit":"ノクチル","unit":"ノクチル","date":"2024/04/03"},{"name":"ハナムケのハナタバ","aliases":["はなはな","はなむけのはなたば"],"series":"Song for Prism1周目","credit":"コメティック","unit":"コメティック","date":"2024/04/03"},{"name":"ツバサグラビティ","aliases":["つばさぐらびてぃ"],"series":"アニメ","credit":"シャイニーカラーズ","unit":"","date":"2024/04/10"},{"name":"輝きにかわる","aliases":["かがやきにかわる"],"series":"シャイニーPRオファー","credit":"大崎甘奈・市川雛菜・田中摩美々","unit":"","date":"2024/04/17"},{"name":"ONE STAR","aliases":["わんすたー"],"series":"シャイニーPRオファー","credit":"小宮果穂・黛冬優子・和泉愛依","unit":"","date":"2024/04/17"},{"name":"GOTCHA","aliases":["がっちゃ","ごっちゃ"],"series":"シャイニーPRオファー","credit":"芹沢あさひ・八宮めぐる・西城樹里","unit":"","date":"2024/04/17"},{"name":"枕木の歌","aliases":["まくらぎのうた"],"series":"Song for Prism1周目","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2024/05/22"},{"name":"Happier","aliases":["はぴあー"],"series":"Song for Prism1周目","credit":"シーズ","unit":"シーズ","date":"2024/05/22"},{"name":"文明開花輪舞 -シティ・ハレルヤ-","aliases":["ぶんめいかいかろんどしてぃはれるや"],"series":"ECHOES","credit":"アンティーカ","unit":"アンティーカ","date":"2024/06/12"},{"name":"秋の終わり、僕の記憶","aliases":["あきのおわりぼくのきおく"],"series":"ECHOES","credit":"アンティーカ","unit":"アンティーカ","date":"2024/06/12"},{"name":"放課後マギア","aliases":["ほうかごまぎあ"],"series":"ECHOES","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2024/07/10"},{"name":"パーティーマジックデザイナー","aliases":["ぱーてぃーまじっくでざいなー"],"series":"ECHOES","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2024/07/10"},{"name":"時限式狂騒ワンダーランド","aliases":["じげんしききょうそうわんだーらんど"],"series":"Song for Prism1周目","credit":"アンティーカ","unit":"アンティーカ","date":"2024/07/24"},{"name":"LINKs","aliases":["りんくす"],"series":"Song for Prism1周目","credit":"ストレイライト","unit":"ストレイライト","date":"2024/07/24"},{"name":"アスタラブビスタ","aliases":["あすたらぶびすた"],"series":"ECHOES","credit":"アルストロメリア","unit":"アルストロメリア","date":"2024/08/07"},{"name":"DAYDREAM LOVE","aliases":["でいどりーむらぶ"],"series":"ECHOES","credit":"アルストロメリア","unit":"アルストロメリア","date":"2024/08/07"},{"name":"Cyber Parkour","aliases":["さいばーぱるくーる"],"series":"ECHOES","credit":"ストレイライト","unit":"ストレイライト","date":"2024/09/11"},{"name":"LIVE LIVE LIVE!","aliases":["らいぶらいぶらいぶ"],"series":"ECHOES","credit":"ストレイライト","unit":"ストレイライト","date":"2024/09/11"},{"name":"想像のつばさ","aliases":["そうぞうのつばさ"],"series":"アニメ","credit":"櫻木真乃","unit":"","date":"2024/09/20"},{"name":"mellow mellow","aliases":["めろめろ","めろーめろー"],"series":"Song for Prism2周目","credit":"アルストロメリア","unit":"アルストロメリア","date":"2024/09/25"},{"name":"After Run","aliases":["あｒ","ar","あふたーらん"],"series":"Song for Prism2周目","credit":"シーズ","unit":"シーズ","date":"2024/09/25"},{"name":"いつかのキミへ","aliases":["いつかのきみへ"],"series":"ECHOES","credit":"ノクチル","unit":"ノクチル","date":"2024/10/09"},{"name":"365日のストーリー","aliases":["365にちのすとーりー","さんびゃくろくじゅうごにちのすとーりー"],"series":"ECHOES","credit":"ノクチル","unit":"ノクチル","date":"2024/10/09"},{"name":"プリズムフレア","aliases":["ぷりずむふれあ"],"series":"アニメ","credit":"シャイニーカラーズ","unit":"","date":"2024/10/09"},{"name":"ねぇ、ねぇ、ねぇ","aliases":["ねぇねぇねぇ"],"series":"アニメ","credit":"櫻木真乃・幽谷霧子・園田智代子・桑山千雪・黛冬優子","unit":"","date":"2024/10/30"},{"name":"OPEN the New world","aliases":["otnw","おｔんｗ","おーぷんざにゅーわーるど"],"series":"アニメ","credit":"風野灯織・月岡恋鐘・有栖川夏葉・芹沢あさひ","unit":"","date":"2024/10/30"},{"name":"Midnight parade!","aliases":["mp","みっどないとぱれーど"],"series":"アニメ","credit":"田中摩美々・白瀬咲耶・杜野凛世・大崎甜花・和泉愛依","unit":"","date":"2024/10/30"},{"name":"CANDY UNIVERSE","aliases":["く","cu","きゃんでぃゆにばーす"],"series":"アニメ","credit":"八宮めぐる・三峰結華・小宮果穂・西城樹里・大崎甘奈","unit":"","date":"2024/10/30"},{"name":"Poison Berry Daughters","aliases":["pbd","ぽいずんべりーどーたーず"],"series":"アニメ","credit":"シャイニーカラーズ","unit":"","date":"2024/10/30"},{"name":"Monochromatic","aliases":["ものくろまてぃっく"],"series":"ECHOES","credit":"シーズ","unit":"シーズ","date":"2024/11/13"},{"name":"Snowflake","aliases":["すのふれ","すのーふれいく"],"series":"ECHOES","credit":"シーズ","unit":"シーズ","date":"2024/11/13"},{"name":"C'mon! Join Us","aliases":["かもんじょいなす"],"series":"Song for Prism2周目","credit":"シャイニーカラーズ","unit":"","date":"2024/11/20"},{"name":"愛なView","aliases":["あいなびゅー"],"series":"Song for Prism2周目","credit":"シャイニーカラーズ","unit":"","date":"2024/11/20"},{"name":"サマーサマーオーシャンパーリィバケーション","aliases":["さまさま","さまぱり","さまーさまーおーしゃんぱーりぃばけーしょん"],"series":"Song for Prism2周目","credit":"八宮めぐる・三峰結華・小宮果穂・大崎甜花・黛冬優子・福丸小糸・緋田美琴・郁田はるき","unit":"","date":"2024/11/20"},{"name":"グッバイ","aliases":["ぐっばい"],"series":"Song for Prism2周目","credit":"ノクチル","unit":"ノクチル","date":"2024/11/27"},{"name":"Heads or Tails？","aliases":["ほｔ","hot","へっずおあているず"],"series":"Song for Prism2周目","credit":"コメティック","unit":"コメティック","date":"2024/11/27"},{"name":"神様は死んだ、って","aliases":["かみし","かみさまはしんだって"],"series":"COLORFUL FE@THERS","credit":"斑鳩ルカ","unit":"","date":"2024/12/04"},{"name":"無垢","aliases":["むく"],"series":"COLORFUL FE@THERS","credit":"鈴木羽那","unit":"","date":"2024/12/04"},{"name":"夢模様キャンバス","aliases":["ゆめもようきゃんばす"],"series":"COLORFUL FE@THERS","credit":"郁田はるき","unit":"","date":"2024/12/04"},{"name":"1/3","aliases":["さんぶんのいち"],"series":"COLORFUL FE@THERS","credit":"斑鳩ルカ","unit":"","date":"2024/12/04"},{"name":"泥濘鳴鳴","aliases":["でいねいめいめい","ぬかるみめいめい"],"series":"ECHOES","credit":"コメティック","unit":"コメティック","date":"2024/12/11"},{"name":"Clean.Clean up","aliases":["くりくり","くりーんくりーんあっぷ"],"series":"ECHOES","credit":"コメティック","unit":"コメティック","date":"2024/12/11"},{"name":"アイ NEED YOU（FOR WONDERFUL STORY）","aliases":["あいにーじゅー","あいにーどゆーふぉーわんだふるすとーりー"],"series":"ブランド合同","credit":"櫻木真乃・風野灯織・八宮めぐる","unit":"","date":"2024/12/11"},{"name":"星の数だけ","aliases":["ほしのかずだけ"],"series":"アニメ","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2024/12/25"},{"name":"橙より未来","aliases":["だいだいよりみらい"],"series":"アニメ","credit":"アンティーカ","unit":"アンティーカ","date":"2024/12/25"},{"name":"さあ舞い上がれ","aliases":["さあまいあがれ"],"series":"アニメ","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2024/12/25"},{"name":"With you","aliases":["wy","うぃずゆー"],"series":"アニメ","credit":"アルストロメリア","unit":"アルストロメリア","date":"2024/12/25"},{"name":"Future Designer","aliases":["fd","ふゅーちゃーでざいなー"],"series":"アニメ","credit":"ストレイライト","unit":"ストレイライト","date":"2024/12/25"},{"name":"未来へのSign","aliases":["みらいへのさいん"],"series":"アニメ","credit":"ノクチル","unit":"ノクチル","date":"2024/12/25"},{"name":"STARRY PLACE","aliases":["すたりーぷれいす"],"series":"ECHOES","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2025/01/22"},{"name":"晴れのちバルーン","aliases":["はれのちばるーん"],"series":"ECHOES","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2025/01/22"},{"name":"Migratory Echoes","aliases":["まいぐらとりーえこーず","みぐらとりーえこーず","Migratory Echoes (イルミネーションスターズ Ver.)","Migratory Echoes (アンティーカ Ver.)","Migratory Echoes (放課後クライマックスガールズ Ver.)","Migratory Echoes (アルストロメリア Ver.)","Migratory Echoes (ストレイライト Ver.)","Migratory Echoes (ノクチル Ver.)","Migratory Echoes (シーズ Ver.)","Migratory Echoes (コメティック Ver.)"],"series":"ECHOES","credit":"シャイニーカラーズ","unit":"","date":"2025/01/22"},{"name":"Shower of light","aliases":["そｌ","sol","しゃわーおぶらいと"],"series":"Song for Prism2周目","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2025/01/29"},{"name":"快盗Vを見逃すな","aliases":["かいとうV","かいとうぶいをみのがすな"],"series":"Song for Prism2周目","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2025/01/29"},{"name":"THE LAST PRIDE","aliases":["trp","ざらすとぷらいど"],"series":"Song for Prism2周目","credit":"アンティーカ","unit":"アンティーカ","date":"2025/03/26"},{"name":"Real Mind Shakes","aliases":["rms","りあるまいんどしぇいくす"],"series":"Song for Prism2周目","credit":"ストレイライト","unit":"ストレイライト","date":"2025/03/26"},{"name":"Pioneer Impact","aliases":["ぱいおにあいんぱくと"],"series":"\"円環 -Halo around-\"","credit":"アンティーカ・シーズ","unit":"","date":"2025/06/04"},{"name":"ブレイク・アウト・セレンディピティ","aliases":["ぶれいくあうとせれんでぃぴてぃ"],"series":"\"円環 -Halo around-\"","credit":"アンティーカ","unit":"アンティーカ","date":"2025/06/04"},{"name":"Break Chain","aliases":["ぶれいくちぇいん"],"series":"\"円環 -Halo around-\"","credit":"シーズ","unit":"シーズ","date":"2025/06/04"},{"name":"迅雷鉄火","aliases":["じんらいてっか"],"series":"\"円環 -Halo around-\"","credit":"放課後クライマックスガールズ・ストレイライト","unit":"","date":"2025/07/02"},{"name":"進路は超銀河","aliases":["しんろはちょうぎんが"],"series":"\"円環 -Halo around-\"","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2025/07/02"},{"name":"GET OVER","aliases":["ご","go","げっとおーばー"],"series":"\"円環 -Halo around-\"","credit":"ストレイライト","unit":"ストレイライト","date":"2025/07/02"},{"name":"リフレインブレイン","aliases":["りふれいんぶれいん"],"series":"\"円環 -Halo around-\"","credit":"アルストロメリア・コメティック","unit":"","date":"2025/08/06"},{"name":"ルピラ","aliases":["るぴら"],"series":"\"円環 -Halo around-\"","credit":"アルストロメリア","unit":"アルストロメリア","date":"2025/08/06"},{"name":"似セ者","aliases":["にせもの"],"series":"\"円環 -Halo around-\"","credit":"コメティック","unit":"コメティック","date":"2025/08/06"},{"name":"愛しき日々","aliases":["いとしきひび"],"series":"Song for Prism3周目","credit":"ノクチル","unit":"ノクチル","date":"2025/09/03"},{"name":"Future Transit","aliases":["ft","ふゅーちゃーとらんじっと"],"series":"Song for Prism3周目","credit":"ストレイライト","unit":"ストレイライト","date":"2025/09/03"},{"name":"Fading Stars","aliases":["fs","ふぇいでぃんぐすたーず"],"series":"Song for Prism3周目","credit":"シーズ","unit":"シーズ","date":"2025/09/03"},{"name":"KoiKyun！","aliases":["こいきゅん"],"series":"Song for Prism3周目","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2025/09/03"},{"name":"Sparkle","aliases":["すぱーくる"],"series":"\"円環 -Halo around-\"","credit":"イルミネーションスターズ・ノクチル","unit":"","date":"2025/09/10"},{"name":"REWRITING","aliases":["りらいてぃんぐ"],"series":"\"円環 -Halo around-\"","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":"2025/09/10"},{"name":"Swing it!","aliases":["すうぃんぐいっと"],"series":"\"円環 -Halo around-\"","credit":"ノクチル","unit":"ノクチル","date":"2025/09/10"},{"name":"Borderline","aliases":["ぼーだーらいん"],"series":"Song for Prism3周目","credit":"シャイニーカラーズ","unit":"","date":"2025/12/24"},{"name":"クローバー","aliases":["くろーばー"],"series":"Song for Prism3周目","credit":"杜野凛世・大崎甘奈・市川雛菜・七草にちか","unit":"","date":"2025/12/24"},{"name":"Summer Night Paradise","aliases":["さまない","ｓんｐ","snp","さまーないとぱらだいす"],"series":"Song for Prism3周目","credit":"櫻木真乃・田中摩美々・有栖川夏葉・桑山千雪・和泉愛依・樋口円香・緋田美琴・鈴木羽那","unit":"","date":"2025/12/24"},{"name":"カウントダウンラブ","aliases":["かうんとだうんらぶ"],"series":"PJ: REFRACTIONS","credit":"I’m a Cutie Finder","unit":"","date":"2026/01/07"},{"name":"KAWAII♡めたもる交響曲","aliases":["かわいいめたもるしんふぉにー","かわいいめたもるこうきょうきょく"],"series":"PJ: REFRACTIONS","credit":"I’m a Cutie Finder","unit":"","date":"2026/01/07"},{"name":"乱舞る","aliases":["らんぶる"],"series":"コラボ","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2026/01/14"},{"name":"QUEEN OF THE PIRATES","aliases":["くいーんおぶざぱいれーつ"],"series":"Song for Prism3周目","credit":"アンティーカ","unit":"アンティーカ","date":"2026/01/28"},{"name":"キラピコ.exe","aliases":["きらぴこどっとえぐぜ","きらぴこえぐぜ"],"series":"Song for Prism3周目","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":"2026/01/28"},{"name":"Sleepless Nights","aliases":["すりーぷれすないつ"],"series":"Song for Prism3周目","credit":"アルストロメリア","unit":"アルストロメリア","date":"2026/01/28"},{"name":"アイノウ","aliases":["あいのう"],"series":"Song for Prism3周目","credit":"コメティック","unit":"コメティック","date":"2026/01/28"},{"name":"Karma","aliases":["かるま"],"series":"PJ: REFRACTIONS","credit":"Fumage","unit":"","date":"2026/02/04"},{"name":"Naraku","aliases":["ならく"],"series":"PJ: REFRACTIONS","credit":"Fumage","unit":"","date":"2026/02/04"},{"name":"感謝のコントレイル","aliases":["かんしゃのこんとれいる"],"series":"その他","credit":"シャイニーカラーズ","unit":"","date":"2026/02/14"},{"name":"キズナシェアリング","aliases":["きずなしぇありんぐ"],"series":"その他","credit":"Team.Stella","unit":"","date":"2026/02/14"},{"name":"Lit up my sky","aliases":["りっとあっぷまいすかい"],"series":"その他","credit":"Team.Luna","unit":"","date":"2026/02/14"},{"name":"永遠色アーチ","aliases":["えいえんいろあーち","とわいろあーち"],"series":"その他","credit":"Team.Sol","unit":"","date":"2026/02/14"},{"name":"ボーダーレス・ノンストレス","aliases":["ぼーだーれすのんすとれす"],"series":"PJ: REFRACTIONS","credit":"Sonic Heart (and Signal)","unit":"","date":"2026/03/04"},{"name":"Oh Yeah!!","aliases":["おーいえー"],"series":"PJ: REFRACTIONS","credit":"Sonic Heart (and Signal)","unit":"","date":"2026/03/04"},{"name":"銀翼のアレジアンス -blade of truth-","aliases":["ぎんよくのあれじあんすぶれーどおぶとぅるーす"],"series":"XR","credit":"アンティーカ","unit":"アンティーカ","date":"2026/03/11"},{"name":"メモワール・アンタクト","aliases":["めもわーるあんたくと"],"series":"XR","credit":"幽谷霧子","unit":"","date":"2026/03/11"},{"name":"運命前夜","aliases":["うんめいぜんや"],"series":"XR","credit":"アンティーカ","unit":"アンティーカ","date":"2026/03/11"},{"name":"月影のアンシェネ","aliases":["つきかげのあんしぇね"],"series":"XR","credit":"田中摩美々","unit":"","date":"2026/03/11"},{"name":"Once Upon a Secret","aliases":["わんすあぽんあしーくれっと"],"series":"XR","credit":"三峰結華","unit":"","date":"2026/03/11"},{"name":"銀翼のアヴニール -become the brave-","aliases":["ぎんよくのあゔにーるびかむざぶれいぶ"],"series":"XR","credit":"アンティーカ","unit":"アンティーカ","date":"2026/03/11"},{"name":"SUPER DUPER DREAMER","aliases":["sdd","すぱでゅぱ","すーぱーでゅーぱーどりーまー"],"series":"PJ: REFRACTIONS","credit":"Σ Desire","unit":"","date":"2026/04/01"},{"name":"BEAST MODE","aliases":["びーすともーど"],"series":"PJ: REFRACTIONS","credit":"Σ Desire","unit":"","date":"2026/04/01"},{"name":"One Live One Love","aliases":["わんらいぶわんらぶ"],"series":"XR","credit":"ストレイライト","unit":"ストレイライト","date":"2026/04/22"},{"name":"One Live One Love (Mortal Remix)","aliases":["わんらいぶわんらぶもーたるりみっくす"],"series":"XR","credit":"ストレイライト","unit":"ストレイライト","date":"2026/04/22"},{"name":"Ring Ring Ringの魔法","aliases":["りんりんりんのまほう"],"series":"PJ: REFRACTIONS","credit":"ザ・ふたりトラベラー","unit":"","date":"2026/04/29"},{"name":"街角メランコリー","aliases":["まちかどめらんこりー"],"series":"PJ: REFRACTIONS","credit":"ザ・ふたりトラベラー","unit":"","date":"2026/04/29"},{"name":"散花-sanka-","aliases":["さんか"],"series":"PJ: REFRACTIONS","credit":"彼岸流","unit":"","date":"2026/06/03"},{"name":"紅花-benibana-","aliases":["べにばな"],"series":"PJ: REFRACTIONS","credit":"彼岸流","unit":"","date":"2026/06/03"},{"name":"Tokyo自由系*ガール","aliases":["とうきょうじゆうけいがーる"],"series":"PJ: REFRACTIONS","credit":"No 1 feel alone","unit":"","date":"2026/07/01"},{"name":"My time","aliases":["まいたいむ"],"series":"PJ: REFRACTIONS","credit":"No 1 feel alone","unit":"","date":"2026/07/01"},{"name":"放っておかないファイヴァーズ","aliases":["ほうっておかないふぁいばーず"],"series":"未分類","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":""},{"name":"泡沫に染まる","aliases":["うたかたにそまる"],"series":"PJ: REFRACTIONS","credit":"風野灯織・月岡恋鐘・園田智代子・大崎甘奈・芹沢あさひ・浅倉透・七草にちか・斑鳩ルカ","unit":"","date":"2026/12/23"},{"name":"MAGICAL FOREST","aliases":["mf","まじかるふぉれすと"],"series":"HOPEFUL FE@THERS","credit":"櫻木真乃","unit":"","date":"2026/09/16"},{"name":"恋するクオリア","aliases":["こいくお","こいするくおりあ"],"series":"HOPEFUL FE@THERS","credit":"月岡恋鐘","unit":"","date":"2026/09/16"},{"name":"ハグルマヒマワリ","aliases":["はぐるまひまわり"],"series":"HOPEFUL FE@THERS","credit":"小宮果穂","unit":"","date":"2026/09/16"},{"name":"ナイススパイス研究会","aliases":["ないすぱ","ないすすぱいすけんきゅうかい"],"series":"HOPEFUL FE@THERS","credit":"園田智代子","unit":"","date":"2026/09/16"},{"name":"どっちみちLOVE","aliases":["どっちみちらぶ"],"series":"HOPEFUL FE@THERS","credit":"大崎甘奈","unit":"","date":"2026/09/16"},{"name":"ワタシグラビティ","aliases":["わたぐら","わたしぐらびてぃ"],"series":"HOPEFUL FE@THERS","credit":"芹沢あさひ","unit":"","date":"2026/09/16"},{"name":"ダミーガール","aliases":["だみーがーる"],"series":"HOPEFUL FE@THERS","credit":"樋口円香","unit":"","date":"2026/09/16"},{"name":"Crying Diamond","aliases":["cd","くらいんぐだいやもんど"],"series":"HOPEFUL FE@THERS","credit":"緋田美琴","unit":"","date":"2026/09/16"},{"name":"Imaginary","aliases":["いまじなりー"],"series":"HOPEFUL FE@THERS","credit":"鈴木羽那","unit":"","date":"2026/09/16"},{"name":"Embers glow","aliases":["eg","えｇ","えんばーずぐろう"],"series":"HOPEFUL FE@THERS","credit":"風野灯織","unit":"","date":"2026/09/16"},{"name":"正解な不正解","aliases":["せいかいなふせいかい"],"series":"HOPEFUL FE@THERS","credit":"田中摩美々","unit":"","date":"2026/09/16"},{"name":"最上級パンチライン","aliases":["さいじょうきゅうぱんちらいん"],"series":"HOPEFUL FE@THERS","credit":"三峰結華","unit":"","date":"2026/09/16"},{"name":"カラースプレーとうさぎさん","aliases":["からーすぷれーとうさぎさん"],"series":"HOPEFUL FE@THERS","credit":"幽谷霧子","unit":"","date":"2026/09/16"},{"name":"月とネオンと薄紅と","aliases":["つきとねおんとうすべにと"],"series":"HOPEFUL FE@THERS","credit":"杜野凛世","unit":"","date":"2026/09/16"},{"name":"Odette","aliases":["おでっと"],"series":"HOPEFUL FE@THERS","credit":"大崎甜花","unit":"","date":"2026/09/16"},{"name":"Hold on me","aliases":["hom","ほーるどおんみー"],"series":"HOPEFUL FE@THERS","credit":"和泉愛依","unit":"","date":"2026/09/16"},{"name":"Here for you","aliases":["hfy","ひあふぉーゆー"],"series":"HOPEFUL FE@THERS","credit":"福丸小糸","unit":"","date":"2026/09/16"},{"name":"HELL-O","aliases":["へるおー","へろー"],"series":"HOPEFUL FE@THERS","credit":"斑鳩ルカ","unit":"","date":"2026/09/16"},{"name":"Take Ur Time","aliases":["tut","つｔ","ていくゆあたいむ"],"series":"HOPEFUL FE@THERS","credit":"八宮めぐる","unit":"","date":"2026/09/16"},{"name":"Lights on me","aliases":["lom","ぉｍ","らいつおんみー"],"series":"HOPEFUL FE@THERS","credit":"白瀬咲耶","unit":"","date":"2026/09/16"},{"name":"パラボラ","aliases":["ぱらぼら"],"series":"HOPEFUL FE@THERS","credit":"西城樹里","unit":"","date":"2026/09/16"},{"name":"Be-witched","aliases":["bw","びーうぃっちど"],"series":"HOPEFUL FE@THERS","credit":"有栖川夏葉","unit":"","date":"2026/09/16"},{"name":"Sweet Boozy","aliases":["sb","すいーとぶーじー"],"series":"HOPEFUL FE@THERS","credit":"桑山千雪","unit":"","date":"2026/09/16"},{"name":"ガガリズム","aliases":["ががりずむ"],"series":"HOPEFUL FE@THERS","credit":"黛冬優子","unit":"","date":"2026/09/16"},{"name":"Paradox","aliases":["ぱらどっくす"],"series":"HOPEFUL FE@THERS","credit":"浅倉透","unit":"","date":"2026/09/16"},{"name":"ハートフルデイ ハートフルミー","aliases":["はーとはーと","ふるふる","はーとふるでいはーとふるみー"],"series":"HOPEFUL FE@THERS","credit":"市川雛菜","unit":"","date":"2026/09/16"},{"name":"Unstoppable","aliases":["あんすとっぱぶる"],"series":"HOPEFUL FE@THERS","credit":"七草にちか","unit":"","date":"2026/09/16"},{"name":"HSV色空間","aliases":["えいちえすぶいいろくうかん"],"series":"HOPEFUL FE@THERS","credit":"郁田はるき","unit":"","date":"2026/09/16"},{"name":"I=WE","aliases":["あいうぃー","あいいこーるうぃー"],"series":"Project“ReLight”AXE8","credit":"イルミネーションスターズ","unit":"イルミネーションスターズ","date":""},{"name":"BEAM","aliases":["びーむ"],"series":"Project“ReLight”AXE8","credit":"アルストロメリア","unit":"アルストロメリア","date":""},{"name":"After the glory days","aliases":["あふたーざぐろーりーでいず","ATGD","あｔｇｄ"],"series":"Project“ReLight”AXE8","credit":"放課後クライマックスガールズ","unit":"放課後クライマックスガールズ","date":""},{"name":"凪ぐ","aliases":["なぐ"],"series":"Project“ReLight”AXE8","credit":"ノクチル","unit":"ノクチル","date":""},{"name":"Monad","aliases":["もなど"],"series":"enza PJ: REFRAC7IONS","credit":"Fumage","unit":"","date":"2027/01/27"},{"name":"OVERLAY OF HOPES","aliases":["おーばーれいおぶほーぷす","OOH","おおｈ"],"series":"PJ: REFRACTIONS","credit":"シャイニーカラーズ","unit":"","date":"2026/12/23"},{"name":"ロンリー・デイト水性白書","aliases":["ろんりーでいとすいせいはくしょ"],"series":"enza PJ: REFRAC7IONS","credit":"ザ・ふたりトラベラー","unit":"","date":""},{"name":"戴冠式は滅びの朝に","aliases":["たいかんしきはほろびのあさに"],"series":"Project“ReLight”AXE8","credit":"アンティーカ","unit":"アンティーカ","date":""},{"name":"完全上昇DAYS","aliases":["かんぜんじょうしょうでいず"],"series":"enza PJ: REFRAC7IONS","credit":"Sonic Heart (and Signal)","unit":"","date":""},{"name":"Broken Halo","aliases":["ぶろーくんはろー"],"series":"enza PJ: REFRAC7IONS","credit":"Σ Desire","unit":"","date":""},{"name":"還り水-KAERIMIZU-","aliases":["かえりみず"],"series":"enza PJ: REFRAC7IONS","credit":"彼岸流","unit":"","date":""},{"name":"キミ恋Cue世主♡","aliases":["きみこいきゅうせいしゅ"],"series":"enza PJ: REFRAC7IONS","credit":"I’m a Cutie Finder","unit":"","date":""},{"name":"24:00 Lazy Blue","aliases":["れいじーぶるー"],"series":"enza PJ: REFRAC7IONS","credit":"No 1 feel alone","unit":"","date":""},{"name":"AnsokuKaku45°","aliases":[],"series":"enza PJ: REFRAC7IONS","credit":"Fumage","unit":"","date":""},{"name":"EN","aliases":[],"series":"enza PJ: REFRAC7IONS","credit":"Fumage","unit":"","date":"2027/01/27"}];
+// Build the game directly from public setlist rows. Ranking filters and
+// personal attendance settings must never change another player's answer key.
+function recallShows(catalog) {
+  const until = [jpDay(), db.asOf.slice(0, 10).replaceAll('-', '/')].sort()[0]
+  const names = new Map()
+  for (const entry of catalog) {
+    for (const title of unique([entry.name, entry.song])) {
+      const key = trackKey(title)
+      if (!names.has(key)) names.set(key, new Set())
+      const readings = names.get(key)
+      for (const a of [entry.name, ...entry.aliases]) {
+        // In a setlist the eight unit arrangements have separate answers.
+        if (entry.name === 'Migratory Echoes' && /[（(].*ver\./i.test(a)) continue
+        readings.add(a)
+      }
+    }
+  }
+  const result = []
+  for (const show of list.event) {
+    if (!show.day || show.day > until) continue
+    const grouped = new Map()
+    for (const [index, row] of show.rows.entries()) {
+      const raw = row[2]
+      if (!raw || Number(row[1]) === 0 || row[5] === '企画パフォーマンス' ||
+          isTalk(raw) || noVocal(raw) || isExercise(row)) continue
+
+      // Follow the song page's canonical mapping, including short versions
+      // and arrangements. Migratory Echoes keeps its distinct unit editions.
+      const title = songAliases.get(raw) || raw
+      const record = canonicalSongs.get(trackKey(title))
+      const song = record?.originalTrack || record
+      const name = song?.name || renditionBase(title)
+      const key = trackKey(name)
+      if (!key) continue
+      if (!grouped.has(key)) {
+        grouped.set(key, {
+          name, song:song?.name || '', aliases:new Set(), credits:new Set(), slots:[]
+        })
+      }
+      const track = grouped.get(key)
+      for (const spelling of unique([raw, title, name])) {
+        track.aliases.add(spelling)
+        for (const a of names.get(trackKey(spelling)) || []) track.aliases.add(a)
+        for (const a of byTitle.get(spelling)?.aliases || []) track.aliases.add(a)
+      }
+      const credit = setCredit(row).label
+      if (credit) track.credits.add(credit)
+      // Use real numbers (including EN and gaps). index preserves the order
+      // of reprisals and multiple songs sharing a single medley number.
+      track.slots.push({no:quizShows.songNumber(setNumber(row)), raw, row, index})
+    }
+    if (!grouped.size) continue
+    const tracks = Array.from(grouped.values(), ({name,song,aliases,credits,slots}) => ({
+      name, song, slots, credit:[...credits].join(' ／ '),
+      aliases:[...aliases].filter(a=>a && a!==name)
+    }))
+    result.push({show, label:liveMoments.label(show), tracks})
+  }
+  return result.sort((a,b)=>b.show.day.localeCompare(a.show.day))
+}
+
+// Text-only challenge. Source rows, the answer key and the running clock stay
+// separate. Only a public selection can appear in a shared link.
+function recallTabs(page){
+  if(typeof artQuiz!=='undefined'&&artQuiz.ready)return artQuiz.tabs(page)
+  return '<div class="rcTabs" role="navigation" aria-label="クイズの種類">'+
+    [['quiz','2択・4択'],['orderquiz','順番'],['recall','全曲']].map(([route,label])=>
+      '<a href="#'+route+'"'+(route===page?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>'
+}
+
+const recallGame=(()=>{
+  const modes={all:'全曲',unit:'ユニット別',show:'公演別',year:'年代別'}
+  const icons={all:'song',unit:'member',show:'event',year:'history'}
+  const times=[0,10,30,60]
+  const one=s=>main.querySelector(s)
+  const timeLabel=m=>m?m+'分':'時間制限なし'
+  const stamp=n=>String(n).padStart(2,'0')
+  const clock=ms=>{const sec=Math.max(0,Math.floor(ms/1000));return stamp(Math.floor(sec/60))+':'+stamp(sec%60)}
+  const action=(key,text,extra='')=>'<button type="button" data-rc="'+key+'" '+extra+'>'+text+'</button>'
+  const selected=(test)=>test?' selected':''
+  const press=test=>' aria-pressed="'+Boolean(test)+'"'
+  const option=(key,text,active)=>'<option value="'+esc(key)+'"'+selected(active)+'>'+esc(text)+'</option>'
+  const heading=()=>'<h1>'+icon('recall')+'全曲チャレンジ</h1>'
+  const units=unique(db.people.map(p=>p[2])).filter(u=>recallTracks.some(t=>t.unit===u))
+  const years=unique(recallTracks.map(t=>t.date.slice(0,4))).sort().reverse()
+  const current=years.find(y=>y<=jpDay().slice(0,4))||years[0]
+  const firstDay=years.at(-1)+'-01-01', lastDay=years[0]+'-12-31'
+  const format=(s)=>s.normalize('NFKC').trim().toLowerCase().replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-96))
+  const key=s=>format(s).replace(/[^\p{L}\p{N}\p{M}]/gu,'')
+  const groupName=t=>t.series||'その他'
+  function makeKeys(rows){
+    const exact=new Map(),titles=new Map(),aliases=new Map()
+    function mark(map,k,t){
+      if(k)map.set(k,map.has(k)&&map.get(k)!==t?null:t)
+    }
+    for(const t of rows){
+      mark(exact,format(t.name),t)
+      mark(titles,key(t.name),t)
+      for(const alias of t.aliases)mark(aliases,key(alias),t)
+    }
+    return text=>{
+      const k=key(text)
+      return exact.get(format(text))||(titles.has(k)?titles.get(k):aliases.get(k))
+    }
+  }
+  let shows,game,interval,screen='setup',settings,notice=''
+  const defaults=()=>({mode:'all',unit:units[0],event:shows[0]?.show.name||'',year:current,
+    span:'until',day:jpDay().replaceAll('/','-'),minutes:0,query:'',kind:''})
+  function applyLink(params){
+    const next=defaults()
+    const mode=params.get('mode')
+    if(Object.hasOwn(modes,mode))next.mode=mode
+    if(units.includes(params.get('unit')))next.unit=params.get('unit')
+    if(params.has('event')){
+      const found=shows.find(s=>s.show.name===params.get('event'))
+      if(found)next.event=found.show.name
+      else{next.event='';notice='指定された公演の歌唱記録が見つかりません。公演を選び直してください。'}
+    }
+    if(years.includes(params.get('year')))next.year=params.get('year')
+    if(['until','only','date'].includes(params.get('span')))next.span=params.get('span')
+    const d=params.get('day')
+    if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=firstDay&&d<=lastDay&&!isNaN(Date.parse(d))&&new Date(d).toISOString().startsWith(d))next.day=d
+    if(times.includes(Number(params.get('minutes'))))next.minutes=Number(params.get('minutes'))
+    return next
+  }
+  function route(s){
+    const q=new URLSearchParams({mode:s.mode,minutes:s.minutes})
+    if(s.mode==='unit')q.set('unit',s.unit)
+    if(s.mode==='show')q.set('event',s.event)
+    if(s.mode==='year'){
+      q.set('span',s.span)
+      if(s.span==='date')q.set('day',s.day)
+      else q.set('year',s.year)
+    }
+    return 'recall?'+q
+  }
+  function scope(s){
+    if(s.mode==='show'){
+      const event=shows.find(x=>x.show.name===s.event)
+      return {title:event?event.label:'公演を選んでください',rows:event?.tracks||[],event,
+        note:event?event.show.day+'　'+event.show.kind+'　'+event.show.venue:''}
+    }
+    if(s.mode==='unit')return {title:s.unit,rows:recallTracks.filter(t=>t.unit===s.unit),note:'ユニット単独名義が対象です。ソロや合同名義の曲は含みません。'}
+    if(s.mode==='year'){
+      const date=s.span==='date',only=s.span==='only'
+      const cut=date?s.day.replaceAll('-','/'):s.year+'/12/31'
+      const title=date?(cut?cut+'まで':'日付を選んでください'):s.year+(only?'年の発売曲':'年末まで')
+      return {title,rows:recallTracks.filter(t=>t.date&&t.date<=cut&&(!only||t.date.startsWith(s.year+'/'))),
+        note:'最初の収録盤の発売日で判定します。発売日未登録の'+recallTracks.filter(t=>!t.date).length+'曲は対象外です。'}
+    }
+    return {title:'全'+recallTracks.length+'曲',rows:recallTracks,note:'ブランド合同曲・発売予定曲を含みます。合同ゲーム曲とメドレーは対象外です。'}
+  }
+  function eventOptions(){
+    const words=settings.query.split(/[\s、,]+/).filter(Boolean).map(norm)
+    const results=shows.filter(e=>(!settings.kind||e.show.kind===settings.kind)&&
+      matchWords({text:[e.label,e.show.name,e.show.day,e.show.venue,e.show.eventKeys].join('|')},words.join(' ')))
+    if(!results.some(x=>x.show.name===settings.event))settings.event=results[0]?.show.name||''
+    return results.map(e=>option(e.show.name,e.show.day+'　'+e.label+'（'+e.tracks.length+'曲）',settings.event===e.show.name)).join('')||option('','該当する公演がありません',true)
+  }
+  function filters(){
+    const s=settings
+    if(s.mode==='unit')return '<label>ユニット<select id="rcUnit">'+units.map(u=>option(u,u+'（'+recallTracks.filter(t=>t.unit===u).length+'曲）',u===s.unit)).join('')+'</select></label>'
+    if(s.mode==='show')return '<div class="rcPair"><label>公演の種類<select id="rcKind">'+['',...unique(shows.map(e=>e.show.kind))].map(k=>option(k,k||'すべて',k===s.kind)).join('')+'</select></label>'+
+      '<label>公演を検索<input id="rcFind" type="search" autocomplete="off" placeholder="公演名・会場・年" value="'+esc(s.query)+'"></label></div>'+
+      '<label>公演<select id="rcShow">'+eventOptions()+'</select></label>'
+    if(s.mode==='year')return '<div class="rcPair"><label>集計する期間<select id="rcSpan">'+[['until','この年の末まで'],['only','この年のみ'],['date','指定した日まで']].map(([v,n])=>option(v,n,v===s.span)).join('')+'</select></label>'+
+      (s.span==='date'?'<label>基準日<input id="rcDay" type="date" value="'+esc(s.day)+'" min="'+firstDay+'" max="'+lastDay+'"></label>':
+      '<label>発売年<select id="rcYear">'+years.map(y=>option(y,y+'年',s.year===y)).join('')+'</select></label>')+'</div>'
+    return ''
+  }
+  function setup(){
+    screen='setup'
+    main.innerHTML='<div class="rcRoot">'+heading()+recallTabs('recall')+
+      '<section class="rcConfig"><h2>どこまで思い出せる？</h2><p>曲名を好きな順に入力して、空欄を埋めよう</p>'+
+      (game&&!game.done?'<div class="rcContinue"><span>'+esc(game.title)+'　'+game.found.size+' / '+game.rows.length+'曲</span>'+action('resume','続きから')+'</div>':'')+
+      '<div class="rcModes" role="group" aria-label="出題範囲">'+Object.entries(modes).map(([k,title])=>
+        '<button data-mode="'+k+'"'+press(settings.mode===k)+'>'+icon(icons[k])+title+'</button>').join('')+'</div>'+
+      '<div id="rcFilters"></div><div id="rcScope" aria-live="polite"></div>'+
+      '<h3>制限時間</h3><div class="rcTime" role="group" aria-label="制限時間">'+times.map(m=>'<button data-minutes="'+m+'"'+press(m===settings.minutes)+'>'+(m?m+'分':'なし')+'</button>').join('')+'</div>'+
+      action('start','始める','class="rcPrimary"')+'<p class="rcNote">曲名のほか、登録された読みや略称も使えます。空白や記号、大文字・小文字は自由です。</p></section>'+
+      '<p class="rcFoot">他のページに移ると一時停止します。再読み込みやタブを閉じると、今回の回答は消えます。</p></div>'
+    for(const b of main.querySelectorAll('.rcModes button'))b.onclick=()=>{
+      settings.mode=b.dataset.mode
+      notice=''
+      for(const c of b.parentNode.children)c.setAttribute('aria-pressed',c===b)
+      controls()
+    }
+    for(const b of main.querySelectorAll('.rcTime button'))b.onclick=()=>{
+      settings.minutes=Number(b.dataset.minutes)
+      for(const c of b.parentNode.children)c.setAttribute('aria-pressed',c===b)
+    }
+    controls()
+    bind()
+  }
+  function controls(){
+    one('#rcFilters').innerHTML=filters()
+    for(const [id,k] of Object.entries({rcUnit:'unit',rcShow:'event',rcSpan:'span',rcYear:'year',rcDay:'day',rcKind:'kind',rcFind:'query'})){
+      const el=one('#'+id)
+      if(!el)continue
+      const change=()=>{
+        notice=''
+        settings[k]=el.value
+        if(id==='rcSpan'){controls();one('#rcSpan').focus({preventScroll:true});return}
+        if(id==='rcFind'||id==='rcKind')one('#rcShow').innerHTML=eventOptions()
+        update()
+      }
+      el[id==='rcFind'||id==='rcDay'?'oninput':'onchange']=change
+    }
+    update()
+  }
+  function update(){
+    const {rows,title,note,event}=scope(settings)
+    const dates=settings.mode==='year'&&settings.span==='date'
+    const valid=rows.length&&(!dates||(settings.day&&one('#rcDay').validity.valid))
+    const series=unique(rows.map(groupName)).length
+    const info=event?event.show.day+'　'+event.show.kind:series+'シリーズ'
+    const titleText=settings.mode==='all'?'シャニマス楽曲':title
+    one('#rcScope').innerHTML='<div class="rcSummary"><div><small>'+esc(info)+'</small><b>'+unitMark(settings)+esc(titleText)+'</b></div><strong>'+(valid?rows.length:0)+'<small> 曲</small></strong></div>'+
+      '<p class="rcNote">'+esc(notice||(event?'掲載の歌唱曲が対象です。同じ曲の再披露は1回答で埋まります。':note))+'</p>'
+    const btn=one('[data-rc=start]')
+    btn.disabled=!valid
+    btn.innerHTML=valid?rows.length+'曲に挑戦する'+icon('next'):'出題範囲を選び直してください'
+  }
+
+  function start(){
+    if(game&&!game.done&&!confirm('途中のチャレンジを終了して、新しく始めますか？'))return
+    const {rows,title,event}=scope(settings)
+    if(!rows.length)return
+    const groups=new Map()
+    function insert(label,item){
+      if(!groups.has(label))groups.set(label,[])
+      groups.get(label).push(item)
+    }
+    rows.forEach((t,i)=>{
+      if(event)for(const slot of t.slots)insert('セットリスト',{t,i,slot})
+      else insert(groupName(t),{t,i})
+    })
+    if(event)groups.get('セットリスト').sort((a,b)=>a.slot.index-b.slot.index)
+    game={rows,title,event,groups,config:{...settings},find:makeKeys(rows),found:new Set(),hints:new Set(),
+      elapsed:0,limit:settings.minutes*60000,started:null,done:false,missing:false,focus:'',draft:''}
+    resume()
+  }
+  function unitMark(s){
+    return s.mode==='unit'?'<i class="rcUnitMark" aria-hidden="true" style="background:'+unitPalette[s.unit]+'"></i>':''
+  }
+  function titleLine(){
+    return '<div class="rcRunName"><b>'+unitMark(game.config)+esc(game.title)+'</b><small>'+
+      esc(game.event?game.event.show.day+'　'+game.event.show.kind:modes[game.config.mode]+'モード')+'</small></div>'
+  }
+  function score(){
+    const n=game.found.size,total=game.rows.length
+    return '<strong id="rcScore">'+n+' <small>/ '+total+'曲</small></strong>'+
+      '<progress aria-label="正解した曲数" value="'+n+'" max="'+total+'"></progress>'
+  }
+  function stopClock(){
+    clearInterval(interval)
+    if(game?.started!=null){game.elapsed+=performance.now()-game.started;game.started=null}
+  }
+  function tick(){
+    if(screen!=='play'||game.started==null)return
+    const time=one('#rcClock')
+    if(!time){pause(false);return}
+    const now=game.elapsed+performance.now()-game.started
+    if(game.limit&&now>=game.limit){finish(true);return}
+    time.textContent=game.limit?'残り '+clock(game.limit-now+999):clock(now)
+    time.classList.toggle('rcSoon',!!game.limit&&game.limit-now<60000)
+  }
+  function pause(display=true){
+    if(screen!=='play'&&screen!=='confirm')return
+    if(one('#rcInput'))game.draft=one('#rcInput').value
+    stopClock()
+    screen='paused'
+    if(display)intermission(false)
+  }
+  function intermission(confirming){
+    screen=confirming?'confirm':'paused'
+    main.innerHTML='<div class="rcRoot">'+heading()+'<section class="rcBreak"><h2>'+
+      (confirming?'答え合わせに進みますか？':'一時停止中')+'</h2>'+titleLine()+
+      '<div class="rcMeter">'+score()+'</div><p>残り '+(game.rows.length-game.found.size)+'曲　経過 '+clock(game.elapsed)+'</p>'+
+      (confirming?'<p>答えを見ると、今回のチャレンジは終了します。</p>'+action('confirm','終了して答えを見る','class="rcPrimary"')+action('resume','回答を続ける'):
+      action('resume','再開する','class="rcPrimary"')+action('setup','出題範囲を選ぶ')+action('finish','終了する'))+'</section></div>'
+    bind()
+    window.scrollTo(0,0)
+  }
+  function resume(){
+    if(!game||game.done)return
+    stopClock()
+    screen='play'
+    main.innerHTML='<div class="rcRoot rcPlaying">'+titleLine()+
+      '<section class="rcDock"><div class="rcRun"><div class="rcMeter">'+score()+'</div><time id="rcClock"></time>'+
+      action('pause','一時停止')+action('finish','終了')+'</div>'+
+      '<form class="rcForm"><input id="rcInput" aria-label="曲名を入力" placeholder="曲名・読み・略称を入力" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="200">'+
+      '<button type="submit">回答</button></form><div id="rcStatus" role="status">思い出した曲から、好きな順番で回答できます</div></section>'+
+      toolbar()+'<div class="rcBoard"></div></div>'
+    game.started=performance.now()
+    bind()
+    const input=one('#rcInput')
+    input.value=game.draft
+    let composing=false
+    input.oncompositionstart=()=>{composing=true}
+    input.oncompositionend=()=>{composing=false}
+    one('.rcForm').onsubmit=e=>{
+      e.preventDefault()
+      if(!composing&&screen==='play')submit(input)
+    }
+    board()
+    interval=setInterval(tick,250)
+    tick()
+    window.scrollTo(0,0)
+    input.focus({preventScroll:true})
+  }
+  function submit(input){
+    tick()
+    if(screen!=='play')return
+    const text=input.value.trim()
+    const t=game.find(text)
+    const msg=one('#rcStatus')
+    const repeat=game.found.has(t)
+    msg.className=t&&!repeat?'rcHit':'rcWarn'
+    if(!t){
+      msg.textContent=!text?'曲名を入力してください':t===null?'複数の曲に当てはまります。正式な曲名で入力してください。':'この範囲に一致する曲がありません。表記を変えてみてください。'
+      input.focus({preventScroll:true})
+      input.select()
+      return
+    }
+    game.draft=input.value=''
+    input.focus({preventScroll:true})
+    if(repeat){msg.textContent='「'+t.name+'」は回答済みです';return}
+    game.found.add(t)
+    msg.textContent='✓ '+t.name+(game.event?'　'+t.slots.map(s=>s.no).join('・'):'　'+groupName(t))
+    if(game.found.size===game.rows.length){finish(false);return}
+    one('.rcMeter').innerHTML=score()
+    board(t)
+  }
+  function toolbar(){
+    const groups=[...game.groups.keys()]
+    return '<div class="rcTools">'+(groups.length>1?'<select aria-label="シリーズで絞る" id="rcSeries">'+
+      option('','全シリーズ',!game.focus)+groups.map(n=>option(n,n,game.focus===n)).join('')+'</select>':'')+
+      action('missing',game.done?'未回答だけ':'残りだけ',press(game.missing))+
+      (!game.done?'<span id="rcHintCount">ヒント '+game.hints.size+'曲</span>':'')+'</div>'
+  }
+  function hintFor(t){
+    const credit=t.credit||''
+    // Never echo an eponymous title as its own hint.
+    if(credit&&key(credit)!==key(t.name)&&!key(credit).includes(key(t.name)))return credit
+    if(t.date)return t.date.slice(0,7)+' 発売'
+    return '曲名の先頭　'+Array.from(t.name)[0]+'…'
+  }
+  function board(changed){
+    const done=game.done, html=[]
+    // Repaint just the affected series on a correct answer or hint.
+    const el=one('.rcBoard')
+    const target=changed&&(game.event?'セットリスト':groupName(changed))
+    for(const [name,all] of game.groups){
+      if((game.focus&&game.focus!==name)||(changed&&name!==target))continue
+      const rows=game.missing?all.filter(x=>!game.found.has(x.t)):all
+      if(!rows.length)continue
+      const total=new Set(all.map(x=>x.t)), count=[...total].filter(t=>game.found.has(t)).length
+      const tiles=rows.map(({t,i,slot})=>{
+        const hit=game.found.has(t), hint=game.hints.has(t)
+        const no=slot?slot.no:stamp(i+1)
+        const title=slot?.raw||t.name
+        const line=hit||done?(done&&(t.song||!slot)?'<a href="'+esc(url('song',t.song||t.name))+'">'+esc(title)+'</a>':'<b>'+esc(title)+'</b>'):
+          hint?'<span class="rcClue">'+esc(hintFor(t))+'</span>':'<span class="rcBlank" aria-label="未回答"></span>'
+        const tail=hit?'<span class="rcMark" aria-label="正解">✓</span>':done?'<small>未回答</small>':
+          !hint?'<button data-hint="'+i+'" aria-label="'+esc(no)+' のヒント">ヒント</button>':''
+        return '<div class="rcTile'+(hit?' rcSolved':done?' rcMiss':'')+'"><span class="rcNo">'+esc(no)+'</span>'+line+tail+'</div>'
+      }).join('')
+      html.push('<section class="rcGroup" data-group="'+all[0].i+'"><h3>'+esc(name)+'<small>'+count+' / '+total.size+'曲</small></h3>'+
+        '<div class="rcTiles">'+tiles+'</div></section>')
+    }
+    if(changed){
+      const section=el.querySelector('[data-group="'+game.groups.get(target)[0].i+'"]')
+      if(section)section.outerHTML=html.join('')
+      one('#rcHintCount').textContent='ヒント '+game.hints.size+'曲'
+      if(el.querySelector('.rcGroup,.rcClear'))return
+    }
+    el.innerHTML=(game.event?'<p class="rcNote">公演の曲番順です。同じ曲は1回の回答で埋まります。</p>':'')+
+      (html.length?html.join(''):'<p class="rcClear">この範囲は全曲正解です</p>')
+    if(!done){
+      one('#rcHintCount').textContent='ヒント '+game.hints.size+'曲'
+      el.onclick=e=>{
+        const button=e.target.closest('[data-hint]')
+        if(!button)return
+        const t=game.rows[Number(button.dataset.hint)]
+        game.hints.add(t)
+        board(t)
+      }
+    }
+  }
+  function finish(timeout){
+    stopClock()
+    if(timeout)game.elapsed=game.limit
+    game.done=true
+    game.draft=''
+    game.focus=''
+    game.missing=false
+    game.timeout=timeout
+    results()
+  }
+  function results(){
+    screen='results'
+    const n=game.found.size,total=game.rows.length
+    const percent=Math.round(1000*n/total)/10
+    const verdict=n===total?'全曲正解！':game.timeout?'タイムアップ':'チャレンジ結果'
+    const detail=timeLabel(game.config.minutes)+'　経過 '+clock(game.elapsed)+'　ヒント '+game.hints.size+'曲'
+    const summary=[...game.groups].map(([name,rows])=>{
+      const targets=[...new Set(rows.map(x=>x.t))]
+      const count=targets.filter(t=>game.found.has(t)).length
+      return '<button data-breakdown="'+esc(name)+'"><span>'+esc(name)+'</span><progress aria-hidden="true" max="'+targets.length+'" value="'+count+'"></progress><b>'+count+' / '+targets.length+'</b></button>'
+    }).join('')
+    main.innerHTML='<div class="rcRoot">'+heading()+'<section class="rcResult"><h2>'+verdict+'</h2>'+titleLine()+
+      '<div class="rcMeter">'+score()+'<b>'+percent+'%</b></div><p>'+esc(detail)+'</p>'+
+      '<div class="rcActions">'+action('again','もう一度','class="rcPrimary"')+action('setup','条件を変える')+'</div></section>'+
+      '<section class="quizText" aria-label="結果の投稿文"></section>'+
+      (game.groups.size>1?'<section class="rcBreakdown"><h2>シリーズ別の達成度</h2>'+summary+'</section>':'')+
+      '<h2 class="rcAnswers">答え合わせ</h2>'+toolbar()+'<div class="rcBoard"></div>'+
+      (game.event?'<a class="rcEvent" href="'+esc(href('event',game.event.show))+'">公演の詳細を見る '+icon('next')+'</a>':'')+
+      action('setup','出題範囲を選ぶ','class="rcBottom"')+'</div>'
+    const title=game.config.mode==='all'?'シャニマス全曲チャレンジ':game.title+(game.event?'　'+game.event.show.day:'')
+    quizText.recall(one('.quizText'),game,title+'\n'+n+' / '+total+'曲正解（'+percent+'%）\n'+detail,route(game.config))
+    bind()
+    board()
+    window.scrollTo(0,0)
+  }
+  function bind(){
+    const actions={start,resume,pause:()=>pause(),finish:()=>{pause(false);intermission(true)},
+      confirm:()=>finish(false),setup:()=>{setup();window.scrollTo(0,0)},
+      again:()=>{settings={...game.config};start()},
+      missing:btn=>{game.missing=!game.missing;btn.setAttribute('aria-pressed',game.missing);board()}}
+    for(const b of main.querySelectorAll('[data-rc]'))b.onclick=()=>actions[b.dataset.rc](b)
+    const group=one('#rcSeries')
+    if(group)group.onchange=()=>{game.focus=group.value;board()}
+    for(const b of main.querySelectorAll('[data-breakdown]'))b.onclick=()=>{
+      game.focus=group.value=b.dataset.breakdown
+      game.missing=false
+      one('[data-rc=missing]').setAttribute('aria-pressed','false')
+      board()
+      one('.rcAnswers').scrollIntoView({block:'start'})
+    }
+  }
+  function leave(){
+    if(screen==='play'||screen==='confirm')pause(false)
+  }
+  window.addEventListener('pagehide',leave)
+  window.addEventListener('hashchange',()=>{if(!/^#recall(?:\?|$)/.test(location.hash))leave()})
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&screen==='play')pause(!!one('.rcRoot'))
+    if(!document.hidden&&screen==='paused'&&one('.rcPlaying'))intermission(false)
+  })
+  function open(params){
+    shows??=recallShows(recallTracks)
+    notice=''
+    if(params.has('mode')||params.has('event')){
+      leave()
+      settings=applyLink(params)
+      setup()
+    }else if(screen==='results'&&game?.done)results()
+    else{
+      leave()
+      settings??=defaults()
+      setup()
+    }
+  }
+  return {open}
+})()
+
+// A seven-song running order. It exists only while this page is open.
+const duoLive=(()=>{
+  const units=unique(db.people.map(r=>r[2])).filter(u=>recallTracks.filter(t=>t.unit===u).length>=4)
+  const all=recallTracks.map((_,i)=>i)
+  const repertoire=u=>all.filter(i=>recallTracks[i].unit===u)
+  const title=i=>recallTracks[i].name
+  const color=u=>unitPalette[u]||'#5066a5'
+  const num=i=>'M0'+(i+1)
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)]
+  let state
+
+  function choose(roster,count,used){
+    const selections=[]
+    while(selections.length<count){
+      const pool=roster.filter(i=>!used.has(title(i)))
+      if(!pool.length)throw new Error('対バンの対象楽曲が足りません')
+      const id=pick(pool)
+      selections.push(id)
+      used.add(title(id))
+    }
+    return selections
+  }
+  function randomize(action){
+    const sides=[...state.sides], songs=[...state.songs]
+    if(action==='all'){
+      sides[0]=pick(units.filter(u=>u!==sides[0]))
+      sides[1]=pick(units.filter(u=>u!==sides[0]))
+    }
+    if(action==='all'||action==='songs'){
+      const used=new Set()
+      songs.splice(0,7,...choose(repertoire(sides[0]),3,used),...choose(repertoire(sides[1]),3,used),...choose(all,1,used))
+    }else{
+      const side=Number(action),offset=side*3
+      const used=new Set(songs.filter((_,i)=>i<offset||i>=offset+3).map(title))
+      songs.splice(offset,3,...choose(repertoire(sides[side]),3,used))
+    }
+    state={...state,sides,songs}
+  }
+
+  // A single reading order for the phone preview and the saved setlist.
+  const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'grapheme'}):null
+  function draw(canvas){
+    const ctx=canvas.getContext('2d'),ink='#182337',muted='#5b687c'
+    const palette=state.sides.map(color)
+    const font=(size,weight=700)=>ctx.font=weight+' '+size+'px "Segoe UI","Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif'
+    function wrap(value,width,start,min,weight=700){
+      let size=start
+      for(;size>min;size-=2){
+        font(size,weight)
+        if(ctx.measureText(value).width<=width)break
+      }
+      font(size,weight)
+      const chars=graphemes?Array.from(graphemes.segment(value),x=>x.segment):Array.from(value)
+      const lines=[],starts=[]
+      for(let from=0;from<chars.length;){
+        let to=from+1,space=-1
+        while(to<chars.length&&ctx.measureText(chars.slice(from,to+1).join('')).width<=width){
+          if(/\s/.test(chars[to]))space=to
+          to++
+        }
+        if(to<chars.length){
+          if(space>from+.43*(to-from))to=space
+          while(to>from+1&&(/[（「『【(]/.test(chars[to-1])||/[、。，！？）」』】)!?,]/.test(chars[to])))to--
+        }
+        const line=chars.slice(from,to).join('').trim()
+        if(line){lines.push(line);starts.push(from)}
+        from=to
+      }
+      // Balance a short last line. Keep Latin words and punctuation together.
+      if(lines.length>1){
+        const split=lines.at(-2),tail=lines.at(-1)
+        const length=s=>ctx.measureText(s).width
+        if(length(tail)<length(split)*.65){
+          let best=length(split)-length(tail),first=split,last=tail
+          const pair=chars.slice(starts.at(-2))
+          for(let i=1;i<pair.length;i++){
+            const a=pair.slice(0,i).join('').trim(),b=pair.slice(i).join('').trim()
+            if(!a||!b||/[（「『【(]/.test(a.at(-1))||/[、。，！？）」』】)!?,]/.test(b[0]))continue
+            if(/[a-z\d]/i.test(pair[i-1])&&/[a-z\d]/i.test(pair[i]))continue
+            const left=length(a),right=length(b)
+            if(right>width||left>width)continue
+            const cost=Math.abs(left-right)+(/^[（「『【(]/.test(b)?-width*.26:0)
+            if(cost<best){best=cost;first=a;last=b}
+          }
+          lines.splice(-2,2,first,last)
+        }
+      }
+      const step=Math.ceil(size*1.24)
+      return {lines,size,step,h:lines.length*step,weight}
+    }
+    const heading=wrap(state.name.trim()||'自分の対バンライブ',1056,82,64)
+    const songs=state.songs.map(id=>wrap(title(id),1096,62,52,600))
+    const heights=songs.map(t=>Math.max(132,t.h+52))
+    const head=Math.max(196,heading.h+90)
+    const end=head+3*138+2*60+heights.reduce((sum,h)=>sum+h,0)
+    canvas.width=1440
+    canvas.height=end+146
+    const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+    const text=(value,x,y,size,c=ink,align='left',weight=700)=>{
+      font(size,weight)
+      ctx.textBaseline='middle';ctx.textAlign=align;ctx.fillStyle=c
+      ctx.fillText(value,x,y)
+    }
+    const block=(item,x,center)=>item.lines.forEach((s,i)=>
+      text(s,x,center-item.h/2+(i+.5)*item.step,item.size,ink,'left',item.weight))
+
+    rect(0,0,1440,canvas.height,'#fff')
+    block(heading,88,head/2)
+    text('全7曲',1352,head/2+6,43,muted,'right',600)
+    rect(88,head,1264,3,'#dce3ed')
+    let y=head
+    for(const [group,label] of [...state.sides,'2組合同'].entries()){
+      const joint=group===2
+      if(group)y+=60
+      const top=y+46
+      if(joint){
+        rect(88,top,20,36,palette[0])
+        rect(88,top+36,20,36,palette[1])
+      }else rect(88,top,20,72,palette[group])
+      text(label,142,top+36,65)
+      y+=138
+      for(let j=0;j<(joint?1:3);j++){
+        const i=group*3+j,mid=y+heights[i]/2
+        if(j)rect(88,y,1264,2,'#e6e9ef')
+        text(num(i),92,mid+2,44,muted,'left',600)
+        block(songs[i],250,mid)
+        y+=heights[i]
+      }
+    }
+    rect(88,end+26,1264,2,'#c8d0db')
+    text(trialSharing.posterCredit,88,end+84,32,muted,'left',500)
+    canvas.setAttribute('aria-label',(state.name.trim()||'自分の対バンライブ')+'　'+state.sides.join(' × ')+'　'+
+      state.songs.map((id,i)=>num(i)+' '+title(id)).join('、'))
+  }
+
+  function update(){
+    draw(main.querySelector('#duoCanvas'))
+    const message=[state.name.trim()||'自分の対バンライブ',state.sides.join(' × '),
+      'ラストは2組で「'+title(state.songs[6])+'」',trialSharing.tags.duolive].join('\n')
+    quizText.duo(main.querySelector('.duoLive .quizText'),state,message)
+    main.querySelector('#duoStatus').textContent=''
+  }
+  function download(){
+    const note=main.querySelector('#duoStatus')
+    const fail=()=>{note.textContent='画像の保存に失敗しました。プレビューを長押しして保存してください。'}
+    try{
+      main.querySelector('#duoCanvas').toBlob(blob=>{
+        if(!blob)return fail()
+        const file=URL.createObjectURL(blob),a=document.createElement('a')
+        a.href=file;a.download='自分の対バンライブ.png'
+        document.body.append(a);a.click();a.remove()
+        setTimeout(()=>URL.revokeObjectURL(file),60000)
+        note.textContent='PNGの保存を開始しました。'
+      },'image/png')
+    }catch{fail()}
+  }
+  function choices(indices,pos){
+    return indices.map(i=>{
+      const used=state.songs.some((id,j)=>j!==pos&&title(id)===title(i))
+      return '<option value="'+i+'"'+(i===state.songs[pos]?' selected':'')+(used?' disabled':'')+'>'+
+        esc(title(i))+(used?'（選択済み）':'')+'</option>'
+    }).join('')
+  }
+  function field(pos,pool){
+    const name=title(state.songs[pos])
+    return '<label class="duoField"><span>'+num(pos)+'</span><b>'+esc(name)+'</b>'+
+      '<select data-duo-song="'+pos+'" aria-label="'+num(pos)+'の曲">'+choices(pool,pos)+'</select></label>'
+  }
+  function sideCard(u,i){
+    const pool=repertoire(u)
+    return '<div class="duoSide" style="--side:'+color(u)+'">'+
+      '<label class="duoField duoUnit"><b>'+esc(u)+'</b><select data-duo-unit="'+i+'" aria-label="'+(i+1)+'組目のユニット">'+
+      units.map(unit=>'<option'+(unit===u?' selected':'')+(unit===state.sides[1-i]?' disabled':'')+'>'+esc(unit)+'</option>').join('')+
+      '</select></label>'+[0,1,2].map(j=>field(i*3+j,pool)).join('')+
+      '<button type="button" data-duo-random="'+i+'">この3曲をおまかせ</button></div>'
+  }
+  function jointPicks(){
+    // Credits must name these two units exactly, in either order.
+    const matches=all.filter(i=>{
+      const billed=recallTracks[i].credit.split('・')
+      return billed.length===2&&state.sides.every(name=>billed.includes(name))
+    })
+    if(!matches.length)return ''
+    return '<div class="duoMatches"><small>この2組の合同曲</small>'+matches.map(i=>
+      '<button type="button" data-duo-hit="'+i+'"'+(i===state.songs[6]?' disabled':'')+'>'+esc(title(i))+
+      '<span>'+(i===state.songs[6]?'選択中':'M07にする')+'</span></button>').join('')+'</div>'
+  }
+  function refresh(focus){
+    const controls=main.querySelector('.duoSongs')
+    controls.innerHTML='<div class="duoPair">'+state.sides.map(sideCard).join('')+'</div>'+
+      '<div class="duoJoint" style="--first:'+color(state.sides[0])+';--second:'+color(state.sides[1])+'">'+
+      '<h2>最後は2組で歌う</h2>'+jointPicks()+
+      '<label class="duoFind">全曲から探す<input type="search" id="duoSearch" placeholder="曲名・読み・歌唱者" autocomplete="off"></label>'+
+      '<small id="duoHits" role="status"></small><div class="duoResults"></div>'+field(6,all)+'</div>'
+    const box=controls.querySelector('#duoSearch')
+    box.oninput=()=>{
+      const query=box.value.trim(),words=query.split(/\s+/).map(kanaKey)
+      const found=all.filter(i=>{
+        const t=recallTracks[i],text=kanaKey([t.name,t.credit,...t.aliases].join(' '))
+        return words.every(w=>text.includes(w))
+      })
+      const available=found.filter(i=>!state.songs.slice(0,6).includes(i))
+      const selected=state.songs[6]
+      const selector=controls.querySelector('[data-duo-song="6"]')
+      selector.innerHTML=choices(found.includes(selected)?found:[selected,...found],6)
+      controls.querySelector('#duoHits').textContent=query?
+        (available.length?'候補 '+available.length+'曲'+(available.length>5?'。全候補はM07の一覧から選べます。':''):
+          found.length?'ほかの枠で選択済みです。':'該当する曲がありません。'):''
+      controls.querySelector('.duoResults').innerHTML=query?available.slice(0,5).map(id=>
+        '<button type="button" data-duo-hit="'+id+'"'+(id===selected?' disabled':'')+'><b>'+esc(title(id))+
+        '</b><span>'+(id===selected?'選択中　':'')+esc(recallTracks[id].credit)+'</span></button>').join(''):''
+    }
+    update()
+    if(focus)controls.querySelector(focus)?.focus({preventScroll:true})
+  }
+  function open(){
+    if(!state){
+      if(units.length<2){main.innerHTML='<p>対バンに使用できるユニットが足りません。</p>';return}
+      const example=['ストレイライト','シーズ']
+      const sides=example.every(u=>units.includes(u))?example:units.slice(0,2)
+      const songs=sides.flatMap(u=>repertoire(u).slice(0,3))
+      const finale=all.find(i=>title(i)==='Spread the Wings!!'&&!songs.includes(i))??all.find(i=>!songs.includes(i))
+      state={name:'',sides,songs:[...songs,finale]}
+    }
+    main.innerHTML='<div class="duoLive"><div class="duoHead"><h1>自分の対バンライブ</h1>'+
+      '<p>2組が3曲ずつ披露し、最後の1曲は一緒に。選んだ7曲をセトリ画像にできます。</p></div>'+
+      '<div class="duoLayout"><section class="duoEdit" aria-label="ライブの設定">'+
+      '<label class="duoName">ライブ名（任意）<input id="duoTitle" placeholder="自分の対バンライブ" autocomplete="off" maxlength="56"></label>'+
+      '<div class="duoTools"><button data-duo-random="all">2組も曲もおまかせ</button><button data-duo-random="songs">7曲をおまかせ</button><button id="duoView">セトリ画像を見る ↓</button></div>'+
+      '<div class="duoSongs"></div><p class="duoNote">同じ曲は1回まで選べます。再読み込みすると選曲はリセットされます。</p></section>'+
+      '<div class="duoOutput"><section class="duoPoster" aria-label="セトリ画像のプレビュー">'+
+      '<canvas id="duoCanvas" role="img"></canvas><button id="duoSave">セトリ画像をPNGで保存</button>'+
+      '<p id="duoStatus" role="status"></p></section><section class="quizText"></section></div></div></div>'
+    const input=main.querySelector('#duoTitle')
+    input.value=state.name
+    input.oninput=()=>{state={...state,name:input.value};update()}
+    const edit=main.querySelector('.duoEdit')
+    edit.onclick=e=>{
+      const hit=e.target.closest('[data-duo-hit]')
+      if(hit){
+        // The joint pick stays available even if a search hid it in the list.
+        const id=Number(hit.dataset.duoHit)
+        if(!all.includes(id)||state.songs.includes(id))return
+        state={...state,songs:[...state.songs.slice(0,6),id]}
+        refresh('[data-duo-song="6"]')
+        return
+      }
+      const btn=e.target.closest('[data-duo-random]')
+      if(!btn)return
+      const action=btn.dataset.duoRandom
+      randomize(action);refresh('[data-duo-random="'+action+'"]')
+    }
+    edit.onchange=e=>{
+      const field=e.target
+      if(field.hasAttribute('data-duo-unit')){
+        const i=Number(field.dataset.duoUnit)
+        if(!units.includes(field.value)||field.value===state.sides[1-i])return
+        const sides=[...state.sides];sides[i]=field.value
+        state={...state,sides};randomize(i);refresh('[data-duo-unit="'+i+'"]')
+      }else if(field.hasAttribute('data-duo-song')){
+        const pos=Number(field.dataset.duoSong),id=Number(field.value)
+        if(!all.includes(id)||state.songs.includes(id))return
+        const songs=[...state.songs];songs[pos]=id
+        state={...state,songs};refresh('[data-duo-song="'+pos+'"]')
+      }
+    }
+    main.querySelector('#duoSave').onclick=download
+    main.querySelector('#duoView').onclick=()=>{
+      main.querySelector('.duoPoster').scrollIntoView({block:'start'})
+      main.querySelector('#duoSave').focus({preventScroll:true})
+    }
+    refresh()
+  }
+  return {open}
+})()
 
