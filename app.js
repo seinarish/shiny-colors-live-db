@@ -17,6 +17,15 @@ const norm=x=>x.normalize('NFKC').toLowerCase().replace(/\s/g,'')
 const date=x=>x.replace(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/,(_,y,m,d)=>y+'/'+m.padStart(2,'0')+'/'+d.padStart(2,'0'))
 const labels={song:'楽曲',event:'公演',album:'アルバム'}
 const songAliases=new Map()
+// Search only. These phrases are not accepted as answers to song quizzes.
+const songSearchHints=new Map([
+ ['キャットスクワッド',['ねこ','猫']],
+ ['Happy Funny Lucky',['えびもめ','えび揉め','えびもーめ','えぶりもーめんと','every moment']],
+ ['トライアングル',['てんき','おてんき','天気','お天気']],
+ ['NEO THEORY FANTASY',['ていやーん','ていやーん！','ていやん','てやーん']],
+ ['チョコデート・サンデー',['げつようび','月曜日']],
+ ['カウントダウンラブ',['そろりそろりとまいります','そろりそろりと参ります','そろりそろりと参ります！']]
+])
 const url=(k,n)=>'#'+k+'/'+encodeURIComponent(k==='song'?songAliases.get(n)??n:n)
 const link=(k,n)=>'<a href="'+url(k,n)+'">'+esc(n)+'</a>'
 const list={song:[],event:[],album:[],live:[]}
@@ -952,6 +961,11 @@ for(const x of list.song){
  x.discKeys=unique(releases.flatMap(a=>a.disc.readings||[]))
  x.discSearch=[...releases.map(a=>a.name),...x.discKeys].map(norm).join('|')
  x.text+=norm([...(s?.aliases||[]),...x.singers].join(' '))+'|'+x.discSearch
+ x.searchHints=[...(songSearchHints.get(x.name)||[])]
+ if(s?.recordings.some(r=>[r.series,r.album,r.metadata?.['シャニソン周期']].some(v=>/refrac[7t]ions/i.test(v||''))))
+  x.searchHints.push('りふらく','りふらくしょん','りふらくしょんず')
+ if(x.singers.some(n=>/^Team[.](Stella|Luna|Sol)$/i.test(n)))x.searchHints.push('ぞくせい','ぞくせいきょく','属性','属性曲')
+ if(x.searchHints.length)x.text+='|'+x.searchHints.map(norm).join('|')
  for(const c of creditsBySong.get(x.name)||[]){
  roles.forEach((role,i)=>{
  for(const name of model.creditNames(c[i+1])){
@@ -1398,7 +1412,7 @@ function quickMatches(raw){
    const name=k==='event'?shortDisc(x.name):x.name
    const castName=k==='member'?db.people.find(r=>r[0]===x.name)?.[1]:''
    const fields=k==='member'?[castName,...x.personKeys]:
-    k==='song'?[...(byTitle.get(x.name)?.aliases||[]),...(stageAliases.get(x.name)||[])]:
+    k==='song'?[...(x.searchHints||[]),...(byTitle.get(x.name)?.aliases||[]),...(stageAliases.get(x.name)||[])]:
     k==='album'?[...x.disc.aliases,...(x.disc.readings||[])]:
     k==='venue'?x.aliases:
     k==='event'?[x.day,x.day.replaceAll('/','-'),...x.topics,...(x.topics.includes('オーケストラ')&&x.kinds.includes('合同')?['合同オーケストラ','合同オケマス']:[])]:
@@ -1560,6 +1574,22 @@ function eventState(day,rows){
 
 // Only venue names group events. Keep each show's original hall and date for display.
 const venueByLabel=new Map()
+const venueKeywords=[
+ ['さいたまスーパーアリーナ','SSA たまあり さいたま'],
+ ['横浜アリーナ','横アリ よこあり よこはまありーな'],['Kアリーナ','けーありーな Kアリ けーあり'],
+ ['ぴあアリーナ','ぴああり ぴあありーなえむえむ'],['パシフィコ横浜','ぱしふぃこよこはま'],
+ ['横浜','よこはま'],['東京','とうきょう'],['大阪','おおさか'],['大阪城ホール','城ホ おおさかじょうほーる じょうほ'],
+ ['福岡','ふくおか'],['幕張','まくはり'],['幕張メッセ','まくはりめっせ'],['幕張イベントホール','まくはりいべんとほーる 幕張イベホ'],
+ ['武蔵野の森','むさしのもり むさぷら 武蔵野の森'],['代々木','よよぎ'],['日本武道館','ぶどうかん'],
+ ['東京ガーデンシアター','がーでんしあたー 有明'],['東京ドーム','とうきょうどーむ'],
+ ['日本ガイシ','がいし 名古屋 なごや'],['Aichi Sky Expo','あいちすかいえきすぽ 愛知'],
+ ['舞浜','まいはま'],['立川','たちかわ'],['仙台','せんだい'],['盛運輸','青森 あおもり'],
+ ['京王アリーナ','けいおうありーな'],['渋谷','しぶや'],['品川','しながわ'],['池袋','いけぶくろ']
+]
+function venueShowMatch(show,q){
+ const text=[show.name,show.day,show.venueSearch,show.venue,show.eventKeys].join('|')
+ return matchWords({text,eventKeys:show.eventKeys},q,'event')
+}
 function buildVenues(){
  for(const show of list.event){
   const label=db.venues[show.venue]||show.venue
@@ -1567,6 +1597,7 @@ function buildVenues(){
   if(!venueByLabel.has(label)){
    const name=label.replace(/（旧・.+）$/,'')
    const aliases=unique([label,...Object.keys(db.venues).filter(n=>db.venues[n]===label)])
+   aliases.push(...venueKeywords.filter(([part])=>aliases.some(n=>n.includes(part))).map(([,words])=>words))
    const place={name,former:label.slice(name.length).replace(/^（旧・(.+)）$/,'$1'),aliases,rows:[],text:aliases.join(' | ')}
    venueByLabel.set(label,place)
    list.venue.push(place)
@@ -1575,7 +1606,7 @@ function buildVenues(){
   place.rows.push(show)
   // A former name describes the same venue. Different hall numbers must
   // remain distinct even when the venue summary pools the same building.
-  show.venueSearch=[show.venue,place.name,place.former].filter(Boolean).join(' | ')
+  show.venueSearch=[show.venue,place.name,place.former,...place.aliases].filter(Boolean).join(' | ')
   show.text+='|'+norm(show.venueSearch)
  }
 }
@@ -1638,7 +1669,7 @@ function venueIndex(params){
  const today=jpDay(),all=list.venue.map(v=>venueStats(v,today))
  main.innerHTML='<h1><i class="pageIcon">'+icon('venue')+'</i>会場一覧</h1>'+
   '<div class="venueSummary" role="status"></div>'+
-  venueTools('会場名・旧称で検索',[['','開催回数順'],['recent','最終開催が新しい順'],['next','次の開催が近い順'],['songs','披露曲数順'],['name','会場名順']],
+  venueTools('会場名・旧称・公演名・略称で検索',[['','開催回数順'],['recent','最終開催が新しい順'],['next','次の開催が近い順'],['songs','披露曲数順'],['name','会場名順']],
    '<label class="venueCheck"><input id="venueUpcoming" type="checkbox">開催予定あり</label>')+
   '<div id="status">'+venueScope()+'</div><div id="results"></div>'+
   '<p class="venueNote">オンライン・テレビ放送・会場未登録の公演は除いています。昼夜やDAY別はそれぞれ1公演です。</p>'
@@ -1648,7 +1679,7 @@ function venueIndex(params){
   ['next',(a,b)=>(a.first||'9999').localeCompare(b.first||'9999')]])
  bindVenueTools(params,(q,sort,scheduled)=>{
   const compare=orders.get(sort)||((a,b)=>b.past.length-a.past.length)
-  const rows=all.filter(v=>(!scheduled||v.next.length)&&matches(v.place,q)).sort((a,b)=>compare(a,b)||recent(a,b)||byName(a,b))
+  const rows=all.filter(v=>(!scheduled||v.next.length)&&(matches(v.place,q)||v.place.rows.some(show=>venueShowMatch(show,q)))).sort((a,b)=>compare(a,b)||recent(a,b)||byName(a,b))
   const shows=rows.reduce((n,v)=>n+v.past.length,0),upcoming=rows.reduce((n,v)=>n+v.next.length,0)
   $('.venueSummary').innerHTML='<b>'+rows.length+'会場</b>開催済み '+shows+'公演<span>開催予定 '+upcoming+'公演</span>'
   if(!rows.length){
@@ -2202,6 +2233,7 @@ function searchReason(x,q){
  if(!q?.trim())return ''
  const key=kanaKey(q.trim())
  if(kanaKey(x.name)===key)return '曲名が完全一致'
+ if(x.searchHints?.some(t=>kanaKey(t)===key))return '曲のキーワードに一致'
  if(relatedTracks.get(canonicalSongs.get(trackKey(x.name)))?.some(v=>v.additionalCredit&&matches({text:v.additionalCredit},q)))return '別版の作家に一致'
  if(x.discKeys?.length&&matches({text:x.discKeys.join('|')},q))return '収録アルバムの読みに一致'
  const fields=[['曲名',x.name],['歌唱者',[...(x.primary||[]),...(x.singers||[])].join(' ')],['作家',(x.staff||[]).flat().map(n=>authors.get(n)?.name||n).join(' ')],['シリーズ',x.series],['別名',(byTitle.get(x.name)?.aliases||[]).join(' ')],['収録アルバム・企画',[...(discsBySong.get(x.name)?.values()||[])].map(d=>d.name).join(' ')],['公演での歌唱者',(x.people||[]).join(' ')],['公演名',x.rows.map(r=>r[0]).join(' ')],['衣装',x.rows.map(r=>r[4]).join(' ')],['別バージョン',(relatedTracks.get(canonicalSongs.get(trackKey(x.name)))||[]).map(v=>v.name).join(' ')]]
@@ -4472,6 +4504,8 @@ function matchWords(x,q,k){
   }
   // Short concert initials must match a whole alias, not adjacent words.
   if(/^(sb|mb|md|うか|uka|lme)$/.test(w)&&(x.eventKeys||k==='event'||text.includes('||')))return (x.eventKeys||text).includes('|'+w+'|')
+  // A show credit alone does not make a song part of the project.
+  if(x.searchHints&&/^(?:りふらく(?:しょんず?)?|(?:pj:)?refrac[7t]ions|ぷろじぇくとりふらくしょんず)$/.test(w))return x.searchHints.includes('りふらく')
   // Numeric anniversary terms may only start on a number boundary.
   if(!/^\d+(\.5)?(?:周年|st|nd|rd|th)/.test(w))return text.includes(w)
   for(let i=text.indexOf(w);i>=0;i=text.indexOf(w,i+1)){
@@ -4757,7 +4791,7 @@ function castRelationLinks(names){
 }
 // A date alone is not a link. In particular a festival and a different live
 // can share a date, and a broadcast can also be listed as a performance.
-const sectionFiles={"activities.js": "activities.js?v=08326e16e7d6", "partners.js": "partners.js?v=36ed14d334bd", "cards.js": "cards.js?v=87bc7e6de4cd"};
+const sectionFiles={"activities.js": "activities.js?v=5372d53457db", "partners.js": "partners.js?v=36ed14d334bd", "cards.js": "cards.js?v=b49fb30a6e59"};
 // Only public assets from the current build can become script URLs.
 const sectionLoads=new Map()
 let loadTicket=0

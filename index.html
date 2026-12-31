@@ -2792,6 +2792,21 @@ dialog.lpFree::backdrop {background:#111c3966}
   #lpEditor .lpPlan {min-height:min-content}
 }
 
+.lpDetailsDialog form {grid-template-columns:minmax(0,1fr)}
+#lpEditor .lpVenueField {display:flex;align-items:center;position:relative;min-width:0}
+#lpEditor #lpVenue {width:100%;min-width:0;height:48px;padding:10px 46px 10px 12px;font-size:16px}
+#lpEditor #lpClearVenue {position:absolute;right:3px;min-width:42px;min-height:42px;padding:0;background:transparent;border:0;font-size:22px;color:var(--lp-muted)}
+#lpEditor #lpClearVenue[hidden],#lpVenueFinder[hidden] {display:none}
+#lpVenueHelp,#lpVenueHits {color:var(--lp-muted);font-size:.8rem}
+#lpVenueFinder {min-width:0;border:1px solid #d5dfef;border-radius:10px;overflow:hidden}
+#lpVenueFinder header {display:flex;position:static;align-items:center;justify-content:space-between;padding:4px 10px;background:#f2f6fc;gap:4px;box-shadow:none;height:auto}
+#lpEditor #lpVenueSort {width:auto;max-width:53%;min-width:0;min-height:34px;font-size:.8rem;padding:4px;background-color:white}
+#lpVenueRows {max-height:min(27dvh,220px);overflow:auto;overscroll-behavior:contain}
+#lpEditor #lpVenueRows button {display:grid;width:100%;justify-content:stretch;text-align:left;gap:3px;white-space:normal;overflow-wrap:anywhere;padding:10px 12px;border:0;border-bottom:1px solid #e1e7f0;border-radius:0;height:auto;background:white}
+#lpVenueRows small {color:var(--lp-muted);font-weight:400}
+#lpEditor #lpVenueRows button:is(:hover,:focus-visible) {background:#eef3ff}
+@media(max-width:480px){.lpDetailsDialog form{padding:14px}#lpEditor .lpDetailsDialog input{font-size:16px}}
+
 #lpEditor .lpHeadActions {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 #lpEditor #lpSingle {min-height:38px;border:1px solid #c9cee8;background:white;color:var(--a);padding:5px 13px;font-size:.86rem}
 #lpEditor #lpSingle[hidden],#lpDays[hidden]{display:none}
@@ -5102,7 +5117,7 @@ main .cpSummary,main .cpFoot{margin:10px 0;font-size:13px;color:#52667e}
 }
 
 </style><main id="main"></main>
-<script src="data.js?v=151e676e92"></script><script src="app.js?v=2967076cc6"></script></html>
+<script src="data.js?v=151e676e92"></script><script src="app.js?v=4af17d8bb7"></script></html>
 
 
 

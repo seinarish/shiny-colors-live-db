@@ -1077,16 +1077,6 @@ const liveQuiz = (() => {
         row.scrollIntoView({block:'start'})
       }
     }
-    const question=one('.lqQuestion')
-    if(question){
-      const buttons=question.querySelectorAll('[data-option]:enabled')
-      question.onkeydown=e=>{
-        if(e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.key.length!==1)return
-        const key=e.key.toUpperCase()
-        const i=/^[1-4]$/.test(key)?Number(key)-1:'ABCD'.indexOf(key)
-        if(buttons[i]){e.preventDefault();buttons[i].click()}
-      }
-    }
     for(const b of main.querySelectorAll('[data-quiz]'))b.onclick=actions[b.dataset.quiz]
     for(const b of main.querySelectorAll('[data-option]'))b.onclick=()=>choose(round.items[round.index].choices[b.dataset.option])
     if(top){
@@ -1094,6 +1084,19 @@ const liveQuiz = (() => {
       one('.lqQuestion h2')?.focus({preventScroll:true})
     }
   }
+  // The question can lose focus on a blank click or when restoring a tab.
+  document.addEventListener('keydown',e=>{
+    if(screen!=='play'||e.defaultPrevented||e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return
+    if(e.target?.isContentEditable||e.target?.closest?.('input,textarea,select,[role="textbox"],[role="dialog"]')||document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return
+    const question=one('.lqRoot .lqQuestion')
+    if(!question||!question.getClientRects().length)return
+    let key=e.key.normalize('NFKC').toUpperCase()
+    if(key==='PROCESS'||key==='UNIDENTIFIED')key=/^(Key[A-D]|Digit[1-4]|Numpad[1-4])$/.test(e.code)?e.code.slice(-1):''
+    if(!/^[A-D1-4]$/.test(key))return
+    const i=Number(key)?Number(key)-1:'ABCD'.indexOf(key)
+    const button=question.querySelector('[data-option="'+i+'"]:enabled')
+    if(button){e.preventDefault();button.click()}
+  })
   // A returning tab can finish a round that spans midnight. Keep its date
   // visible and offer the new day's questions when it returns to the menu.
   function onReturn(){
@@ -3892,19 +3895,79 @@ const livePlanner = (() => {
     const dialog=document.createElement('dialog')
     dialog.className='lpDetailsDialog'
     dialog.setAttribute('aria-labelledby','lpDetailsName')
-    const venues=unique(db.events.map(r=>r[2]).filter(n=>n&&n.length<=60&&n!=='会場未登録')).sort((a,b)=>a.localeCompare(b,'ja'))
     dialog.innerHTML='<form><h2 id="lpDetailsName">会場・コンセプト</h2>'+
       '<p>入力した項目は共有画像とコピーテキストに入ります。</p>'+
-      '<label for="lpVenue">会場</label><input list="lpVenues" maxlength="60" id="lpVenue" placeholder="会場を選ぶか自由に入力" autocomplete="off">'+
-      '<datalist id="lpVenues">'+venues.map(n=>'<option value="'+esc(n)+'"></option>').join('')+'</datalist>'+
+      '<label for="lpVenue">会場</label>'+
+      '<section class="lpVenueField"><input maxlength="60" id="lpVenue" placeholder="会場名・公演名・略称で探す" autocomplete="off" aria-controls="lpVenueRows" aria-describedby="lpVenueHelp">'+
+      '<button type="button" id="lpClearVenue" aria-label="会場欄をクリア">×</button></section>'+
+      '<small id="lpVenueHelp">例　6th、よこあり、SSA。自由入力もできます。</small>'+
+      '<section id="lpVenueFinder"><header><small id="lpVenueHits" role="status"></small>'+
+      '<select id="lpVenueSort" aria-label="会場の並べ替え"><option value="often">開催数順</option><option value="recent">日付が新しい順</option><option value="name">会場名順</option></select></header>'+
+      '<section id="lpVenueRows" aria-label="会場の候補"></section></section>'+
       '<label for="lpConcept">コンセプト</label><input id="lpConcept" maxlength="80" placeholder="例　夏の夕暮れから夜明けまで" autocomplete="off">'+
       '<div><button type="button">キャンセル</button><button type="submit">適用</button></div></form>'
     $('#lpEditor').append(dialog)
     const space=$('#lpVenue'),theme=$('#lpConcept')
+    const finder=$('#lpVenueFinder'),sort=$('#lpVenueSort'),results=$('#lpVenueRows'),clear=$('#lpClearVenue')
+    const shows=list.event.filter(x=>x.venue&&x.venue.length<=60&&!/^(会場未|未定|未登録|不明|テレビ放送|オンライン|-)/.test(x.venue))
+      .sort((a,b)=>b.day.localeCompare(a.day))
+    let choices=[]
+    function renderVenues(query=space.value.trim()){
+      clear.hidden=!space.value
+      finder.hidden=false
+      const grouped=new Map()
+      for(const show of shows){
+        if(query&&!venueShowMatch(show,query))continue
+        if(!grouped.has(show.venue))grouped.set(show.venue,{show,count:0})
+        grouped.get(show.venue).count++
+      }
+      choices=[...grouped.values()]
+      if(sort.value==='often')choices.sort((a,b)=>b.count-a.count)
+      if(sort.value==='name')choices.sort((a,b)=>a.show.venue.localeCompare(b.show.venue,'ja'))
+      $('#lpVenueHits').textContent=choices.length?choices.length+'会場':'候補なし・入力のまま適用可'
+      results.innerHTML=choices.map(({show,count},i)=>{
+        const name=eventShortNames[show.name]||shortDisc(show.name)
+        return '<button type="button" data-place="'+i+'"><strong>'+esc(show.venue)+'</strong><small>'+esc(name)+' ・ '+esc(show.day)+(count>1?' ほか'+(count-1)+'公演':'')+'</small></button>'
+      }).join('')
+      results.scrollTop=0
+    }
+    function pick(index){
+      space.value=choices[index].show.venue
+      clear.hidden=false
+      space.focus({preventScroll:true})
+      finder.hidden=true
+      space.setSelectionRange(0,0)
+    }
+    results.onclick=e=>{
+      const b=e.target.closest('[data-place]')
+      if(b)pick(Number(b.dataset.place))
+    }
+    clear.onclick=()=>{space.value='';space.focus();renderVenues()}
+    space.oninput=()=>renderVenues()
+    space.onfocus=()=>{space.select();renderVenues()}
+    space.onclick=()=>{if(finder.hidden){space.select();renderVenues('')}}
+    sort.onchange=()=>renderVenues()
+    finder.onkeydown=e=>{
+      const b=e.target.closest('[data-place]')
+      if(!b||!['ArrowUp','ArrowDown'].includes(e.key))return
+      e.preventDefault()
+      if(e.key==='ArrowUp')(b.previousElementSibling||space).focus()
+      else b.nextElementSibling?.focus()
+    }
+    space.onkeydown=e=>{
+      if(e.isComposing||e.keyCode===229)return
+      if(e.key==='Escape'&&!finder.hidden){e.preventDefault();finder.hidden=true;return}
+      if(e.key==='ArrowDown'||e.key==='Enter'&&!finder.hidden&&space.value.trim()&&choices.length){
+        e.preventDefault()
+        if(finder.hidden)renderVenues()
+        if(e.key==='Enter')pick(0)
+        else results.firstElementChild?.focus()
+      }
+    }
     space.value=venue
     theme.value=concept
     dialog.onclose=()=>dialog.remove()
-    dialog.querySelector('button').onclick=()=>dialog.close()
+    dialog.querySelector('form>div>button').onclick=()=>dialog.close()
     dialog.querySelector('form').onsubmit=e=>{
       e.preventDefault()
       if(space.value.trim()!==venue||theme.value.trim()!==concept){
@@ -3917,6 +3980,7 @@ const livePlanner = (() => {
       dialog.close()
     }
     dialog.showModal()
+    renderVenues('')
   }
   function addMC(){
     checkpoint()
