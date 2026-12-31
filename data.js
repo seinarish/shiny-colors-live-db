@@ -962,8 +962,9 @@ function coverArchive(){
  const intro=introLabel(x.version)
  const evidence=x.version?
   '<p class="versionNote">'+(intro?intro+'　':'')+esc(x.version)+'　'+outside(versionSource(x),x.report?'公演レポート':'演奏版の記録元')+'</p>':''
- const body=(x.r[2]!==baseName(x.r[2])?'<p class="versionNote">'+esc(x.r[2])+'</p>':'')+evidence+credits+stageRoleLine(x.r)
- return '<article class="songShow" style="'+stripe+'"><small>'+esc(x.day)+'　'+(x.billing?billingBadge(x.r):isExercise(x.r)?'準備運動':esc(x.type))+(isExercise(x.r)?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+outfits+'</article>'
+ const detail=credits+stageRoleLine(x.r)+outfits
+ const body=(x.r[2]!==baseName(x.r[2])?'<p class="versionNote">'+esc(x.r[2])+'</p>':'')+evidence
+ return '<article class="songShow" style="'+stripe+'"><small>'+esc(x.day)+'　'+(x.billing?billingBadge(x.r):isExercise(x.r)?'準備運動':esc(x.type))+(isExercise(x.r)?'':' ・ '+x.length)+'</small><h3>'+eventLink(x.e)+'</h3>'+body+(detail?'<button type="button" class="showMoreCast" aria-expanded="false">'+(outfits?'出演者・衣装':'出演者')+'の詳細</button><div class="showCastBody">'+detail+'</div>':'')+'</article>'
  }
  function historyView(name,mode){
  const allRows=historyFor(name),own=allRows.filter(isOriginal),personal=allRows.filter(x=>x.billing===castLabel)

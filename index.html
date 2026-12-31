@@ -4778,6 +4778,16 @@ main .cwCatalog .ccGarment .ccRelated{padding-block:5px}
  #main .uwHeading span{padding:2px 5px}
 }
 
+.songShow .showMoreCast{display:none}
+@media(max-width:760px){
+ .songShow{padding:10px 13px 3px 17px;margin:7px 0}
+ .songShow h3{margin:4px 0 0;font-size:15px}
+ .songShow .showMoreCast{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;background:transparent;border:0;padding:4px 2px;color:#384a88;font-size:14px;font-weight:600}
+ .showMoreCast::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 4px}
+ .showMoreCast[aria-expanded=true]::after{transform:rotate(225deg);margin-top:7px}
+ .showMoreCast[aria-expanded=false]+.showCastBody{display:none}
+ .showCastBody{padding-bottom:10px}
+}
 .discover{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .discover h2{font-size:18px;letter-spacing:.02em;margin:22px 0 10px}
 .discover section{min-width:0}
@@ -5117,7 +5127,7 @@ main .cpSummary,main .cpFoot{margin:10px 0;font-size:13px;color:#52667e}
 }
 
 </style><main id="main"></main>
-<script src="data.js?v=151e676e92"></script><script src="app.js?v=967b611c26"></script></html>
+<script src="data.js?v=d7d31b8a29"></script><script src="app.js?v=0b37cf66fa"></script></html>
 
 
 

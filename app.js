@@ -2899,6 +2899,11 @@ function songView(x){
   if(open&&toggle.getBoundingClientRect().bottom>window.innerHeight-220)toggle.scrollIntoView({block:'start'})
   return
  }
+ const disclosure=e.target.closest('.showMoreCast')
+ if(disclosure){
+  disclosure.setAttribute('aria-expanded',String(disclosure.getAttribute('aria-expanded')!=='true'))
+  return
+ }
  const btn=e.target.closest('[data-vocal]')
  if(btn){
   remember({vocal:btn.dataset.vocal})
