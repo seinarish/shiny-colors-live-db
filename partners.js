@@ -213,7 +213,10 @@ function showCastRelations(params){
     return {r,people,target,title,text,detail,host,duo}
   }
   const rows=pair.sessions.map(entry).sort((x,y)=>y.r.date.localeCompare(x.r.date)||y.r.time.localeCompare(x.r.time))
-  const scopes=['',...unique(rows.map(x=>x.r.scope)).sort()]
+  const programsOf=n=>(profiles.people[n]?.activities||[]).filter(x=>x.group==='program').map(x=>x.title)
+  const otherPrograms=new Set(programsOf(b))
+  const jointPrograms=unique(programsOf(a).filter(n=>otherPrograms.has(n)))
+  const scopes=['',...unique([...rows.map(x=>x.r.scope),...(jointPrograms.length?['外部・個人']:[])]).sort()]
   const kinds=unique(rows.map(x=>x.r.kind))
   if(rows.some(x=>x.host))kinds.push('MC・番組担当とゲスト')
   if(rows.some(x=>x.duo))kinds.push('シャニラジで2人のみ')
@@ -230,6 +233,7 @@ function showCastRelations(params){
     '<div class="relFilter"><input id="relSearch" type="search" aria-label="共演履歴を検索" placeholder="番組名・公演名・企画で検索">'+
     field('kind','すべての種類',kinds)+field('year','すべての年',years)+'</div>'+
     '<div class="relResult"><b role="status"></b><button>条件をクリア</button></div>'+
+    '<section id="jointPrograms" hidden></section>'+programReport(a+'・'+b+'の共演番組','#relationship')+
     '<div id="relRows"></div><p>共演記録は'+esc(date(asOf))+'時点です。同じ公演日・番組回・担当枠に記録があるものを表示します。出演予定・実績未確認の回、欠席が確認できた組み合わせは含みません。</p>'
   const search=$('#relSearch'),kind=$('#relkind'),year=$('#relyear'),buttons=body.querySelectorAll('.relScopes button')
   search.value=params.get('q')||''
@@ -240,7 +244,12 @@ function showCastRelations(params){
       (!kind.value||r.kind===kind.value||kind.value==='MC・番組担当とゲスト'&&host||kind.value==='シャニラジで2人のみ'&&duo)&&
       words.every(w=>text.includes(w)))
     buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.value===scope)))
-    $('.relResult b').textContent=filtered.length+'件'
+    const shows=(!scope||scope==='外部・個人')&&!year.value&&(!kind.value||kind.value==='番組')?
+      jointPrograms.filter(n=>words.every(w=>norm(n).includes(w))):[]
+    const box=$('#jointPrograms')
+    box.hidden=!shows.length
+    box.innerHTML='<h3>2人のプロフィールに共通する番組</h3><b>'+shows.map(esc).join(' ／ ')+'</b><p>放送回別の共演件数には含めていません。</p>'
+    $('.relResult b').textContent=filtered.length+'件'+(shows.length?' ・ 共通番組 '+shows.length+'件':'')
     $('.relResult button').hidden=!(scope||kind.value||year.value||search.value)
     $('#relRows').innerHTML=filtered.map(({r,title,detail,target,people})=>
       '<article><div class="relWhen"><time>'+esc(date(r.date)||'日付未登録')+'</time><span>'+esc(r.kind)+'</span></div>'+

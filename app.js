@@ -2091,11 +2091,11 @@ function costumeAssignments(row){
  }
  return byOutfit
 }
-function wearerLine(entries,selected='',expand=false,showMethod=true){
+function wearerLine(entries,selected='',expand=false){
  const names=unique(entries.flatMap(e=>e.names)).sort((a,b)=>Number(b===selected)-Number(a===selected)||personPositions.get(a)-personPositions.get(b))
  const unknown=entries.filter(e=>!e.names.length).length
  if(!names.length)return '<span class="wearNames">着用者未特定</span>'
- const methods=unique(entries.filter(e=>e.names.length).map(e=>e.fixed?'5.5周年の割当':'推定')).sort()
+
  const limit=expand||names.length<=6?names.length:4
  const tags=names.map((name,i)=>{
   const idol=castPeople.get(name)?.[0]||name
@@ -2111,7 +2111,7 @@ function wearerLine(entries,selected='',expand=false,showMethod=true){
   return target?'<a href="'+target+'"'+attr+'>'+label+'</a>':'<span'+attr+'>'+label+'</span>'
  }).join('')
  const extra=names.length-limit
- return '<span class="wearNames"><span class="wearLabel">着用者'+(showMethod?'（'+methods.join('・')+'）':'')+'</span>'+tags+
+ return '<span class="wearNames"><span class="wearLabel">着用者</span>'+tags+
  (extra?'<button type="button" data-more-wearers="'+extra+'" aria-expanded="false">ほか'+extra+'名 ＋</button>':'')+
  (unknown?'<span>未特定 '+unknown+'件</span>':'')+'</span>'
 }
@@ -3832,7 +3832,8 @@ function browse(k,params){
 
  if(k==='program'){
   $('#status').textContent=current.length+'件 ／ 全'+data.length+'件'
-  if(f.mode==='アーカイブあり')$('#stats').innerHTML='<p class="streamNote">公式の配信先を登録した回です。公開期間が終了した動画も含みます。</p>'
+  $('#stats').innerHTML=programReport('番組の掲載漏れ','#program')
+  if(f.mode==='アーカイブあり')$('#stats').innerHTML+='<p class="streamNote">公式の配信先を登録した回です。公開期間が終了した動画も含みます。</p>'
  }
  if(k==='radio'){
   const [prefix,max,unit]=f.radioView==='特別編'?['特別編',radioSpecials.length,'本']:f.radioView==='全配信'?['全配信',data.length,'件']:['本編',list.radio.length,'回']
@@ -4225,6 +4226,9 @@ function provenance(){
  '<section class="panel"><h2>セトリとクイズのデータ</h2><p>セトリの下書きやクイズの成績は、このブラウザ内で扱います。共有用のリンクは機能の入口です。下書きやメモはリンクに含まれません。投稿や共有の前に、画像と本文に載せる内容をご確認ください。</p><p>他ブランドの楽曲名・読み・歌唱者は'+outside('https://api.fujiwarahaji.me/doc/','ふじわらはじめ')+'（'+outside('https://creativecommons.org/licenses/by-nc/4.0/deed.ja','CC BY-NC 4.0')+'）から抽出し、分類や表記を編集・補足しました。キャストと色の情報は'+outside('https://imas-db.jp/','アイマスDB')+'も参照しています。</p></section><section class="panel"><h2>アクセス解析・保存データ</h2><p>公開版では、許可した場合のみGoogle Analyticsを使ってページの種類ごとの利用状況を集計します。GoogleがCookieや端末情報を処理します。広告目的には使用しません。サイト内検索語や選択した人物名は計測項目に含めません。</p><p>閲覧履歴と保存した検索条件はブラウザ内に保存され、マイページで管理できます。</p>'+outside('https://policies.google.com/technologies/partner-sites?hl=ja','Googleによるデータの使用')+'<p id="gaSettings"></p></section>'+
  '<section class="panel"><h2>YouTubeの再生</h2><p>再生を押すとYouTubeの標準プレーヤーが開きます。視聴にはYouTubeのアカウントやCookieの設定が適用される場合があります。</p><p>Premiumで広告が出る場合は、このサイトと同じブラウザで契約中のアカウントにログインしているか、YouTubeのCookieがブロックされていないかをご確認ください。</p><div>'+outside('https://support.google.com/youtube/answer/7437519?hl=ja','広告が出る場合のYouTubeヘルプ')+'</div></section>'+
  '<section class="panel"><h2>お問い合わせ</h2><p><a href="#report">記録の誤りを報告する →</a></p><p>掲載内容や権利についてのご連絡は運営者までお願いします。</p>'+outside('https://x.com/seinarish','X　@seinarish')+'</section>'
+}
+function programReport(title,from){
+ return '<p class="streamNote">掲載漏れの番組がありましたら、<a href="#report?'+esc(new URLSearchParams({title,from}).toString())+'">こちらから番組名・出演者をお知らせください</a>。放送日や公式URLも分かる範囲でお願いします。</p>'
 }
 function feedback(p){
  const path=(p.get('from')||'').split('?')[0]
@@ -4791,7 +4795,7 @@ function castRelationLinks(names){
 }
 // A date alone is not a link. In particular a festival and a different live
 // can share a date, and a broadcast can also be listed as a performance.
-const sectionFiles={"activities.js": "activities.js?v=5372d53457db", "partners.js": "partners.js?v=36ed14d334bd", "cards.js": "cards.js?v=b49fb30a6e59"};
+const sectionFiles={"activities.js": "activities.js?v=5372d53457db", "partners.js": "partners.js?v=b655a5d6e223", "cards.js": "cards.js?v=b49fb30a6e59"};
 // Only public assets from the current build can become script URLs.
 const sectionLoads=new Map()
 let loadTicket=0
