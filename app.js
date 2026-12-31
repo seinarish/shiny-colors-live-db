@@ -4795,7 +4795,7 @@ function castRelationLinks(names){
 }
 // A date alone is not a link. In particular a festival and a different live
 // can share a date, and a broadcast can also be listed as a performance.
-const sectionFiles={"activities.js": "activities.js?v=5372d53457db", "partners.js": "partners.js?v=b655a5d6e223", "cards.js": "cards.js?v=b49fb30a6e59"};
+const sectionFiles={"activities.js": "activities.js?v=5372d53457db", "partners.js": "partners.js?v=fdd358337fa4", "cards.js": "cards.js?v=b49fb30a6e59"};
 // Only public assets from the current build can become script URLs.
 const sectionLoads=new Map()
 let loadTicket=0
