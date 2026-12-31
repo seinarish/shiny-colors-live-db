@@ -1340,8 +1340,8 @@ const quizText=(()=>{
   }
   function paper(height,pages,{surface='#ffffff',wash,head}={}) {
     const image=document.createElement('canvas')
-    image.width=Math.min(pages>5?1800:3840,Math.floor(4096*1440/height))
-    const scale=image.width/1440
+    const scale=3840/Math.max(1440,height)
+    image.width=Math.max(1,Math.round(1440*scale))
     image.height=Math.round(height*scale)
     const ctx=image.getContext('2d')
     ctx.scale(scale,scale)
@@ -1466,7 +1466,7 @@ const quizText=(()=>{
     if(count>1)text((index+1)+' / '+count,1392,height-40,30,theme.main,330,'right')
     return {image,text,box}
   }
-  function buildPosters(title,entries,roster,type,showRoster,theme,details,day){
+  function buildPosters(title,entries,roster,type,showRoster,theme,details,day,single){
     const credits=showRoster?wrap(roster,1200,25):[]
     const header=title&&title!=='MY SETLIST'?headline(title):[]
     const head=184+Math.max(0,header.length-1)*61
@@ -1474,7 +1474,7 @@ const quizText=(()=>{
     const border=mix(theme.main,'#ffffff',.83)
     const bodyInk=theme.ink||ink,creditInk=mix(bodyInk,'#ffffff',.12)
     const rosterHeight=credits.length?34+credits.length*36:0
-    const footer=96,bandHeight=76,capacity=1860-top-rosterHeight-footer
+    const footer=96,bandHeight=76,capacity=single?Infinity:1860-top-rosterHeight-footer
     const pages=[]
     let page,prefix='M',num=0,total=0
     const minRow=entries.length<8?108:88
@@ -1486,7 +1486,7 @@ const quizText=(()=>{
         height+=extra
       }
       const headerNeeded=page?.rows.at(-1)?.prefix!==prefix
-      if(!page||page.rows.length>=16||page.used+height+(headerNeeded?bandHeight:0)>capacity){
+      if(!page||(!single&&page.rows.length>=16)||page.used+height+(headerNeeded?bandHeight:0)>capacity){
         page={rows:[],used:0};pages.push(page)
       }
       const band=page.rows.at(-1)?.prefix!==prefix
@@ -1611,7 +1611,21 @@ const quizText=(()=>{
       '</div></div>'
     const find=sel=>modal.querySelector(sel)
     find('textarea').value=body
-    if(review?.eventTitles){
+    let single=true,full=false,redraw=()=>replacePages(review.eventTitles(full,single))
+    const layout=document.createElement('div')
+    layout.className='lqEventTitles lqLayout'
+    layout.setAttribute('role','group')
+    layout.setAttribute('aria-label','画像の分け方')
+    layout.innerHTML='<button type="button" aria-pressed="true">1枚にまとめる</button>'+
+      '<button type="button" aria-pressed="false">長いときは分割</button>'
+    const modes=layout.querySelectorAll('button')
+    modes.forEach((button,i)=>button.onclick=()=>{
+      if(single===(i===0))return
+      single=i===0
+      modes.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+      redraw()
+    })
+    if(review?.eventTitles&&!review.hideTitles){
       const titles=document.createElement('div')
       titles.className='lqEventTitles'
       titles.setAttribute('role','group')
@@ -1623,11 +1637,11 @@ const quizText=(()=>{
         button.onclick=()=>{
           if(button.getAttribute('aria-pressed')==='true')return
           buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-          replacePages(review.eventTitles(i===1))
+          full=i===1;redraw()
         }
       })
       find('.lqPreview').prepend(titles)
-    }else if(review){
+    }else if(review?.posters){
       const summary=document.createElement('div')
       summary.className='lqSummary'
       const count=document.createElement('span')
@@ -1639,8 +1653,8 @@ const quizText=(()=>{
       updateCount()
       summary.append(count)
       let showRoster=false
-      function redraw(goLast=false){
-        replacePages(review.posters(showRoster),goLast)
+      redraw=(goLast=false)=>{
+        replacePages(review.posters(showRoster,single),goLast)
         updateCount()
       }
       find('.lqPreview').append(themePicker(redraw))
@@ -1663,6 +1677,7 @@ const quizText=(()=>{
         summary.after(fix)
       }
     }
+    find('.lqPreview').prepend(layout)
     const filename=i=>(key==='planner'?'setlist'+(review?.day?'-'+review.day:''):key)+(images.length>1?'-'+(i+1):'')+'.png'
     const save=find('a[download]'),pager=find('.lqPager'),message=find('.lqMessage')
     let page=0,url='',current,multi=images.length>1
@@ -1829,8 +1844,8 @@ const quizText=(()=>{
     const missing=entries.flatMap((t,index)=>!t.mc&&!t.encore&&t.missing&&edit?[{index,label:[codes[index],t.title].filter(Boolean).join(' ')}]:[])
     const details=[['会場',caption(venue,60)],['コンセプト',caption(concept,80)]]
       .filter(([,value])=>value).map(([label,value])=>({label,lines:linesFor(value,1192,28)}))
-    const posters=showRoster=>buildPosters(title,entries,roster,type,showRoster,palette(),details,day)
-    showShare('planner',posters(false),intro+'自分の理想のセトリ '+(day?day+'　':'')+'全'+n+'曲'+(type?'（'+type+'）':'')+'\n'+tag+
+    const posters=(showRoster,single)=>buildPosters(title,entries,roster,type,showRoster,palette(),details,day,single)
+    showShare('planner',posters(false,true),intro+'自分の理想のセトリ '+(day?day+'　':'')+'全'+n+'曲'+(type?'（'+type+'）':'')+'\n'+tag+
       shareLink('planner',action),{summary:day?day+'　'+summary:summary,day,missing,edit,hasRoster:!!roster.length,posters})
   }
   installMomentExports({paper,linesFor,showShare,shareLink})
@@ -5182,11 +5197,11 @@ function installMomentExports({paper,linesFor,showShare,shareLink}){
   if(!items.length)return
   const nShows=new Set(items.map(t=>t.day+'\n'+t.show)).size
   const summary=nShows+'公演　'+items.length+'曲'
-  const eventTitles=full=>renderTimeline(title,theme,items,summary,full)
+  const eventTitles=(full,single)=>renderTimeline(title,theme,items,summary,full,single)
   const body=title+'　'+summary+'\n'+trialSharing.tags.memories+shareLink('memories','自分の年表を作る')
-  showShare('memories',eventTitles(false),body,{eventTitles})
+  showShare('memories',eventTitles(false,true),body,{eventTitles})
  }
- function renderTimeline(title,theme,items,summary,full){
+ function renderTimeline(title,theme,items,summary,full,single){
   const {ink,accent,quiet,tint,line,surface}=palettes[theme]||palettes[0]
   const titleLines=lines(title,1312,62)
   const head=111+titleLines.length*82
@@ -5211,7 +5226,7 @@ function installMomentExports({paper,linesFor,showShare,shareLink}){
   }
   // A date, show name and at least one complete track must fit together.
   // Keep small groups whole and repeat the heading on any continuation.
-  const pages=[],space=1970-head-140
+  const pages=[],space=single?Infinity:1970-head-140
   for(const group of shows){
    const start=group.height+40
    const total=group.rows.reduce((h,r)=>h+r.height,start)
@@ -5960,10 +5975,10 @@ function installPickExports({paper,linesFor,showShare,shareLink}){
     items.length+'件　'+(byCast?'キャスト名':'アイドル名')
   const tag=trialSharing.tags[key]
   const body=title+'　'+summary+'\n'+tag+shareLink(key,best?'自分のベスト盤を作る':'歌ってほしい曲を選ぶ')
-  const eventTitles=full=>renderPicks(title,items,summary,best,full)
-  showShare(key,eventTitles(false),body,best?{eventTitles}:undefined)
+  const eventTitles=(full,single)=>renderPicks(title,items,summary,best,full,single)
+  showShare(key,eventTitles(false,true),body,{eventTitles,hideTitles:!best})
  }
- function renderPicks(title,items,summary,best,full){
+ function renderPicks(title,items,summary,best,full,single){
   const pal=best?bestTheme:wishTheme
   const theme=best?'ベストライブ盤':'カバー希望リスト'
   const caption=theme===title||title==='自分のベストライブ盤'?'シャイニーカラーズ':theme
@@ -6002,7 +6017,7 @@ function installPickExports({paper,linesFor,showShare,shareLink}){
   })
   // Keep one take, its credit and any personal comment together. Balance
   // the final pair of pages without reordering tracks or splitting a row.
-  const pages=[],available=1930-head-foot
+  const pages=[],available=single?Infinity:1930-head-foot
   for(const row of rows){
    if(!pages.length||pages.at(-1).height+row.height>available)pages.push({rows:[],height:0})
    const p=pages.at(-1)
